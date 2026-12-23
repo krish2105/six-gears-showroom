@@ -1,0 +1,25 @@
+node_modules/
+__pycache__/
+.vite/
+.vercel/
+.env*
+.DS_Store
+*.log
+
+# what the scripts make again: Blender parts, test renders, film pictures, the folder that goes online
+*.blend
+*.blend1
+/renders/
+/reel/frames/
+/reel/site/
+/site3d/build/*.npz
+/site3d/build/.repaired
+/site3d/build/shadow-view.png
+/model/belt_check.npz
+
+# the finished reels and their sound are in the GitHub release
+*.mp4
+*.wav
+
+# the first film player, kept only on the computer that made it
+/old-page/

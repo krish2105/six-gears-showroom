@@ -1,0 +1,3 @@
+import { resolve } from 'node:path'
+const lib = resolve(import.meta.dirname, '../node_modules')
+export default { root: import.meta.dirname, publicDir: false, logLevel: 'warn', resolve: { alias: [{ find: /^three$/, replacement: `${lib}/three/build/three.module.js` }, { find: /^three\/examples\/(.*)$/, replacement: `${lib}/three/examples/$1` }] }, build: { outDir: '../reel/page/studio', emptyOutDir: true, target: 'es2022', lib: { entry: resolve(import.meta.dirname, 'studio.js'), formats: ['es'], fileName: () => 'studio.js' }, minify: true, rollupOptions: { output: { chunkFileNames: '[name].js' } } } }

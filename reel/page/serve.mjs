@@ -1,0 +1,4 @@
+// node page/serve.mjs     opens the site on this computer only: http://localhost:5320
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, sep } from 'node:path'
+const root = import.meta.dirname, T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf' }
+createServer(async (q, r) => { const u = decodeURIComponent(new URL(q.url, 'http://x').pathname), f = join(root, u === '/' ? 'index.html' : u); if (!f.startsWith(root + sep)) { r.statusCode = 403; return r.end() } try { const b = await readFile(f); r.setHeader('content-type', T[extname(f)] ?? 'application/octet-stream'); r.end(b) } catch { r.statusCode = 404; r.end() } }).listen(5320, '127.0.0.1', () => console.log('open http://localhost:5320'))

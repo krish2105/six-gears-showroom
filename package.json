@@ -1,0 +1,21 @@
+{
+  "name": "six-gears-showroom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Unofficial fan project: a car showroom you can scroll. Modelled in Blender, shown with three.js.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node reel/page/serve.mjs",
+    "studio": "vite build -c site3d/vite.config.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "meshoptimizer": "1.1.1",
+    "playwright-core": "1.66.1",
+    "three": "0.188.0",
+    "vite": "8.4.5"
+  }
+}

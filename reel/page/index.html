@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Topline in six gears (fan project)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080a0e'/%3E%3Cpath d='M8 8v15M16 8v15M24 8v15M8 15.5h16' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='23' r='4' fill='%23ff8a2a'/%3E%3C/svg%3E">
+<meta property="og:title" content="Topline in six gears"><meta property="og:description" content="Unofficial fan project. Scroll through it, turn the car, park it in your driveway."><meta property="og:image" content="https://six-gears-showroom.vercel.app/cover.jpg"><meta property="og:url" content="https://six-gears-showroom.vercel.app/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#080a0e">
+<meta name="description" content="An unofficial, scroll-driven look at the Virtus Topline: six colours, a tunnel of light, a road by the sea and a showroom.">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="film.js"><link rel="preload" href="film/index.json" as="fetch" crossorigin>
+</head>
+<body>
+<i id="lvh" aria-hidden="true"></i><canvas id="c" aria-hidden="true"></canvas><div id="shade" aria-hidden="true"></div>
+<header>
+  <a class="mark" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 5v16M13 5v16M21 5v16M5 13h16"/><circle cx="21" cy="21" r="3.4"/></svg><span>Topline in six gears</span></a>
+  <nav aria-label="Sections"><a href="#top">Colours</a><a href="#around">3D car</a><a href="#compare">Compare</a></nav>
+  <p class="fan">Unofficial fan project. Not linked to Volkswagen.</p>
+</header>
+<main id="top">
+  <section id="hero" aria-label="Six colours">
+    <div class="who"><h1 id="name">Candy White</h1><p id="line"></p></div>
+    <div class="gate" role="group" aria-label="Gear lever. Each gear is a colour">
+      <svg viewBox="0 0 168 122" aria-hidden="true"><path d="M34 31v60M84 31v60M134 31v60M34 61h100"/><circle id="knob" r="9.5" cx="34" cy="31"/></svg>
+      <button data-g="0" style="left:20.2%;top:9%">1</button><button data-g="1" style="left:20.2%;top:91%">2</button><button data-g="2" style="left:50%;top:9%">3</button><button data-g="3" style="left:50%;top:91%">4</button><button data-g="4" style="left:79.8%;top:9%">5</button><button data-g="5" style="left:79.8%;top:91%">6</button>
+    </div>
+    <dl id="facts"></dl>
+  </section>
+  <section id="drive" aria-label="The drive"><div class="chapter" id="ch"><h2></h2><p></p></div>
+    <div class="dial" id="dial" aria-hidden="true"><svg viewBox="0 0 200 200"><path class="arc" id="track"/><path class="arc fill" id="fill"/><g id="ticks"></g><path id="needle" d="M100 100V32"/><circle cx="100" cy="100" r="5"/></svg><b id="kmh">0</b><i>km/h</i></div>
+  </section>
+  <section id="room" aria-label="Showroom"><h2 id="pick">Pick a colour.</h2><div id="labels"></div>
+    <article id="sheet"><h3 id="sname"></h3><table><tbody id="rows"></tbody></table><button id="back">Back to showroom</button><p class="small">Prices seen in December 2026, before road tax and insurance. They are examples.</p></article>
+  </section>
+  <div id="track-h" aria-hidden="true"></div>
+</main>
+<div id="more">
+  <div class="block" id="around">
+    <canvas id="live" tabindex="0" role="img" aria-label="The car in 3D. Drag, or use the arrow keys, to turn it."></canvas><div id="frame" aria-hidden="true"><i></i></div><p id="wait" role="status"></p>
+    <div class="ahead"><h2>Walk around it.</h2><p>Drag to turn the car.</p></div>
+    <div class="desk" id="desk">
+      <div class="paints"><p><b id="pname">Lava Blue</b><span id="psrc">A Topline colour</span></p><div id="swatches" role="group" aria-label="Paint"></div></div>
+      <div class="set" id="places" role="group" aria-label="Place"></div>
+      <div class="set"><button id="lamps" aria-pressed="true">Lamps</button><button id="move" aria-pressed="false">Drive</button></div>
+      <div class="set go"><button id="shoot">Take a photo</button><button id="home">See it in your driveway</button></div>
+    </div>
+    <div class="desk photo" id="photo" hidden>
+      <div class="set" id="shapes" role="group" aria-label="Photo shape"><button data-s="16x9" aria-pressed="true">Wide</button><button data-s="1x1" aria-pressed="false">Square</button><button data-s="9x16" aria-pressed="false">Phone</button></div>
+      <label class="lens">Lens <input id="lens" type="range" min="24" max="135" value="52" step="1"><output id="mm">52 mm</output></label>
+      <div class="set go"><button id="save">Save photo</button><button id="done">Done</button></div>
+    </div>
+    <dialog id="ar"><p id="artext"></p><button id="arclose">Close</button></dialog>
+  </div>
+  <div class="block" id="compare">
+    <h2>What the Topline adds.</h2>
+    <div class="set" id="against" role="group" aria-label="Compare with"></div>
+    <p id="more-money"></p>
+    <table id="trims"><thead><tr><th scope="col"><span class="sr">Item</span></th><th scope="col">Topline</th><th scope="col" id="other"></th></tr></thead><tbody></tbody></table>
+    <p class="small">Lit rows are different, grey rows are the same. Prices are before road tax and insurance, as <a href="https://www.carwale.com/volkswagen-cars/virtus/">CarWale</a> listed them in December 2026. They change, so ask a dealer before you decide.</p>
+  </div>
+  <footer>
+    <p><b>Unofficial fan project. Not linked to Volkswagen.</b> Volkswagen, Virtus, Topline and TSI are names that belong to Volkswagen. They are used here only to say which car this is.</p>
+    <p>This is the shape sold before the facelift shown on 11 December 2026. The car was modelled by hand in Blender from public photos, so small details differ from the real one. The screen colours are close, not exact.</p>
+    <p>Facts: <a href="https://www.carwale.com/volkswagen-cars/virtus/topline/">CarWale</a>, <a href="https://www.volkswagen.co.in/idhub/content/dam/onehub_pkw/importers/in/models/virtus/virtus-chrome-brochure.pdf">brochure</a>, <a href="https://www.globalncap.org/s/VWVirtus-SkodaSlavia-factsheet2023.pdf">Global NCAP</a>. Places: Poly Haven (CC0). Letters: Anybody and Hanken Grotesk (OFL). 3D: three.js (MIT).</p>
+  </footer>
+</div>
+<div id="cursor" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.3 2.8 6.3 3-1.3-2.8-6.2h6.3z"/></svg></div>
+<p id="load" role="status">Warming up</p>
+<script type="module" src="app.js"></script><script type="module" src="more.js"></script>
+</body>
+</html>

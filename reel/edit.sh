@@ -1,0 +1,4 @@
+#!/bin/zsh
+# joins the desk pictures, the caption and the sound into the reel:  ./edit.sh [first picture] [how many] [out]
+cd "$(dirname "$0")"; F=${1:-0}; N=${2:-1260}; O=${3:-virtus-reel.mp4}
+ffmpeg -v error -y -framerate 30 -start_number $F -i frames/desk/%04d.png -i caption.png -ss $((F / 30.0)) -i sound.wav -filter_complex "[0]noise=alls=3:allf=t,vignette=PI/9[v];[v][1]overlay=format=rgb,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[o];[2]volume=${GAIN:--2.4}dB,alimiter=limit=.84:level=0[a]" -map "[o]" -map "[a]" -frames:v $N -t $((N / 30.0)) -c:v libx264 -preset slow -crf 17 -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -movflags +faststart $O && ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of csv=p=0 $O
