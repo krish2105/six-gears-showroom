@@ -3,7 +3,7 @@ import os; from multiprocessing import Pool; from PIL import Image
 H = os.path.dirname(os.path.abspath(__file__)); SETS = ('hero', 'tunnel', 'road', 'show')
 def one(a):
     s, n = a; im = Image.open(f'{H}/frames/{s}/{n}').convert('RGB'); b = []
-    for d, w, q in (('fs', 854, 60),): o = f'{H}/page/{d}/{s}/{n[:-4]}.webp'; im.resize((w, 480), Image.LANCZOS).save(o, quality=q, method=6); b.append(os.path.getsize(o))
+    for d, w, q in (('fs', 768, 50),): o = f'{H}/page/{d}/{s}/{n[:-4]}.webp'; im.resize((w, w * 9 // 16), Image.LANCZOS).save(o, quality=q, method=6); b.append(os.path.getsize(o))
     return b
 if __name__ == '__main__':
     todo = []; [os.makedirs(f'{H}/page/{d}/{s}', exist_ok=True) for d in ('fs',) for s in SETS]

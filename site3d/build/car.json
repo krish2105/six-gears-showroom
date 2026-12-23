@@ -1,10 +1,7 @@
 {
  "meshes": [
-  "Body|Bright_Bar",
-  "Body|Cast",
   "Body|Chrome",
   "Body|Clear",
-  "Body|Dashboard",
   "Body|Gap",
   "Body|Gloss_Black",
   "Body|Inner_Black",
@@ -12,36 +9,131 @@
   "Body|Lens_Dark",
   "Body|Light_Guide",
   "Body|Liner",
-  "Body|Mirror_Glass",
   "Body|Paint",
-  "Body|Piano_Black",
   "Body|Plate",
   "Body|Plate_Ink",
   "Body|Projector_Lens",
   "Body|Reflector",
-  "Body|Reflector_Red",
-  "Body|Roof_Lining",
   "Body|Satin_Aluminium",
   "Body|Satin_Black",
-  "Body|Satin_Grey",
-  "Body|Seat",
   "Body|Side_Glass",
   "Body|Smoked_Metal",
   "Body|Tail_Cover",
-  "Body|Tail_Grey",
-  "Body|Tail_Red",
-  "Body|Tail_Smoke",
   "Body|Window_Glass",
   "Body|Window_Trim",
   "Body|Windscreen_Clear",
-  "Spin_RL|Bolt",
+  "Bonnet|Gap",
+  "Bonnet|Paint",
+  "Boot|Chrome",
+  "Boot|Gap",
+  "Boot|Gloss_Black",
+  "Boot|Lamp_Black",
+  "Boot|Paint",
+  "Boot|Plate",
+  "Boot|Plate_Ink",
+  "Boot|Satin_Black",
+  "Boot|Tail_Cover",
+  "DoorFL|Chrome",
+  "DoorFL|Gap",
+  "DoorFL|Gloss_Black",
+  "DoorFL|Mirror_Glass",
+  "DoorFL|Paint",
+  "DoorFL|Satin_Black",
+  "DoorFL|Tail_Grey",
+  "DoorFL|Window_Glass",
+  "DoorFL|Window_Trim",
+  "DoorFR|Chrome",
+  "DoorFR|Gap",
+  "DoorFR|Gloss_Black",
+  "DoorFR|Mirror_Glass",
+  "DoorFR|Paint",
+  "DoorFR|Satin_Black",
+  "DoorFR|Tail_Grey",
+  "DoorFR|Window_Glass",
+  "DoorFR|Window_Trim",
+  "DoorRL|Chrome",
+  "DoorRL|Gap",
+  "DoorRL|Gloss_Black",
+  "DoorRL|Paint",
+  "DoorRL|Window_Glass",
+  "DoorRL|Window_Trim",
+  "DoorRR|Chrome",
+  "DoorRR|Gap",
+  "DoorRR|Gloss_Black",
+  "DoorRR|Paint",
+  "DoorRR|Window_Glass",
+  "DoorRR|Window_Trim",
+  "NewBody|Bright_Bar",
+  "NewBody|Chrome",
+  "NewBody|Clear",
+  "NewBody|Gap",
+  "NewBody|Gloss_Black",
+  "NewBody|Inner_Black",
+  "NewBody|Paint",
+  "NewBody|Piano_Black",
+  "NewBody|Projector_Lens",
+  "NewBody|Reflector",
+  "NewBody|Reflector_Red",
+  "NewBody|Satin_Black",
+  "NewBody|Satin_Grey",
+  "NewBody|Smoked_Metal",
+  "NewBody|Tail_Grey",
+  "NewBody|Tail_Red",
+  "NewBody|Tail_Smoke",
+  "NewBoot|Bright_Bar",
+  "NewBoot|Reflector",
+  "NewBoot|Tail_Grey",
+  "NewBoot|Tail_Red",
+  "NewBoot|Tail_Smoke",
+  "NewSpin_RL|Bolt",
+  "NewSpin_RL|Gloss_Black",
+  "NewSpin_RL|Machined",
+  "NewSpin_RL|Wheel_Black",
+  "NewSpin_RR|Bolt",
+  "NewSpin_RR|Gloss_Black",
+  "NewSpin_RR|Machined",
+  "NewSpin_RR|Wheel_Black",
+  "OldBody|Bright_Bar",
+  "OldBody|Chrome",
+  "OldBody|Clear",
+  "OldBody|Gloss_Black",
+  "OldBody|Piano_Black",
+  "OldBody|Projector_Lens",
+  "OldBody|Reflector",
+  "OldBody|Reflector_Red",
+  "OldBody|Satin_Aluminium",
+  "OldBody|Satin_Black",
+  "OldBody|Satin_Grey",
+  "OldBody|Tail_Grey",
+  "OldBody|Tail_Red",
+  "OldBody|Tail_Smoke",
+  "OldBoot|Bright_Bar",
+  "OldBoot|Reflector",
+  "OldBoot|Tail_Grey",
+  "OldBoot|Tail_Red",
+  "OldBoot|Tail_Smoke",
+  "OldSpin_RL|Bolt",
+  "OldSpin_RL|Machined",
+  "OldSpin_RL|Wheel_Black",
+  "OldSpin_RR|Bolt",
+  "OldSpin_RR|Machined",
+  "OldSpin_RR|Wheel_Black",
+  "Simple|Dashboard",
+  "Simple|Gloss_Black",
+  "Simple|Inner_Black",
+  "Simple|Roof_Lining",
+  "Simple|Seat",
+  "Simple|Tail_Red",
+  "Simple2|Cast",
+  "Simple2|Inner_Black",
+  "Simple2|Satin_Black",
+  "Simple2|Smoked_Metal",
   "Spin_RL|Cast",
   "Spin_RL|Disc",
   "Spin_RL|Gloss_Black",
   "Spin_RL|Machined",
   "Spin_RL|Tyre",
   "Spin_RL|Wheel_Black",
-  "Spin_RR|Bolt",
   "Spin_RR|Cast",
   "Spin_RR|Disc",
   "Spin_RR|Gloss_Black",
@@ -52,26 +144,6 @@
   "Steer_RR|Cast"
  ],
  "materials": {
-  "Light_Guide": {
-   "color": [
-    0.5,
-    0.52,
-    0.55
-   ],
-   "metallic": 0.0,
-   "rough": 0.18,
-   "trans": 0.0,
-   "coat": 0.6,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    0.9,
-    0.95,
-    1.0
-   ],
-   "emitK": 0.1
-  },
   "Paint": {
    "color": [
     0.78,
@@ -83,126 +155,6 @@
    "trans": 0.0,
    "coat": 1.0,
    "coatRough": 0.015,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Tail_Smoke": {
-   "color": [
-    0.05,
-    0.052,
-    0.056
-   ],
-   "metallic": 0.3,
-   "rough": 0.22,
-   "trans": 0.0,
-   "coat": 0.6,
-   "coatRough": 0.05,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Plate": {
-   "color": [
-    0.8,
-    0.8,
-    0.79
-   ],
-   "metallic": 0.0,
-   "rough": 0.38,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Piano_Black": {
-   "color": [
-    0.007,
-    0.007,
-    0.008
-   ],
-   "metallic": 0.0,
-   "rough": 0.3,
-   "trans": 0.0,
-   "coat": 1.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Disc": {
-   "color": [
-    0.42,
-    0.41,
-    0.4
-   ],
-   "metallic": 1.0,
-   "rough": 0.3,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Tyre": {
-   "color": [
-    0.04,
-    0.04,
-    0.043
-   ],
-   "metallic": 0.0,
-   "rough": 0.62,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Inner_Black": {
-   "color": [
-    0.006,
-    0.006,
-    0.006
-   ],
-   "metallic": 0.0,
-   "rough": 0.8,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
    "ior": 1.5,
    "alpha": 1.0,
    "emit": [
@@ -232,7 +184,7 @@
    ],
    "emitK": 0.0
   },
-  "Windscreen_Clear": {
+  "Clear": {
    "nodes": [
     "OUTPUT_MATERIAL",
     "MIX_SHADER",
@@ -244,57 +196,17 @@
     "MATH"
    ]
   },
-  "Cast": {
+  "Liner": {
    "color": [
-    0.24,
-    0.24,
-    0.24
+    0.01,
+    0.01,
+    0.01
    ],
-   "metallic": 0.8,
-   "rough": 0.55,
+   "metallic": 0.0,
+   "rough": 0.9,
    "trans": 0.0,
    "coat": 0.0,
    "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Lamp_Black": {
-   "color": [
-    0.01,
-    0.01,
-    0.012
-   ],
-   "metallic": 0.0,
-   "rough": 0.22,
-   "trans": 0.0,
-   "coat": 0.6,
-   "coatRough": 0.06,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Gloss_Black": {
-   "color": [
-    0.006,
-    0.006,
-    0.007
-   ],
-   "metallic": 0.0,
-   "rough": 0.25,
-   "trans": 0.0,
-   "coat": 1.0,
-   "coatRough": 0.02,
    "ior": 1.5,
    "alpha": 1.0,
    "emit": [
@@ -324,11 +236,203 @@
    ],
    "emitK": 0.0
   },
+  "Window_Glass": {
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "MIX_SHADER",
+    "BSDF_TRANSPARENT",
+    "BSDF_GLOSSY",
+    "FRESNEL",
+    "NEW_GEOMETRY",
+    "MATH",
+    "MATH"
+   ]
+  },
+  "Machined": {
+   "color": [
+    0.93,
+    0.92,
+    0.9
+   ],
+   "metallic": 1.0,
+   "rough": 0.46,
+   "trans": 0.0,
+   "coat": 0.5,
+   "coatRough": 0.1,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
   "Seat": {
    "color": [
     0.05,
     0.049,
     0.05
+   ],
+   "metallic": 0.0,
+   "rough": 0.62,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Tail_Smoke": {
+   "color": [
+    0.05,
+    0.052,
+    0.056
+   ],
+   "metallic": 0.3,
+   "rough": 0.22,
+   "trans": 0.0,
+   "coat": 0.6,
+   "coatRough": 0.05,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Inner_Black": {
+   "color": [
+    0.006,
+    0.006,
+    0.006
+   ],
+   "metallic": 0.0,
+   "rough": 0.8,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Satin_Black": {
+   "color": [
+    0.028,
+    0.028,
+    0.03
+   ],
+   "metallic": 0.0,
+   "rough": 0.42,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Plate": {
+   "color": [
+    0.8,
+    0.8,
+    0.79
+   ],
+   "metallic": 0.0,
+   "rough": 0.38,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Chrome": {
+   "color": [
+    0.86,
+    0.87,
+    0.88
+   ],
+   "metallic": 1.0,
+   "rough": 0.045,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Reflector": {
+   "color": [
+    0.9,
+    0.91,
+    0.92
+   ],
+   "metallic": 1.0,
+   "rough": 0.07,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Bright_Bar": {
+   "color": [
+    0.9,
+    0.9,
+    0.89
+   ],
+   "metallic": 1.0,
+   "rough": 0.13,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    0.016,
+    0.012
+   ],
+   "emitK": 0.0
+  },
+  "Tyre": {
+   "color": [
+    0.04,
+    0.04,
+    0.043
    ],
    "metallic": 0.0,
    "rough": 0.62,
@@ -364,14 +468,14 @@
    ],
    "emitK": 0.0
   },
-  "Plate_Ink": {
+  "Window_Trim": {
    "color": [
-    0.012,
-    0.012,
-    0.014
+    0.01,
+    0.01,
+    0.011
    ],
    "metallic": 0.0,
-   "rough": 0.5,
+   "rough": 0.46,
    "trans": 0.0,
    "coat": 0.0,
    "coatRough": 0.03,
@@ -384,14 +488,34 @@
    ],
    "emitK": 0.0
   },
-  "Reflector": {
+  "Projector_Lens": {
    "color": [
-    0.9,
-    0.91,
-    0.92
+    0.8,
+    0.82,
+    0.84
+   ],
+   "metallic": 0.0,
+   "rough": 0.12,
+   "trans": 0.35,
+   "coat": 1.0,
+   "coatRough": 0.03,
+   "ior": 1.45,
+   "alpha": 1.0,
+   "emit": [
+    0.92,
+    0.96,
+    1.0
+   ],
+   "emitK": 0.12
+  },
+  "Bolt": {
+   "color": [
+    0.3,
+    0.3,
+    0.31
    ],
    "metallic": 1.0,
-   "rough": 0.07,
+   "rough": 0.35,
    "trans": 0.0,
    "coat": 0.0,
    "coatRough": 0.03,
@@ -404,14 +528,34 @@
    ],
    "emitK": 0.0
   },
-  "Satin_Grey": {
+  "Lamp_Black": {
    "color": [
-    0.075,
-    0.076,
-    0.078
+    0.01,
+    0.01,
+    0.012
    ],
    "metallic": 0.0,
-   "rough": 0.4,
+   "rough": 0.22,
+   "trans": 0.0,
+   "coat": 0.6,
+   "coatRough": 0.06,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Roof_Lining": {
+   "color": [
+    0.34,
+    0.335,
+    0.32
+   ],
+   "metallic": 0.0,
+   "rough": 0.9,
    "trans": 0.0,
    "coat": 0.0,
    "coatRough": 0.03,
@@ -444,14 +588,14 @@
    ],
    "emitK": 0.0
   },
-  "Bright_Bar": {
+  "Dashboard": {
    "color": [
-    0.9,
-    0.9,
-    0.89
+    0.028,
+    0.028,
+    0.03
    ],
-   "metallic": 1.0,
-   "rough": 0.13,
+   "metallic": 0.0,
+   "rough": 0.55,
    "trans": 0.0,
    "coat": 0.0,
    "coatRough": 0.03,
@@ -459,30 +603,10 @@
    "alpha": 1.0,
    "emit": [
     1.0,
-    0.016,
-    0.012
-   ],
-   "emitK": 0.0
-  },
-  "Projector_Lens": {
-   "color": [
-    0.8,
-    0.82,
-    0.84
-   ],
-   "metallic": 0.0,
-   "rough": 0.12,
-   "trans": 0.35,
-   "coat": 1.0,
-   "coatRough": 0.03,
-   "ior": 1.45,
-   "alpha": 1.0,
-   "emit": [
-    0.92,
-    0.96,
+    1.0,
     1.0
    ],
-   "emitK": 0.12
+   "emitK": 0.0
   },
   "Side_Glass": {
    "color": [
@@ -504,16 +628,136 @@
    ],
    "emitK": 0.0
   },
-  "Liner": {
+  "Piano_Black": {
    "color": [
-    0.01,
-    0.01,
-    0.01
+    0.007,
+    0.007,
+    0.008
    ],
    "metallic": 0.0,
-   "rough": 0.9,
+   "rough": 0.3,
+   "trans": 0.0,
+   "coat": 1.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Cast": {
+   "color": [
+    0.24,
+    0.24,
+    0.24
+   ],
+   "metallic": 0.8,
+   "rough": 0.55,
    "trans": 0.0,
    "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Disc": {
+   "color": [
+    0.42,
+    0.41,
+    0.4
+   ],
+   "metallic": 1.0,
+   "rough": 0.3,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Gloss_Black": {
+   "color": [
+    0.006,
+    0.006,
+    0.007
+   ],
+   "metallic": 0.0,
+   "rough": 0.25,
+   "trans": 0.0,
+   "coat": 1.0,
+   "coatRough": 0.02,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Light_Guide": {
+   "color": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "metallic": 0.0,
+   "rough": 0.18,
+   "trans": 0.0,
+   "coat": 0.6,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    0.9,
+    0.95,
+    1.0
+   ],
+   "emitK": 0.1
+  },
+  "Lens_Dark": {
+   "color": [
+    0.02,
+    0.022,
+    0.026
+   ],
+   "metallic": 0.0,
+   "rough": 0.02,
+   "trans": 0.0,
+   "coat": 1.0,
+   "coatRough": 0.0,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Reflector_Red": {
+   "color": [
+    0.1,
+    0.004,
+    0.006
+   ],
+   "metallic": 0.0,
+   "rough": 0.2,
+   "trans": 0.0,
+   "coat": 1.0,
    "coatRough": 0.03,
    "ior": 1.5,
    "alpha": 1.0,
@@ -544,46 +788,6 @@
    ],
    "emitK": 0.0
   },
-  "Wheel_Black": {
-   "color": [
-    0.012,
-    0.012,
-    0.013
-   ],
-   "metallic": 0.2,
-   "rough": 0.3,
-   "trans": 0.0,
-   "coat": 0.8,
-   "coatRough": 0.06,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Reflector_Red": {
-   "color": [
-    0.1,
-    0.004,
-    0.006
-   ],
-   "metallic": 0.0,
-   "rough": 0.2,
-   "trans": 0.0,
-   "coat": 1.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
   "Tail_Cover": {
    "nodes": [
     "OUTPUT_MATERIAL",
@@ -596,158 +800,14 @@
     "MATH"
    ]
   },
-  "Satin_Black": {
+  "Plate_Ink": {
    "color": [
-    0.028,
-    0.028,
-    0.03
+    0.012,
+    0.012,
+    0.014
    ],
    "metallic": 0.0,
-   "rough": 0.42,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Machined": {
-   "color": [
-    0.93,
-    0.92,
-    0.9
-   ],
-   "metallic": 1.0,
-   "rough": 0.46,
-   "trans": 0.0,
-   "coat": 0.5,
-   "coatRough": 0.1,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Dashboard": {
-   "color": [
-    0.028,
-    0.028,
-    0.03
-   ],
-   "metallic": 0.0,
-   "rough": 0.55,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Lens_Dark": {
-   "color": [
-    0.02,
-    0.022,
-    0.026
-   ],
-   "metallic": 0.0,
-   "rough": 0.02,
-   "trans": 0.0,
-   "coat": 1.0,
-   "coatRough": 0.0,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Window_Trim": {
-   "color": [
-    0.01,
-    0.01,
-    0.011
-   ],
-   "metallic": 0.0,
-   "rough": 0.46,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Chrome": {
-   "color": [
-    0.86,
-    0.87,
-    0.88
-   ],
-   "metallic": 1.0,
-   "rough": 0.045,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Clear": {
-   "nodes": [
-    "OUTPUT_MATERIAL",
-    "MIX_SHADER",
-    "BSDF_TRANSPARENT",
-    "BSDF_GLOSSY",
-    "FRESNEL",
-    "NEW_GEOMETRY",
-    "MATH",
-    "MATH"
-   ]
-  },
-  "Window_Glass": {
-   "nodes": [
-    "OUTPUT_MATERIAL",
-    "MIX_SHADER",
-    "BSDF_TRANSPARENT",
-    "BSDF_GLOSSY",
-    "FRESNEL",
-    "NEW_GEOMETRY",
-    "MATH",
-    "MATH"
-   ]
-  },
-  "Roof_Lining": {
-   "color": [
-    0.34,
-    0.335,
-    0.32
-   ],
-   "metallic": 0.0,
-   "rough": 0.9,
+   "rough": 0.5,
    "trans": 0.0,
    "coat": 0.0,
    "coatRough": 0.03,
@@ -780,14 +840,46 @@
    ],
    "emitK": 0.0
   },
-  "Bolt": {
+  "Windscreen_Clear": {
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "MIX_SHADER",
+    "BSDF_TRANSPARENT",
+    "BSDF_GLOSSY",
+    "FRESNEL",
+    "NEW_GEOMETRY",
+    "MATH",
+    "MATH"
+   ]
+  },
+  "Wheel_Black": {
    "color": [
-    0.3,
-    0.3,
-    0.31
+    0.012,
+    0.012,
+    0.013
    ],
-   "metallic": 1.0,
-   "rough": 0.35,
+   "metallic": 0.2,
+   "rough": 0.3,
+   "trans": 0.0,
+   "coat": 0.8,
+   "coatRough": 0.06,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Satin_Grey": {
+   "color": [
+    0.075,
+    0.076,
+    0.078
+   ],
+   "metallic": 0.0,
+   "rough": 0.4,
    "trans": 0.0,
    "coat": 0.0,
    "coatRough": 0.03,
@@ -829,6 +921,86 @@
     0.8043226003646851,
     0.30799999833106995
    ]
+  }
+ },
+ "parts": {
+  "Bonnet": {
+   "at": [
+    -0.3,
+    0,
+    0.985
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "open": -47.0
+  },
+  "Boot": {
+   "at": [
+    -3.075,
+    0,
+    1.06
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "open": 74.0
+  },
+  "DoorFR": {
+   "at": [
+    -0.462,
+    -0.795,
+    0.6
+   ],
+   "axis": [
+    0.03,
+    0,
+    1
+   ],
+   "open": 62.0
+  },
+  "DoorFL": {
+   "at": [
+    -0.462,
+    0.795,
+    0.6
+   ],
+   "axis": [
+    0.03,
+    0,
+    1
+   ],
+   "open": -62.0
+  },
+  "DoorRR": {
+   "at": [
+    -1.59,
+    -0.795,
+    0.6
+   ],
+   "axis": [
+    0.03,
+    0,
+    1
+   ],
+   "open": 64.0
+  },
+  "DoorRL": {
+   "at": [
+    -1.59,
+    0.795,
+    0.6
+   ],
+   "axis": [
+    0.03,
+    0,
+    1
+   ],
+   "open": -64.0
   }
  }
 }

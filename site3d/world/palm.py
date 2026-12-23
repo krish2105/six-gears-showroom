@@ -1,0 +1,23 @@
+"""Our own palms: a leaning coconut palm and a stout date palm."""
+import bpy, numpy as np, math
+rng = np.random.default_rng(5)
+def unit(v): return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
+def mat(name, col, rough=.55, through=0., noise=None):
+    m = bpy.data.materials.new(name); m.use_nodes = True; n = m.node_tree.nodes['Principled BSDF']; n.inputs['Base Color'].default_value = (*col, 1); n.inputs['Roughness'].default_value = rough; nt = m.node_tree
+    if noise: t = nt.nodes.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = noise[0]; r = nt.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].color = (*col, 1); r.color_ramp.elements[1].color = (*noise[1], 1); r.color_ramp.elements[0].position = .35; r.color_ramp.elements[1].position = .65; nt.links.new(t.outputs['Fac'], r.inputs[0]); nt.links.new(r.outputs[0], n.inputs['Base Color'])
+    if through: tr = nt.nodes.new('ShaderNodeBsdfTranslucent'); tr.inputs[0].default_value = (col[0] * 1.9, col[1] * 1.7, col[2] * .8, 1); mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = through; out = nt.nodes['Material Output']; nt.links.new(n.outputs[0], mx.inputs[1]); nt.links.new(tr.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
+    return m
+def obj(name, V, F, m, smooth=False): me = bpy.data.meshes.new(name); me.from_pydata([tuple(map(float, v)) for v in V], [], F); me.materials.append(m); me.polygons.foreach_set('use_smooth', [smooth] * len(me.polygons)); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+def palm(kind):
+    coco = kind == 'coconut'; H = 9.2 if coco else 6.0; lean = 1.5 if coco else .15; t = np.linspace(0, 1, 90); path = np.stack([lean * t ** 1.8, .25 * np.sin(t * 3) * (1 if coco else .2), H * t], -1); rad = (.17 - .07 * t + .16 * np.exp(-t * 16)) if coco else (.30 - .03 * t + .05 * np.exp(-t * 10)); rad = rad * (1 + (.05 if coco else .10) * (np.arange(90) % 2)); a = np.linspace(0, 2 * np.pi, 16, endpoint=False)
+    V = (path[:, None] + rad[:, None, None] * np.stack([np.cos(a), np.sin(a), 0 * a], -1)[None]).reshape(-1, 3); F = [(i * 16 + j, i * 16 + (j + 1) % 16, (i + 1) * 16 + (j + 1) % 16, (i + 1) * 16 + j) for i in range(89) for j in range(16)]; out = [obj('Trunk', V, F, mat('Trunk', (.20, .16, .12), .85, noise=(9., (.33, .28, .22))))]
+    top = path[-1]; V, F, S, SF = [], [], [], []; N = 30 if coco else 46; L = 3.6 if coco else 2.9
+    for k in range(N):
+        az = k * 2.39996; up = np.interp(k / N, [0, .5, 1], [1.25, .45, -.55 if coco else -.35]) + rng.normal(0, .07); l = L * rng.uniform(.86, 1.06) * (1 if k > 3 else .72); s = np.linspace(0, 1, 46); drop = (1.15 if coco else .75) * s ** 2 * l * .62; r = s * l * math.cos(up) if True else s; h = s * l * math.sin(up) - drop; d = np.array([math.cos(az), math.sin(az), 0]); P = top + d * r[:, None] + np.array([0, 0, 1.]) * h[:, None]; T_ = unit(np.gradient(P, axis=0)); side = np.array([-d[1], d[0], 0.]); tw = rng.normal(0, .12); side = side * math.cos(tw) + np.array([0, 0, 1]) * math.sin(tw)
+        for i in range(45): w = .028 * (1 - s[i]) + .006; b = len(S); S += [P[i] - side * w, P[i] + side * w, P[i + 1] + side * w, P[i + 1] - side * w]; SF.append((b, b + 1, b + 2, b + 3))
+        for q in np.linspace(.10, .985, 74 if coco else 88):
+            p = np.array([np.interp(q, s, P[:, j]) for j in range(3)]); tt = unit(np.array([np.interp(q, s, T_[:, j]) for j in range(3)])); ll = (.62 if coco else .40) * math.sin(math.pi * min(1, .14 + q * .92)) ** .6 * rng.uniform(.88, 1.08); up_ = unit(np.cross(tt, side)); up_ = up_ if up_[2] > 0 else -up_
+            for sg in (-1, 1): dr = unit(side * sg * .86 + tt * .62 + up_ * (.10 if coco else .42) + rng.normal(0, .05, 3)); tip = p + dr * ll + np.array([0, 0, -1.]) * ll * (.52 if coco else .10); mid = p + dr * ll * .5 + np.array([0, 0, -1.]) * ll * (.10 if coco else .02); w = tt * (.020 if coco else .012); b = len(V); V += [p - w * .6, p + w * .6, mid + w, mid - w, tip]; F += [(b, b + 1, b + 2, b + 3), (b + 3, b + 2, b + 4)]
+    out += [obj('Leaves', V, F, mat('Leaf', (.055, .105, .022) if coco else (.10, .13, .065), .42, .35, noise=(.9, (.10, .14, .03) if coco else (.15, .17, .09)))), obj('Stems', S, SF, mat('Stem', (.16, .17, .05)))]
+    for k in range(9 if coco else 0): bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=.13, location=tuple(top + [.28 * math.cos(k * 1.7), .28 * math.sin(k * 1.7), -.22 - .07 * (k % 3)])); o = bpy.context.object; o.data.materials.append(bpy.data.materials.get('Nut') or mat('Nut', (.12, .14, .04), .5)); out.append(o)
+    return out

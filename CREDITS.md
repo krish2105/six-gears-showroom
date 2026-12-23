@@ -1,6 +1,6 @@
 # Credits
 
-The model, the film, the page, the words, the music and the engine sound were made for this project.
+The model, the film, the page, the words, the music, the engine sound, the four roads and their buildings, signs and traffic were made for this project. The shop names on the signs are made up.
 
 | What | From | Licence |
 |---|---|---|
@@ -8,12 +8,15 @@ The model, the film, the page, the words, the music and the engine sound were ma
 | `reel/page/hdri/daylight.hdr` | [Kloofendal 43d Clear](https://polyhaven.com/a/kloofendal_43d_clear), Poly Haven | CC0 |
 | `reel/page/hdri/golden-hour.hdr` | [Qwantani Dusk 2](https://polyhaven.com/a/qwantani_dusk_2), Poly Haven | CC0 |
 | `reel/page/hdri/night-city.hdr` | [Shanghai Bund](https://polyhaven.com/a/shanghai_bund), Poly Haven | CC0 |
+| Skies of three roads in `reel/page/world/` | [Kloofendal Overcast](https://polyhaven.com/a/kloofendal_overcast_puresky), [Qwantani Sunset](https://polyhaven.com/a/qwantani_sunset_puresky), [Qwantani Late Afternoon](https://polyhaven.com/a/qwantani_late_afternoon_puresky), Poly Haven | CC0 |
+| Ground, rock and wall surfaces in `reel/page/world/` | [Asphalt 02](https://polyhaven.com/a/asphalt_02), [Mossy Rock](https://polyhaven.com/a/mossy_rock), [Cliff Side](https://polyhaven.com/a/cliff_side), [Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock), [Coast Sand 01](https://polyhaven.com/a/coast_sand_01), [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008), [Damaged Plaster](https://polyhaven.com/a/damaged_plaster), [Concrete Pavement](https://polyhaven.com/a/concrete_pavement), Poly Haven | CC0 |
+| Trees and plants on the roads (the palms are our own) | [Jacaranda Tree](https://polyhaven.com/a/jacaranda_tree), [Tree Small 02](https://polyhaven.com/a/tree_small_02), [Fern 02](https://polyhaven.com/a/fern_02), [Searsia Lucida](https://polyhaven.com/a/searsia_lucida), Poly Haven | CC0 |
 | Anybody typeface | The Anybody Project Authors (Etcetera Type Co) | [SIL OFL 1.1](reel/fonts/OFL.txt) |
 | Hanken Grotesk typeface | The Hanken Grotesk Project Authors | [SIL OFL 1.1](reel/page/fonts/HANKEN-OFL.txt) |
 | three.js, meshoptimizer, fflate (inside `reel/page/studio/`) | Their authors | [MIT](reel/page/licences.txt) |
 
 Other photos were used only to measure the car. None of them are in this repository.
 
-Facts on the page come from CarWale, Volkswagen India's brochure and Global NCAP. The page links to each of them.
+Facts on the page come from CarWale, GaadiWaadi, Volkswagen India's brochure and Global NCAP. The page links to each of them.
 
 The shape of the real car, and the names Volkswagen, Virtus, Topline and TSI, belong to Volkswagen. This project is not made, approved or paid for by Volkswagen.

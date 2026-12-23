@@ -1,0 +1,9 @@
+// shared by the packing scripts: reads what Blender wrote, compresses what the page loads
+import { createRequire } from 'node:module'; import { inflateRawSync } from 'node:zlib'
+const need = createRequire(import.meta.url), { NodeIO } = need('@gltf-transform/core'), { ALL_EXTENSIONS, EXTMeshoptCompression } = need('@gltf-transform/extensions'), { reorder, quantize } = need('@gltf-transform/functions'), M = need('meshoptimizer')
+export async function meshopt() { await Promise.all([M.MeshoptEncoder.ready, M.MeshoptDecoder.ready, M.MeshoptSimplifier.ready]); return M }
+export function npz(b) { const o = {}; let e = b.length - 22; while (b.readUInt32LE(e) !== 0x06054b50) e--; let p = b.readUInt32LE(e + 16), n = b.readUInt16LE(e + 10); while (n--) { const m = b.readUInt16LE(p + 10), cs = b.readUInt32LE(p + 20), nl = b.readUInt16LE(p + 28), xl = b.readUInt16LE(p + 30), cl = b.readUInt16LE(p + 32), at = b.readUInt32LE(p + 42), name = b.toString('utf8', p + 46, p + 46 + nl).replace('.npy', ''), s = at + 30 + b.readUInt16LE(at + 26) + b.readUInt16LE(at + 28), raw = b.subarray(s, s + (cs === 0xffffffff ? 1e10 : cs)), d = m ? inflateRawSync(raw) : raw, h = 10 + d.readUInt16LE(8), head = d.toString('latin1', 10, h), A = head.includes("'<f4'") ? Float32Array : Uint32Array, u = new Uint8Array(d.length - h); u.set(d.subarray(h)); o[name] = new A(u.buffer, 0, u.length >> 2); p += 46 + nl + xl + cl } return o }
+export async function save(doc, file, normalBits = 12) {
+  await doc.transform(reorder({ encoder: M.MeshoptEncoder }), quantize({ quantizePosition: 16, quantizeNormal: normalBits, quantizeTexcoord: 14, quantizeColor: 8 })); doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE })
+  await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': M.MeshoptEncoder, 'meshopt.decoder': M.MeshoptDecoder }).write(file, doc)
+}

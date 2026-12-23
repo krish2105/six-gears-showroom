@@ -6,7 +6,7 @@ if os.path.isdir(keep): old = H + '/.vercel-link'; shutil.rmtree(old, ignore_err
 shutil.rmtree(O, ignore_errors=True); shutil.copytree(P, O, ignore=shutil.ignore_patterns('serve.mjs', '.*', '*-raw*'))
 if old: shutil.move(old, keep)
 immut = [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'}]; day = [{'key': 'Cache-Control', 'value': 'public, max-age=86400, stale-while-revalidate=604800'}]
-json.dump({'headers': [{'source': '/fs/(.*)', 'headers': day}, {'source': '/film/([0-9a-f]+)/(.*)', 'headers': immut}, {'source': '/(hdri|fonts)/(.*)', 'headers': immut}, {'source': '/models/(.*)', 'headers': day}, {'source': '/models/(.*).glb', 'headers': [{'key': 'Content-Type', 'value': 'model/gltf-binary'}]}, {'source': '/(.*)', 'headers': [{'key': 'X-Content-Type-Options', 'value': 'nosniff'}, {'key': 'Referrer-Policy', 'value': 'strict-origin-when-cross-origin'}]}]}, open(O + '/vercel.json', 'w'), indent=1)
+json.dump({'headers': [{'source': '/fs/(.*)', 'headers': day}, {'source': '/film/([0-9a-f]+)/(.*)', 'headers': immut}, {'source': '/(hdri|fonts)/(.*)', 'headers': immut}, {'source': '/models/(.*)', 'headers': day}, {'source': '/world/(.*)', 'headers': day}, {'source': '/models/(.*).glb', 'headers': [{'key': 'Content-Type', 'value': 'model/gltf-binary'}]}, {'source': '/(.*)', 'headers': [{'key': 'X-Content-Type-Options', 'value': 'nosniff'}, {'key': 'Referrer-Policy', 'value': 'strict-origin-when-cross-origin'}]}]}, open(O + '/vercel.json', 'w'), indent=1)
 open(O + '/.vercelignore', 'w').write('.env*\n.gitignore\n.vercel\n')
 if any(f.startswith('.env') for f in os.listdir(O)): raise SystemExit('a private .env file is in the site folder')
 bad, size, n = [], 0, 0

@@ -30,3 +30,4 @@ def build(M):
     for xi, ri in zip(x, rr):
         Q = K.P(uu, np.full(300, float(ri))); zt = np.interp(-xi, [.62, 1.4, 2.62], [.955, .975, .990]); k = int(np.argmin(np.abs(Q[:200, 2] - zt))); q.append([xi, Q[k, 1] + .085, zt])
     add('Door_Tops', both(bar(np.array(q), np.tile([0, 0, 1.], (50, 1)), .10, .045, .015)), M['dash'])          # placed from the door skin itself, so it can never show through it
+    yy = np.linspace(-.66, .66, 40); c = np.stack([-.335 + .115 * np.abs(yy / .70) ** 2.2 - .055, yy, 1.018 - .03 * (yy / .66) ** 2], -1); add('Cowl', bar(c, np.tile([.2, 0, 1.], (40, 1)), .14, .012, .004), M['satin'])

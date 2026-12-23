@@ -30,16 +30,16 @@ def math_(nt, op, a, b=None, c=None):
     return n.outputs[0]
 
 
-def load_car():
+def load_car(face=False):
     """All parts in one collection that is only ever shown through instances; each instance carries its own paint and lamp switch."""
     M = S.materials(); car = bpy.data.collections.new('Car'); cache = os.path.join(HERE, '..', 'renders', 'cache'); fair = dict(np.load(os.path.join(cache, 'fair.npz'))) if os.path.exists(os.path.join(cache, 'fair.npz')) and not os.environ.get('RAW') else {}
-    for p in ('body', 'lamp', 'nose', 'wheel', 'inner', 'side', 'back', 'tail', 'detail', 'cabin'):
+    for p in ('body', 'lamp', 'nose', 'wheel', 'inner', 'side', 'back', 'tail', 'detail', 'cabin') + (('face',) if face else ()):
         with bpy.data.libraries.load(os.path.join(cache, p + '.blend')) as (src, dst): dst.objects = src.objects
         for o in dst.objects:
             for s in o.material_slots: s.material = bpy.data.materials[s.material.name.split('.')[0]]
             car.objects.link(o)
             if o.name in fair and len(o.data.vertices) == len(fair[o.name]): o.data.normals_split_custom_set_from_vertices(fair[o.name].tolist())
-            if p == 'wheel': o['wheel'] = 1
+            if p == 'wheel' or o.name.startswith('Face_Wheel_'): o['wheel'] = 1
     # ---- four wheels that can turn: the straight-ahead rear pair is reused in front
     from wheel import HUB2, PT; HUB = PT['hub_f']; hubs = dict(FR=HUB, FL=HUB * [1, -1, 1], RR=HUB2, RL=HUB2 * [1, -1, 1]); piv = {}
     for k, h in hubs.items():

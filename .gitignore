@@ -13,6 +13,7 @@ __pycache__/
 /reel/frames/
 /reel/site/
 /site3d/build/*.npz
+/site3d/build/trees/
 /site3d/build/.repaired
 /site3d/build/shadow-view.png
 /model/belt_check.npz

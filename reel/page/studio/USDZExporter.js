@@ -1,4 +1,4 @@
-import { f as e, kt as t, p as n } from "./three.core.js";
+import { f as e, jt as t, p as n } from "./three.core.js";
 // node_modules/three/examples/jsm/libs/fflate.module.js
 var r = Uint8Array, i = Uint16Array, a = Int32Array, o = new r([
 	0,

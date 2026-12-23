@@ -40,7 +40,8 @@ def edge_bar(q, w, h, off, tilt=0., r=None, du=0.):
 def build(M):
     cant = line(cant_u, U.cant[0][0] + .02, U.cant[0][-1] - .02, .009, 300)
     add('Body_Side', panel(loops=[side_loop, fuel], gap=.0052, step=.0125, edge=.005, rows=CREASES + [cant], lines=ARCH, centre=K.UC, **kw), M['paint'])
-    add('Sunroof', panel(loops=[sun], gap=.0085, step=.014, off=-.0006, centre=K.UC, hem=.008, r=.002, **kw), M['glass']); add('Sunroof_Seal', panel(loops=[inset(sun, -.004, K.UC)], gap=0, step=.02, off=-.006, centre=K.UC, hem=0, **kw), M['dark'])
+    m = panel(loops=[inset(sun, -.006, K.UC)], gap=0, step=.03, off=-.009, centre=K.UC, hem=0, **kw); add('Sunroof_Inside', Mesh(m.P, [f[::-1] for f in m.F]), M['window'])          # the tinted pane as people in the car see it
+    add('Sunroof', panel(loops=[sun], gap=.0085, step=.014, off=-.0006, centre=K.UC, hem=0, **kw), M['glass']); add('Sunroof_Seal', panel(loops=[inset(sun, -.004, K.UC)], gap=0, step=.02, off=-.006, centre=K.UC, hem=0, **kw), M['dark'])
     add('Fuel_Flap', panel(loops=[even(fuel, .004)], gap=.0040, step=.007, rows=CREASES, **kw), M['paint'])
     add('Front_Door', panel(loops=[front_door], gap=.0056, step=.0085, rows=CREASES + SILL, lines=BOWL[:5], **dkw), M['paint'])
     add('Rear_Door', panel(loops=[rear_door], gap=.0056, step=.0085, rows=CREASES + SILL, lines=ARCH + BOWL[5:], **dkw), M['paint'])
