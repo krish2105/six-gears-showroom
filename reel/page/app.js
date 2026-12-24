@@ -19,7 +19,7 @@ const GATE = [[34, 31], [34, 91], [84, 31], [84, 91], [134, 31], [134, 91]], LAB
 
 // ---- pictures: the film comes as video (film.js); separate pictures only for old browsers and for recording the reel
 import { openFilm } from './film.js'
-const img = {}, src = (s, f) => `${reel ? 'f' : 'fs'}/${s}/${String(f).padStart(4, '0')}.${ext}`
+const img = {}, src = (s, f) => `${reel ? 'f' : 'fs'}/${s}/${String(f).padStart(4, '0')}.${ext}${reel ? '' : '?v=2'}`
 function get(s, f) { const k = s + f; if (!img[k]) { const i = img[k] = new Image(); i.decoding = 'async'; i.src = src(s, f); i.onload = () => { i.ok = true; dirty = true; if (film) film.news = true } } return img[k] }
 const cv = $('#c'), g = cv.getContext('2d', { alpha: false }), view = { w: 1, h: 1 }, box = { x: 0, y: 0, w: 1, h: 1 }, tiny = document.createElement('canvas'), soft = document.createElement('canvas'), tg = tiny.getContext('2d', { alpha: false }), sg = soft.getContext('2d'); tiny.width = 24; tiny.height = 14
 let W, H, dirty = true, mask = null, film = null
