@@ -179,6 +179,8 @@ cd site3d && node page.mjs /tmp/page 1440 860 && node page.mjs /tmp/phone 390 76
 
 `site3d/play.mjs W H ROAD` drives like a person: changes lanes (tap, swipe, key), waits for a gap, stops, switches to wheel and pedals, and changes the car and its colour. `site3d/lost.mjs` checks what a visitor sees when the car file is lost on the way (once, every time, or with 3D switched off). `site3d/ar-check.mjs` asks for every driveway car in every colour and looks inside each file, and `site3d/pace.mjs` times the driving pictures. `site3d/taps.mjs 390 664` puts a finger on every control at phone size: is it there, is it big enough, does anything lie over it, and does something happen? Add `early` to tap before the car has loaded, or `webkit` for Safari's engine (needs `WEBKIT=` with the path to Playwright's WebKit).
 
+`site3d/maker.mjs` checks the maker's name and the contact buttons at six window sizes. The call button is only on the live website: `reel/publish.py` adds it when there is a phone number in `reel/contact.txt`, which is not part of this project.
+
 Render one set at a time. Two Blender renders at once can use up the graphics memory.
 
 ## Good to know

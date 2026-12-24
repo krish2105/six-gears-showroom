@@ -36,3 +36,6 @@ __pycache__/
 /ad/screens/
 /ad/POST*.md
 /reel/key/
+
+# the phone number for the call button: publish.py puts it into the website, it stays out of this project
+/reel/contact.txt
