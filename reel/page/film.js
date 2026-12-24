@@ -8,27 +8,32 @@ export async function openFilm(base = 'film/') {
 
   class Track {
     constructor(name, ahead, back) {
-      Object.assign(this, { name, t: ix[name], ahead, back, seg: new Map(), pics: new Map(), fly: new Set(), next: -1, at: 0, dir: 1, broke: 0, since: 0 })
+      Object.assign(this, { name, t: ix[name], ahead, back, seg: new Map(), pics: new Map(), fly: new Set(), next: -1, at: 0, dir: 1, broke: 0, stall: 0, good: 0, hold: 0, since: 0 })
       this.off = []; let o = 0; this.t.size.forEach((s, i) => { if (i % this.t.seg === 0) o = 0; this.off.push(o); o += s })
     }
     has(i) { return this.seg.has(Math.floor(i / this.t.seg)) }
     start() {
-      this.next = -1; this.fly.clear(); this.dec = new VideoDecoder({ output: (f) => this.out(f), error: () => { this.next = -1; this.fly.clear(); this.broke++ } }); this.dec.configure(conf(this.t))
+      this.next = -1; this.fly.clear(); this.stall = 0; const d = this.dec = new VideoDecoder({ output: (f) => this.out(f), error: () => { if (this.dec === d) this.fail(1) } })
+      d.configure(this.broke > 2 ? { ...conf(this.t), hardwareAcceleration: 'prefer-software' } : conf(this.t))
+    }
+    fail(much) { // the video chip gave up or went quiet: a new start after a short breath, the third time without the chip; after five the page shows separate pictures
+      const d = this.dec; this.dec = null; this.next = -1; this.fly.clear(); this.good = 0; this.broke += much; this.hold = performance.now() + 150 * this.broke; try { if (d && d.state !== 'closed') d.close() } catch {}
     }
     async out(f) { // copied at once: a video chip only lends its pictures
-      const i = Math.round(f.timestamp / 1000); this.fly.delete(i); this.since = performance.now(); if (!this.near(i) || this.pics.has(i)) return f.close()
-      const slot = { bm: null }; this.pics.set(i, slot); try { slot.bm = await createImageBitmap(f) } catch { const c = document.createElement('canvas'); c.width = this.t.w; c.height = this.t.h; c.getContext('2d', { alpha: false }).drawImage(f, 0, 0); slot.bm = c }
-      f.close(); if (this.pics.get(i) !== slot) slot.bm.close?.(); else film.news = true
+      const i = Math.round(f.timestamp / 1000); this.fly.delete(i); this.since = performance.now(); this.stall = 0; if (this.broke && ++this.good > 12) this.broke = this.good = 0; if (!this.near(i) || this.pics.has(i)) return f.close()
+      const slot = { bm: null }; this.pics.set(i, slot); try { slot.bm = await createImageBitmap(f) } catch { try { const c = document.createElement('canvas'); c.width = this.t.w; c.height = this.t.h; c.getContext('2d', { alpha: false }).drawImage(f, 0, 0); slot.bm = c } catch {} }
+      f.close(); if (!slot.bm) { if (this.pics.get(i) === slot) this.pics.delete(i) } else if (this.pics.get(i) !== slot) slot.bm.close?.(); else film.news = true
     }
     near(i) { const d = (i - this.at) * this.dir; return d >= -this.back - 1 && d <= this.ahead + GOP }
     drop(all) { for (const [i, p] of this.pics) if (all || !this.near(i)) { p.bm?.close?.(); this.pics.delete(i) } }
     want(at, dir, lo, hi) { // called for every screen update: keeps the pictures ahead of the visitor unpacked
-      this.at = at; this.dir = dir; this.drop(); if (this.broke > 6) return; if (!this.dec || this.dec.state === 'closed') this.start()
-      let room = 10 - this.fly.size; if (room < 1) { if (performance.now() - this.since > 400) { this.since = performance.now(); this.dec.flush().catch(() => {}); this.next = -1; this.fly.clear() } return }
+      this.at = at; this.dir = dir; this.drop(); const now = performance.now(); if (this.broke > 4 && now > this.hold + 8000) this.broke = 3 /* and one more try later on */; if (this.broke > 4 || now < this.hold) return; if (!this.dec || this.dec.state === 'closed') try { this.start() } catch { return this.fail(1) }
+      if (this.fly.size && now - this.since > 400) { this.since = now; if (this.stall++) return this.fail(2); this.dec.flush().catch(() => {}); this.next = -1; this.fly.clear() }
+      let room = 10 - this.fly.size
       while (room > 0) {
         let j = -1; for (let k = 0; k <= this.ahead; k++) { const i = at + k * dir; if (i < lo || i > hi) break; if (!this.pics.has(i) && !this.fly.has(i)) { j = i; break } } if (j < 0 || !this.has(j)) return
         const key = j - j % GOP; let i = this.next >= key && this.next <= j ? this.next : key; if (!this.fly.size) this.since = performance.now()
-        for (; i <= j; i++) { const o = this.off[i]; this.dec.decode(new EncodedVideoChunk({ type: i % GOP ? 'delta' : 'key', timestamp: i * 1000, duration: 33333, data: new Uint8Array(this.seg.get(Math.floor(i / this.t.seg)), o, this.t.size[i]) })); this.fly.add(i); room-- } this.next = i
+        try { for (; i <= j; i++) { const o = this.off[i]; this.dec.decode(new EncodedVideoChunk({ type: i % GOP ? 'delta' : 'key', timestamp: i * 1000, duration: 33333, data: new Uint8Array(this.seg.get(Math.floor(i / this.t.seg)), o, this.t.size[i]) })); this.fly.add(i); room-- } } catch { return this.fail(1) } this.next = i
       }
     }
     get(i) { return this.pics.get(i)?.bm ?? null }
@@ -47,7 +52,7 @@ export async function openFilm(base = 'film/') {
   const feed = () => { if (window.carFirst?.()) return setTimeout(feed, 250); while (jobs < 4) { const p = pick(); if (!p) return; load(p) } }
 
   let soft = 0, lead = 0; const film = {
-    news: true, tracks: { lo, hd }, start(i = 0) { at = i; feed() }, ready: (i) => hd.has(i) && lo.has(i),
+    news: true, tracks: { lo, hd }, get sick() { return lo.broke > 1 || hd.broke > 1 }, start(i = 0) { at = i; feed() }, ready: (i) => hd.has(i) && lo.has(i),
     // the picture for frame i (within lo..hi): the sharp one when the sharp ones keep up, else the tiny one, else the nearest there is
     want(i, d, a, b) { if (d) dir = Math.sign(d); fast += (Math.abs(d) - fast) * .15; at = i; if (jobs < 4 && !window.carFirst?.()) feed(); lo.want(i, dir, a, b); hd.want(i, dir, a, b) },
     get(i) {

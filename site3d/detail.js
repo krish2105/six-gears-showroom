@@ -1,6 +1,6 @@
 // The detailed cabin, engine bay, door edges and boot. Every point brings its own share of soft light, worked out in Blender;
 // here it dims the surroundings' light, so corners are dark, seats glow under the windows, and no lamp has to cast a shadow.
-import { BACK_HEAD, backBody } from './drive/glsl.js'
+import { BACK_HEAD, backBody } from './drive/glsl.js'; import { SHARP, SKIN } from './skin.js'
 import { CanvasTexture, Color, DataTexture, DoubleSide, LinearSRGBColorSpace, LinearMipmapLinearFilter, LinearFilter, MeshPhysicalMaterial, MeshStandardMaterial, RepeatWrapping, RGBAFormat, SRGBColorSpace, Vector3, Vector4 } from 'three'
 import { drawMain, drawCluster, drawClimate } from './screens.js'
 
@@ -30,7 +30,7 @@ const GLOSSY = /Screen|Piano|Chrome|Satin|Paint|Mirror/
 
 export function dress(J, PASS) {
   const U = { // shared by every part: one number changes the whole cabin
-    uGain: { value: 1 }, uLift: { value: .8 }, uOpen: { value: 0 }, uUp: { value: new Vector3(0, 1, 0) }, uScreens: { value: 0 }, uLamp: { value: 0 }, uBoot: { value: 0 }, uSweep: { value: new Vector4(0, 0, 0, 0) }, uSweepColor: { value: new Color(1, .72, .4) }, pebble: { value: null }, fuzz: { value: null }, perf: { value: null }, mesh: { value: null }
+    uGain: { value: 1 }, uLift: { value: .8 }, uOpen: { value: 0 }, uUp: { value: new Vector3(0, 1, 0) }, uScreens: { value: 0 }, uLamp: { value: 0 }, uBoot: { value: 0 }, uSeal: { value: 0 }, uSweep: { value: new Vector4(0, 0, 0, 0) }, uSweepColor: { value: new Color(1, .72, .4) }, pebble: { value: null }, fuzz: { value: null }, perf: { value: null }, mesh: { value: null }
   }
   U.pebble.value = tile('pebble'); U.fuzz.value = tile('fuzz'); U.perf.value = holes(9); U.mesh.value = holes(14)
   const screen = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return { c, t, draw: (s) => { draw(c.getContext('2d'), w, h, s); t.needsUpdate = true } } }
@@ -38,12 +38,13 @@ export function dress(J, PASS) {
   function lit(m, name) {
     m.vertexColors = true; m.polygonOffset = true; m.polygonOffsetFactor = 1.5; m.polygonOffsetUnits = 6;                     // hidden parts stay behind the outer skin, even where they nearly touch
     const g = GRAIN[name], dots = name === 'Seat_Centre' ? ['perf', 2 / .0085, .52] : name === 'Speaker_Mesh' ? ['mesh', 2 / .0052, .75] : null, mirror = name === 'Cabin_Mirror'
-    m.defines = { ...m.defines, ...(dots ? { USE_UV: '' } : {}) }; m.customProgramCacheKey = () => 'lit-' + (g ? g.join() : '') + (dots ? dots.join() : '') + mirror + /Rubber/.test(name)
+    m.defines = { ...m.defines, ...(dots ? { USE_UV: '' } : {}) }; m.customProgramCacheKey = () => 'lit-' + (g ? g.join() : '') + (dots ? dots.join() : '') + mirror + /Rubber/.test(name) + (name === 'Paint')
     m.onBeforeCompile = (s) => {
-      Object.assign(s.uniforms, U); if (mirror) { Object.assign(s.uniforms, { uBack: PASS.uBack, uBackM: PASS.uBackM, uBackOn: PASS.uBackOn }); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + BACK_HEAD).replace('#include <opaque_fragment>', backBody('vAt', true)) }
+      Object.assign(s.uniforms, U); if (mirror) { Object.assign(s.uniforms, SKIN, { uBack: PASS.uBack, uBackM: PASS.uBackM, uBackOn: PASS.uBackOn, uStill: PASS.uStill, uOwn: PASS.uOwn }); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + SHARP + BACK_HEAD).replace('#include <opaque_fragment>', backBody('vAt', true)) }
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt, vDir;').replace('#include <project_vertex>', '#include <project_vertex>\nvAt = (modelMatrix * vec4(transformed, 1.)).xyz; vDir = objectNormal;')
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt, vDir; uniform float uGain, uLift, uOpen, uScreens, uLamp, uBoot; uniform vec3 uUp, uSweepColor; uniform vec4 uSweep; uniform sampler2D pebble, fuzz, perf, mesh; vec3 skin; float crease = 1.;')
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt, vDir; uniform float uGain, uLift, uOpen, uScreens, uLamp, uBoot, uSeal; uniform vec3 uUp, uSweepColor; uniform vec4 uSweep; uniform sampler2D pebble, fuzz, perf, mesh; vec3 skin; float crease = 1.;')
         .replace('#include <color_fragment>', dots ? `{ float d = texture2D(${dots[0]}, vUv * ${dots[1].toFixed(3)}).r; diffuseColor.rgb *= mix(${(1 - dots[2]).toFixed(2)}, 1., d); }` : '')
+        .replace('#include <metalnessmap_fragment>', name === 'Paint' ? '#include <metalnessmap_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(.012), uSeal); metalnessFactor *= 1. - uSeal; roughnessFactor = mix(roughnessFactor, .8, uSeal);' : '#include <metalnessmap_fragment>') // with the doors shut, painted edges lie behind black rubber
         .replace('#include <normal_fragment_maps>', g ? `{ vec3 o = normalize(vDir), a = abs(o); bool X = a.x > a.y && a.x > a.z, Y = !X && a.y > a.z; vec2 q = (X ? vAt.zy : Y ? vAt.xz : vAt.xy) * ${(1 / g[1]).toFixed(3)}; vec3 t = texture2D(${g[0]}, q).rgb; vec2 e = (t.rg - .5) * ${(g[2] * 2).toFixed(3)}; vec3 b = X ? vec3(0., e.y, e.x) : Y ? vec3(e.x, 0., e.y) : vec3(e, 0.); normal = normalize(normal - mat3(viewMatrix) * b); crease = mix(1., .35 + .65 * t.b, ${g[3].toFixed(2)}); }` : '')
         .replace('#include <aomap_fragment>', mirror ? '' : `#include <aomap_fragment>
 { vec3 L = vColor.rgb * 1.275; L *= L; ${/Rubber/.test(name) ? 'L = vec3(dot(L, vec3(.3333)));' : ''} L = pow(L, vec3(uLift)); L = mix(L, vec3(dot(L, vec3(.3333))) * vec3(1.06, 1., .92) + .012, .22) * crease * uGain * (1. + uOpen); // a cream cabin throws light back into its own corners

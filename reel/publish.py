@@ -9,6 +9,11 @@ immut = [{'key': 'Cache-Control', 'value': 'public, max-age=31536000, immutable'
 json.dump({'rewrites': [{'source': '/ar/:face(old|new)-:paint([0-9a-f]{1,6}).:kind(usdz|gltf)', 'destination': '/api/ar?face=:face&paint=:paint&kind=:kind'}], 'functions': {'api/ar.mjs': {'includeFiles': 'api/_car/**'}}, 'headers': [{'source': '/fs/(.*)', 'headers': day}, {'source': '/film/([0-9a-f]+)/(.*)', 'headers': immut}, {'source': '/(hdri|fonts)/(.*)', 'headers': immut}, {'source': '/models/(.*)', 'headers': day}, {'source': '/world/(.*)', 'headers': day}, {'source': '/ar/(.*).bin', 'headers': day}, {'source': '/models/(.*).glb', 'headers': [{'key': 'Content-Type', 'value': 'model/gltf-binary'}]}, {'source': '/(.*)', 'headers': [{'key': 'X-Content-Type-Options', 'value': 'nosniff'}, {'key': 'Referrer-Policy', 'value': 'strict-origin-when-cross-origin'}]}]}, open(O + '/vercel.json', 'w'), indent=1)
 open(O + '/.vercelignore', 'w').write('.env*\n.gitignore\n.vercel\n')
 if any(f.startswith('.env') for f in os.listdir(O)): raise SystemExit('a private .env file is in the site folder')
+# every release has its own number behind the names of its scripts, so a visitor who comes while a new one goes online never gets half of each
+import hashlib, glob
+code = sorted(f for f in glob.glob(O + '/*.js') + glob.glob(O + '/studio/*.js') + [O + '/style.css', O + '/index.html']); mark = hashlib.sha256(b''.join(open(f, 'rb').read() for f in code)).hexdigest()[:8]
+for f in code:
+    t = open(f, encoding='utf-8').read(); t = re.sub(r"""((?:from ?|import\(?|src=|href=)(["'`]))((?:\./)?(?:studio/)?[\w.-]+\.(?:js|css))\2""", lambda m: f'{m[1]}{m[3]}?r={mark}{m[2]}', t); open(f, 'w', encoding='utf-8').write(t)
 bad, size, n = [], 0, 0
 for d, _, F in os.walk(O):
     if '.vercel' in d: continue

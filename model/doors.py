@@ -102,13 +102,14 @@ def lining(M):
     # roof: follows the outside skin; stops at the glass, the rear window and the sunroof opening
     sr = inset(sun, -.018, K.UC)
     roof_edge = win_top[win_top[:, 1] > .98][::-1]                       # front to back above the doors
-    q = roof_edge[(roof_edge[:, 1] > 1.02) & (roof_edge[:, 1] < 2.86)]; front = np.array([[K.UC, float(r_at(np.array([-.935]))[0])], across(.30, -.930), across(.52, -.915)]); back = np.array([across(.50, -2.585), across(.28, -2.615), [K.UC, float(r_at(np.array([-2.625]))[0])]]); loop = join_(front, q + [.012, 0], back)
+    q = roof_edge[(roof_edge[:, 1] > 1.10) & (roof_edge[:, 1] < 2.86)]; front = np.array([[K.UC, float(r_at(np.array([-.935]))[0])], across(.30, -.930), across(.52, -.915)]); back = np.array([across(.50, -2.585), across(.28, -2.615), [K.UC, float(r_at(np.array([-2.625]))[0])]]); loop = join_(front, q + [.012, 0], back)
     add('Headliner', panel(loops=[loop, sr], gap=0, step=.022, off=-.036, centre=K.UC, hem=.010, r=.004, P=K.P, N=K.N), M['roof'])
     rows = []
     for d, h in ((-.018, .036), (-.010, .040), (.004, .034), (.006, .012)): e = inset(sun, d, K.UC); e = e[e[:, 0] < K.UC - 1e-6]; e = np.stack([np.interp(np.linspace(0, 1, 90), np.linspace(0, 1, len(e)), e[:, i]) for i in (0, 1)], -1); P = K.P(e[:, 0], e[:, 1], -h); rows.append(np.concatenate([P, (P * [1, -1, 1])[::-1]]))
     add('Sunroof_Frame', strip(rows, True), M['roof'], 60)
     # screen pillars: a moulded cover from the dashboard up to the roof
-    e = win_top[(win_top[:, 1] < 1.30)][::-1]; X = K.P(e[:, 0], e[:, 1]); X = X[(X[:, 0] < -.47) & (X[:, 0] > -1.10)]; o = np.argsort(-X[:, 0]); X = X[o]; X = resample(X, .012); inn_ = np.interp(X[:, 0], [-1.10, -.9, -.47], [.085, .080, .085]); c = X + np.stack([-.012 * np.ones(len(X)), inn_ * .62, -.030 * np.ones(len(X))], -1); nrm = np.tile(unit(np.array([-.50, .74, -.45])), (len(c), 1)); add('Pillar_A', both(bar(c, nrm, .098, .030, .013, k=5)), M['cream'], 60); P = c[len(c) // 4] + nrm[0] * .0155; from dash import revolve_z; R = frame(nrm[0]); add('Tweeter', both(place(revolve_z([(0, .0025), (.016, .0020), (.0180, -.001)]), P, R)), M['mesh_dark'], 40)
+    pillar_a(M)
+    from dash import revolve_z
     # middle pillar: upper cover with belt guide, lower cover
     t = np.linspace(0, 1, 26)[:, None]; hi, lw = np.array([-1.650, -.482, 1.372]), np.array([-1.590, -.652, 1.02]); c = hi + (lw - hi) * t + np.stack([0 * t[:, 0], -.012 * np.sin(np.pi * t[:, 0]), 0 * t[:, 0]], -1); add('Pillar_B', both(bar(c, np.tile(unit(np.array([.03, .90, -.30])), (26, 1)), .168, .036, .015, k=5)), M['cream'], 60); lo2 = np.array([-1.560, -.700, .42]); c = lw + (lo2 - lw) * t + np.stack([0 * t[:, 0], -.020 * np.sin(np.pi * t[:, 0]), 0 * t[:, 0]], -1); add('Pillar_B_Low', both(bar(c, np.tile([0, 1., 0], (26, 1)), .150, .034, .014, k=5)), M['soft_black'], 60)
     g = np.array([-1.632, -.500, 1.262]); add('Belt_Guide', both(join([box((.074, .022, .040), g + [.012, .004, .002], np.eye(3), .009), box((.058, .030, .012), g + [.014, .006, -.014], np.eye(3), .004), box((.030, .020, .085), g + [.012, -.010, .040], np.eye(3), .008)])), M['plastic'], 40); web = lambda pts, n: (lambda m: Mesh(m.P, m.F))(sweep(spline(pts, 30), np.tile(unit(np.array(n, float)), (30, 1)), rbox(.047, .0016, .0006, 2))); add('Front_Belts', both(join([web([g + [.016, .010, .002], [-1.612, -.552, 1.02], [-1.560, -.620, .72], [-1.535, -.655, .46]], [.2, 1, 0])])), M['belt'], 60); add('Belt_Tongue', both(box((.006, .060, .040), [-1.578, -.608, .800], np.eye(3), .004)), M['metal'], 40)
@@ -124,6 +125,21 @@ def lining(M):
         g = Grid((-.095, -.185, -.014), (.085, .185, .014), .0032, at=(-1.015, s * .355, 1.362), R=np.array([[.965, 0, -.26], [0, 1, 0], [.26, 0, .965]]).T); d = cut(g.poly('xy', [[-.078, -.172], [.070, -.172], [.070, .172], [-.078, .172]], .022), np.abs(g.Z) - .0075, .006); put(f'Visor_{"R" if s < 0 else "L"}', g.mesh(g.full(d)), M['roof'])
     for x in (-1.40, -2.16):
         k = .505 if x > -2 else .500; P = spline([[x + .085, -k - .015, 1.372], [x + .070, -k + .022, 1.346], [x, -k + .030, 1.336], [x - .070, -k + .022, 1.346], [x - .085, -k - .015, 1.372]], 30); add(f'Grab_{int(-x * 10)}', both(bar(P, np.tile([0, .6, -.8], (30, 1)), .020, .012, .005, k=4)), M['cream'], 60)
+
+
+def pillar_a(M):
+    """One moulded cover from the edge of the windscreen round to the door seal, from the dashboard up under the roof lining, with its tweeter."""
+    import cuts; from dash import revolve_z; n = 130; t = np.linspace(0, 1, n)
+    at_x = lambda Q, x: np.stack([np.interp(-x, np.sort(-Q[:, 0]), Q[np.argsort(-Q[:, 0]), i]) for i in range(3)], -1)
+    side = np.asarray(cuts.C2['screen_side'], float); rail = win_top[(win_top[:, 1] > 1.02) & (win_top[:, 1] < 2.2)]; rail = K.P(rail[:, 0] + .014, rail[:, 1], -.037); far = -1.640; Q = np.concatenate([side[side[:, 0] > -.965], rail[(rail[:, 0] < -1.075) & (rail[:, 0] > far - .05)]])
+    X = K.P(FULL_F[:, 0], FULL_F[:, 1]); up = step(.96, 1.04, X[:, 2]); lip = K.P(*(even_out(shift(FULL_F, .004 - .02 * up), 2.4).T), -(.128 - .008 * up)); lip = lip[(lip[:, 2] > .99) & (lip[:, 0] < -.44)]
+    xs = np.linspace(side[:, 0].max(), far, n); S = at_x(Q, xs); E = at_x(lip, xs - np.interp(-xs, [.37, 1.0, 1.35, 1.64], [.116, .125, .03, 0.]))
+    g = np.exp(-.5 * ((t[:, None] - t[None]) / .030) ** 2); g /= g.sum(1, keepdims=True); base = lambda Q: Q[:1] + (Q[-1:] - Q[:1]) * t[:, None]; S, E = [base(q) + g @ (q - base(q)) for q in (S, E)]
+    ax = unit(np.gradient(S + E, axis=0)); ch = unit(E - S); nn = np.cross(ax, ch); nn = unit(nn * np.sign(nn[:, 1:2])); w = np.linalg.norm(E - S, axis=1)[:, None]; k = np.interp(-xs, [.37, .6, .95, 1.15, 1.64], [.8, 1., .8, .45, .40])[:, None]
+    P0, P1, P2, P3 = S + nn * .012, S + nn * .046 * k + ch * w * .10, E - ch * w * .30 + nn * .040 * k, E + nn * .002; v = np.linspace(0, 1, 22)
+    rows = [S - nn * .002] + [P0 * (1 - q) ** 3 + 3 * P1 * q * (1 - q) ** 2 + 3 * P2 * q * q * (1 - q) + P3 * q ** 3 for q in v] + [E - nn * .010 + ch * .004]; G = np.stack(rows, 1)                       # along the pillar, across it
+    G = np.concatenate([G[:1] - [0, 0, .085], G]); a, b = G.shape[:2]; F = [(i * b + j, i * b + j + 1, (i + 1) * b + j + 1, (i + 1) * b + j) for i in range(a - 1) for j in range(b - 1)]; P = G.reshape(-1, 3); f = F[len(F) // 2]; flip = np.dot(np.cross(P[f[1]] - P[f[0]], P[f[3]] - P[f[0]]), nn[n // 2]) < 0
+    add('Pillar_A', both(Mesh(P, [q[::-1] for q in F] if flip else F)), M['cream'], 60); i, j = int(a * .10), int(b * .46); at_ = G[i, j]; nt = unit(np.cross(G[i + 1, j] - G[i - 1, j], G[i, j + 1] - G[i, j - 1])); nt = nt * np.sign(nt[1]); add('Tweeter', both(place(revolve_z([(0, .0035), (.016, .0030), (.0185, .0010), (.0190, -.004)]), at_, frame(nt))), M['mesh_dark'], 40)
 
 
 def tube_l(a, b, r): from console import tube; return tube(a, b, r)

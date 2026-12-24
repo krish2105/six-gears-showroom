@@ -36,10 +36,10 @@ def build(M):
     dv = cut(np.abs(np.abs(y) - .585) - .062, np.abs(x + .435) - .014, .004); d = less(d, cut(dv, .985 - z), .002); dw = cut(np.abs(y) - .50, np.abs(x + .368) - .010, .004); d = less(d, cut(dw, .985 - z), .002)
     m = g.mesh(d); put('Dash_Top', m.drop(lambda C: (C[:, 2] < .985) & (C[:, 0] > -.70)), M['soft_black']); S = []
     for s in (-1, 1): S += [box((.0022, .118, .010), [-.435 + .0055 * (k - 2), s * .585, .986], np.eye(3), .0006) for k in range(5)]
-    S += [box((.018, .0024, .010), [-.368, t, .986], np.eye(3), .0006) for t in np.linspace(-.49, .49, 90)]; add('Dash_Demist', S, M['vent'], 40)
+    S += [box((.018, .0024, .010), [-.368, t, .986], np.eye(3), .0006) for t in np.linspace(-.49, .49, 90)]; S += [box((.034, .130, .004), [-.435, s * .585, .9785], np.eye(3), .0004) for s in (-1, 1)] + [box((.026, 1.01, .004), [-.368, 0, .9785], np.eye(3), .0004)]; add('Dash_Demist', S, M['vent'], 40)
     # ---- gloss black island, with holes
     g = Grid((-.80, -.71, .79), (-.60, .72, 1.02), .0028); x, y, z = g.X, g.Y, g.Z; X = face(y, z); isl = g.poly('yz', np.asarray(BAND_IN), .0) - .004; d = cut(cut(isl, X - x, .0015), x - X - .040, .001); holes = np.minimum(g.poly('yz', VENT_L, .006), g.poly('yz', VENT_R, .006)); d = less(d, holes, .0030); d = less(d, g.poly('yz', CLUS, .014), .004); m = g.mesh(d); put('Dash_Island', m.drop(lambda C: C[:, 0] > face(C[:, 1], C[:, 2]) + .036), M['piano'])
-    ring = less(g.poly('yz', BAND_OUT, .010), g.poly('yz', BAND_IN, .010), .0); under = cut(np.abs(y - DRV - .008) - .205, .930 - z, .02); ring = less(ring, under, .004); d = cut(cut(ring, X - .0065 - x, .0034), x - X - .030, .001); m = g.mesh(d); put('Dash_Band', m.drop(lambda C: C[:, 0] > face(C[:, 1], C[:, 2]) + .024), M['decor'])
+    ring = less(g.poly('yz', BAND_OUT, .010), g.poly('yz', BAND_IN, .010), .0); under = cut(np.abs(y - DRV - .008) - .205, .930 - z, .02); ring = less(ring, under, .004); ring = np.maximum(ring, z - (.992 - .020 * (np.abs(y) / .7) ** 3)); d = cut(cut(ring, X - .0065 - x, .0034), x - X - .030, .001); m = g.mesh(d); put('Dash_Band', m.drop(lambda C: C[:, 0] > face(C[:, 1], C[:, 2]) + .024), M['decor'])
     L = resample(inset(np.asarray(fillet(BAND_IN, .010, 5)), -.0002), .006, True); keep = ~((np.abs(L[:, 0] - DRV - .008) < .212) & (L[:, 1] > .925)); i0 = int(np.argmax(keep & ~np.roll(keep, 1))); L = np.roll(L, -i0, 0)[:keep.sum()]; P = np.c_[face(L[:, 0], L[:, 1]) - .0055, L]; add('Dash_Band_Line', bar(P, np.tile([-1., 0, .26], (len(P), 1)), .0026, .0040, .0010), M['silver_edge'], 50)
     # ---- vents at both ends
     for n, poly in (('L', VENT_L), ('R', VENT_R)):
@@ -58,7 +58,7 @@ def build(M):
     sheet('Screen_Main', M['screen_main'], (.122, -.122), (.8345, .9775), lambda y, z: face(np.zeros_like(y), z) - .0012)
     y0 = DRV + .008; back = lambda y, z: -.700 + (z - .912) * .30; q = Grid((-.775, y0 - .20, .850), (-.655, y0 + .20, .998), .0024); a, b = q.poly('yz', CLUS, .014), q.poly('yz', (CLUS - [y0, .912]) * [.90, .86] + [y0, .911], .012); t = np.clip((q.X - (-.752)) / .055, 0, 1); d = np.abs(a + .018 * t) - .0016; d = cut(d, cut(face(q.Y, q.Z) - .004 - q.X, q.X - back(q.Y, q.Z) - .002, .0), .001); put('Cluster_Shroud', q.mesh(q.full(d)), M['vent']); L = fillet(CLUS, .014, 5); L = resample(L, .006, True); P = np.c_[face(L[:, 0], L[:, 1]) - .0035, L]; add('Cluster_Rim', bar(P, np.tile([-1., 0, .26], (len(P), 1)), .0036, .0050, .0014, True), M['silver_edge'], 50)
     sheet('Screen_Cluster', M['screen_cluster'], (y0 + .172, y0 - .172), (.858, .986), back, CLUS)
-    b = Grid((-.79, y0 - .29, .930), (-.60, y0 + .27, 1.02), .003); h = hood(b.Y); arch = .982 ; e = face(b.Y, 1.0) - .010 - .034 * h; d = cut(cut(b.Z - (1.010 + .020 * h), (.984 - .004 * h) - b.Z, .004), e - b.X, .006); d = cut(cut(d, np.abs(b.Y - y0) - .262, .004), b.X + .640, .002); put('Hood_Under', b.mesh(b.full(d)), M['piano'])
+    b = Grid((-.79, y0 - .29, .930), (-.60, y0 + .27, 1.02), .003); h = hood(b.Y); arch = .982 ; e = face(b.Y, 1.0) - .010 - .034 * h; d = cut(cut(b.Z - np.minimum(1.010 + .020 * h, .997 - .020 * (np.abs(b.Y) / .7) ** 3 + .040 * h * step(-.44, -.62, b.X)), (.984 - .004 * h) - b.Z, .004), e - b.X, .006); d = cut(cut(d, np.abs(b.Y - y0) - .262, .004), b.X + .640, .002); put('Hood_Under', b.mesh(b.full(d)), M['piano'])
 
 
 def revolve_z(prof, seg=40):

@@ -1,7 +1,7 @@
 """A wide road in Dubai in the late afternoon: date palms, sand and flowers, overhead signs, a raised railway and towers of our own design. Traffic keeps right here."""
 import numpy as np, math
 from kit import Bumps
-L = 256.; LANE = dict(road=(-3.3, 36.5)); EMIT = .01; TAR = (.12, .115, .11); EYE = ((20, -.8, 2.0), (70, 6, 9.), 22); SEED = 14; LIFT = .10; EXPO = .4; CELL = .2
+L = 256.; LANE = dict(road=(-3.3, 36.5)); EMIT = .01; TAR = (.12, .115, .11); EYE = ((20, -.8, 2.0), (70, 6, 9.), 22); SEED = 14; LIFT = .32; EXPO = .4; CELL = .2
 def build(c, rng):
     B = Bumps(L, 6); lamps, glow = [], []; T = dict(date=[], bush=[]); add = lambda n, x, y, z, s, dim=1.: T[n].append([round(float(v), 2) for v in (x % L, y, z, s, rng.uniform(0, 6.283), dim)])
     strip = lambda y0, y1, z, tex, tint=(1, 1, 1), step=2.: c.quad((0, y0, z), (L, 0, 0), (0, y1 - y0, 0), tex, tint, step)
@@ -22,7 +22,7 @@ def build(c, rng):
     # ---- overhead signs
     gx = 118.; [c.rod((gx, y, 0), (gx, y, 7.4), .19, 'plain', (.72, .73, .75), 8, 2.) for y in (-4.6, 14.9)]; [c.rod((gx, -4.6, z), (gx, 14.9, z), .08, 'plain', (.72, .73, .75), 6, 3.) for z in (6.4, 7.3)]; [c.rod((gx, -4.6 + i * 1.95, 6.4 + .9 * (i % 2)), (gx, -4.6 + (i + 1) * 1.95, 7.3 - .9 * (i % 2)), .035, 'plain', (.72, .73, .75), 4, 3.) for i in range(10)]
     for k, y in ((0, 3.9), (1, 11.6)): c.quad((gx - .22, y, 5.6), (0, -5.0, 0), (0, 0, 3.0), f'sign{k}', step=1.5); c.quad((gx - .14, y - 5., 5.6), (0, 5., 0), (0, 0, 3.), 'plain', (.35, .36, .38), 3)
-    for x in (44., 196.): c.rod((x, -4.9, 0), (x, -4.9, 3.2), .05, 'plain', (.7, .7, .7), 6, 2); c.quad((x - .06, -4.42, 2.4), (0, -.96, 0), (0, 0, .96), 'limit')
+    for x in (44., 196.): c.rod((x, -4.9, 0), (x, -4.9, 3.2), .05, 'plain', (.7, .7, .7), 6, 2); c.quad((x - .06, -4.42, 2.4), (0, -.96, 0), (0, 0, .96), 'limit'); c.quad((x - .03, -5.38, 2.4), (0, .96, 0), (0, 0, .96), 'plain', (.35, .36, .38), 1)
     # ---- towers: every one built from stacked rings, so they can turn, taper and step back
     def tower(x, y, w, d, h, k, kind, top=.0):
         n = 28 if kind == 'round' else 4; m = max(2, int(h / 12)); tint = np.array([1, 1, 1.]) * rng.uniform(.85, 1.1); at0 = rng.integers(0, 3) * 4.

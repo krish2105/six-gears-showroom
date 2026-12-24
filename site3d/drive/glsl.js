@@ -57,9 +57,15 @@ if (uPass > 0.) { vec3 Vw = normalize(cameraPosition - vWorld), Nw = normalize((
 }
 #endif
 `
-// What a mirror shows while driving: the picture of the road behind, looked up by the direction the light comes from. The glass is set the way a driver sets it.
-export const BACK_HEAD = 'uniform sampler2D uBack; uniform mat4 uBackM; uniform float uBackOn;\n'
-export const backBody = (P, inner) => /* glsl */`if (uBackOn > 0.) { vec3 Vb = normalize(${P} - cameraPosition), Nb = ${inner ? 'normalize(vec3(-.970, -.052, .235))' : `normalize((${P}.z > 0. ? vec3(-.979, .055, -.197) : vec3(-.915, .031, .403)) + vec3(0., (${P}.y - 1.07) * .7, (${P}.z - (${P}.z > 0. ? .872 : -.872)) * .9))`}, Rb = reflect(Vb, Nb); vec4 qb = uBackM * vec4(${P} + Rb * 26., 1.); vec2 ub = clamp(qb.xy / max(qb.w, .001) * .5 + .5, .003, .997); vec3 cb = texture2D(uBack, ub).rgb * step(0., qb.w) * .86;
-${inner ? `  vec3 Hb = ${P} + Rb * ((-1.30 - ${P}.x) / min(Rb.x, -.01)); vec2 eb = abs(Hb.yz - vec2(1.185, 0.)) - vec2(.150, .52) + .06; float db = length(max(eb, 0.)) - .06, hb = min(length((Hb.yz - vec2(.985, .36)) * vec2(1., .8)), length((Hb.yz - vec2(.985, -.36)) * vec2(1., .8))) - .095; cb = mix(cb * .72, vec3(.010, .0095, .009) * (1. + 2. * smoothstep(.0, .2, db)), max(smoothstep(-.004, .006, db), smoothstep(.006, -.006, hb)));
-` : ''}  outgoingLight = cb; }
+// What a mirror shows: on the road the picture of what is behind, standing still the surroundings, looked up by the direction the light comes from. The glass is set the way a driver sets it.
+// Inside: through the rear window, past two head rests. Outside: the car's own flank along the inner edge. Needs pictureAt() from skin.js
+export const BACK_HEAD = 'uniform sampler2D uBack; uniform mat4 uBackM; uniform float uBackOn, uStill; uniform vec3 uOwn;\n'
+export const backBody = (P, inner) => /* glsl */`if (uBackOn > 0. || uStill > 0.) { vec3 Vb = normalize(${P} - cameraPosition), Nb = ${inner ? 'normalize(vec3(-.970, -.052, .235))' : `normalize((${P}.z > 0. ? vec3(-.979, .055, -.182) : vec3(-.915, .031, .388)) + vec3(0., (${P}.y - 1.07) * .7, (${P}.z - (${P}.z > 0. ? .872 : -.872)) * .9))`}, Rb = reflect(Vb, Nb), cb, lb; float dim = 1.;
+if (uBackOn > 0.) { vec4 qb = uBackM * vec4(${P} + Rb * 26., 1.); vec2 ub = clamp(qb.xy / max(qb.w, .001) * .5 + .5, .003, .997); cb = texture2D(uBack, ub).rgb * step(0., qb.w) * .86; lb = texture2D(uBack, vec2(.5, .93)).rgb; }
+else { cb = pictureAt(Rb, 0.) * .86; lb = pictureAt(normalize(vec3(-.4, .5, sign(${P}.z))), 6.); dim = 3.2; }
+${inner ? `  vec3 Hb = ${P} + Rb * ((-1.30 - ${P}.x) / min(Rb.x, -.01)); vec2 eb = abs(Hb.yz - vec2(1.185, 0.)) - vec2(.150, .52) + .06; float db = length(max(eb, 0.)) - .06, hb = min(length((Hb.yz - vec2(.985, .36)) * vec2(1., .8)), length((Hb.yz - vec2(.985, -.36)) * vec2(1., .8))) - .095; cb = mix(cb * .72, vec3(.010, .0095, .009) * dim * (1. + 2. * smoothstep(.0, .2, db)), max(smoothstep(-.004, .006, db), smoothstep(.006, -.006, hb)));
+` : `  { float sb = sign(${P}.z), ob = abs(${P}.z), go = max(-Rb.z * sb, 1e-4); vec3 low = ${P} + Rb * max(0., (ob - .772) / go), high = ${P} + Rb * max(0., (ob - .700) / go); float px = max(fwidth(low.y), .002);
+    float a = smoothstep(-2.42, -2.36, low.x) * step(Rb.z * sb, -1e-4), b = smoothstep(-2.10, -1.95, high.x) * step(Rb.z * sb, -1e-4) * smoothstep(1.38, 1.36, high.y); vec3 own = uOwn * lb * (.22 + .55 * smoothstep(.35, .95, low.y)) + lb * .05, pane = lb * mix(.10, .30, smoothstep(.95, 1.35, high.y));
+    own = mix(own, lb * .55, smoothstep(px, -px, abs(low.y - .962) - .008)); own *= 1. - .75 * smoothstep(px, -px, abs(low.x + .27) - .006); cb = low.y < .972 && a > 0. ? mix(cb, own, a) : mix(cb, pane, b); }
+`}  outgoingLight = cb; }
 #include <opaque_fragment>`

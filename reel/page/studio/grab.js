@@ -1,69 +1,89 @@
 // site3d/grab.js
-var e = /* @__PURE__ */ new Map(), t = (e) => new Promise((t) => setTimeout(t, e));
-async function n(e, t, n, r) {
-	let i = new AbortController(), a, o = () => {
-		clearTimeout(a), a = setTimeout(() => i.abort(/* @__PURE__ */ Error("nothing arrived for 20 seconds")), 2e4);
+var e = "?v=6", t = 0;
+globalThis.carBusy = () => t > 0;
+var n = (e) => e.includes("/world/"), r = /* @__PURE__ */ new Map(), i = (e) => new Promise((t) => setTimeout(t, e));
+async function a(e, t, n, r, i) {
+	let a = new AbortController();
+	i.cut = () => a.abort(/* @__PURE__ */ Error("not needed any more"));
+	let o, s = () => {
+		clearTimeout(o), o = setTimeout(() => a.abort(/* @__PURE__ */ Error("nothing arrived for 20 seconds")), 2e4);
 	};
-	o();
+	s();
 	try {
-		let a = await fetch(e, {
-			signal: i.signal,
+		let i = await fetch(e, {
+			signal: a.signal,
 			cache: n ? "reload" : "default",
 			...r ? { priority: r } : {}
 		});
-		if (!a.ok) throw Object.assign(/* @__PURE__ */ Error("answer " + a.status), { final: a.status < 500 && a.status !== 429 });
-		let s = a.headers.get("content-encoding") ? 0 : +a.headers.get("content-length"), c = [], l = a.body.getReader(), u = 0;
+		if (!i.ok) throw Object.assign(/* @__PURE__ */ Error("answer " + i.status), { final: i.status < 500 && i.status !== 429 });
+		let o = i.headers.get("content-encoding") ? 0 : +i.headers.get("content-length"), c = [], l = i.body.getReader(), u = 0;
 		for (;;) {
 			let { done: e, value: n } = await l.read();
 			if (e) break;
-			o(), c.push(n), u += n.length, t(s ? Math.min(1, u / s) : .5);
+			s(), c.push(n), u += n.length, t(o ? Math.min(1, u / o) : .5);
 		}
-		if (s && u < s) throw Error("only a part arrived");
-		return new Blob(c, { type: a.headers.get("content-type") ?? "" });
+		if (o && u < o) throw Error("only a part arrived");
+		return new Blob(c, { type: i.headers.get("content-type") ?? "" });
 	} finally {
-		clearTimeout(a);
+		clearTimeout(o);
 	}
 }
-function r(r, { onProgress: i, priority: a, keep: o } = {}) {
-	r = new URL(r, document.baseURI).href;
-	let s = e.get(r);
-	if (!s) {
-		e.set(r, s = {
+function o(e, { onProgress: o, priority: s, keep: c, signal: l } = {}) {
+	e = new URL(e, document.baseURI).href;
+	let u = r.get(e);
+	if (!u) {
+		r.set(e, u = {
 			ears: /* @__PURE__ */ new Set(),
-			at: 0
+			at: 0,
+			users: 0
 		});
-		let i = (e) => {
-			s.at = e;
-			for (let t of s.ears) t(e);
-		}, o = () => {
-			e.get(r) === s && e.delete(r);
+		let o = (e) => {
+			u.at = e;
+			for (let t of u.ears) t(e);
+		}, l = () => {
+			r.get(e) === u && r.delete(e);
 		};
-		s.file = (async () => {
-			let e;
-			for (let o of [
-				0,
-				700,
-				2500
-			]) {
-				o && await t(o);
-				try {
-					return await n(r, i, o > 0, a);
-				} catch (t) {
-					if (e = t, t.final) break;
+		u.file = (async () => {
+			let r;
+			c || t++;
+			try {
+				for (let t of [
+					0,
+					700,
+					2500
+				]) {
+					if (t && await i(t), u.dead) break;
+					try {
+						let r = await a(e, o, t > 0, s, u);
+						return u.done = n(e), r;
+					} catch (e) {
+						if (r = e, e.final) break;
+					}
 				}
+			} finally {
+				c || t--;
 			}
-			throw o(), Object.assign(/* @__PURE__ */ Error(`${new URL(r).pathname} did not arrive: ${e?.message}`), { name: "Missing" });
-		})(), s.off = o;
+			throw l(), Object.assign(/* @__PURE__ */ Error(`${new URL(e).pathname} did not arrive: ${r?.message}`), { name: "Missing" });
+		})(), u.off = l;
 	}
-	return i && (s.ears.add(i), s.at && i(s.at)), o || s.file.then(s.off, () => {}), s.file;
+	return o && (u.ears.add(o), u.at && o(u.at)), !c && !n(e) && u.file.then(u.off, () => {}), u.users++, l ? new Promise((e, t) => {
+		u.file.then(e, t);
+		let n = () => {
+			t(l.reason), !--u.users && !u.done && (u.dead = !0, u.off(), u.cut?.());
+		};
+		l.aborted ? n() : l.addEventListener("abort", n, { once: !0 });
+	}) : u.file;
 }
-var i = async (e) => JSON.parse(await (await r(e)).text());
-async function a(e, t, n) {
-	let i = URL.createObjectURL(await r(t, { onProgress: n }));
+var s = async (e, t) => JSON.parse(await (await o(e, t)).text());
+async function c(e, t, n, r) {
+	let i = URL.createObjectURL(await o(t, {
+		onProgress: n,
+		signal: r
+	}));
 	try {
 		return await e.loadAsync(i);
 	} finally {
 		URL.revokeObjectURL(i);
 	}
 }
-export { i as facts, r as grab, a as through };
+export { e as MODEL, s as facts, o as grab, c as through };

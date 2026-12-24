@@ -7,16 +7,16 @@ def build(c, rng):
     I = India(c, rng, L); R = rng.uniform; T = I.tree; B = I.B; WARM, FORT = (.94, .92, .84), (1.0, .90, .74); z_ = lambda k, m, a, s: (lambda x: m + a * B(x, x * 0 + k, s, 3)) # a height that changes along the road
     # ---- left: gravel, a low wall with gaps, the slope down
     P = I.land([2.2, 2.9, 3.6, 4.6, 6.5, 9.5, 14, 22, 34, 52, 80, 120], [-.02, .02, .02, z_(3, -.6, .5, 15), z_(6, -2.4, .9, 17), z_(9, -5, 1.6, 21), z_(12, -9, 2.6, 27), z_(15, -15, 4, 37), z_(18, -24, 5, 47), z_(21, -36, 6, 57), z_(24, -52, 6, 77), z_(27, -62, 5, 77)], 'scrub', (1., .86, .62), .4, 2.)
-    n = 48; d = L / n
-    for i in range(n): # wall pieces of piled stone with rounded tops
-        if i % 8 == 7: continue
-        x = i * d; h = .62 + .07 * math.sin(i * 1.7); c.box((x + .12, 2.95, -.4), (x + d - .12, 3.4, h), 'rubble', WARM, 1., 'z', {'Z': ('rubble', (1.15, 1.02, .82))})
+    c.box((0, 2.97, -.5), (L, 3.38, .60), 'rubble', WARM, 1., 'zZxX'); c.box((0, 2.91, .60), (L, 3.44, .71), 'plain', (.56, .44, .33), 1., 'xX')   # one low wall of piled stone with a flat capping, never broken
     [c.box((x, 2.55, 0), (x + .22, 2.77, .86), 'kerbw', step=1, skip='z') for x in np.arange(2, L, 12.)]
     # ---- right: ditch, cut rock, the slope above it
-    rock = lambda m, a, s, k: (lambda x: m + a * np.abs(B(x, x * 0 + k, s, 4)) * 1.6); X = np.linspace(0, L, 193); jut = B(X, X * 0 + 55, 19, 4); prof = [(-5.5, -.02), (-6.2, -.28), (-6.9, -.1), (-7.5, .9), (-8.0, 2.0), (-8.3, 3.2), (-8.9, 4.4), (-10.0, 5.3), (-13, 6.7), (-18, 8.6), (-26, 12.2), (-38, 17.5), (-56, 23)]
-    G = np.array([[(x, y - (1.5 * j + 1.1 * B(np.array([x]), np.array([y * 3 + k * 2.]), 7, 3)[0]) * min(1, max(0, k - 2) / 2) * (1 if k < 8 else .4), z * (1 + .38 * j * min(1, k / 4)) + (0 if k < 3 else 1.0 * B(np.array([x]), np.array([k * 3.]), 9 if k < 8 else 31, 3)[0] * (1 if k < 8 else 3))) for k, (y, z) in enumerate(prof)] for x, j in zip(X, jut)]); G[-1] = G[0] + [L, 0, 0]
-    tone = np.array([[(.98, 1.02, .98) if k < 8 else (.98, .86, .62) for k in range(len(prof))]] * len(X)) * (1 + .3 * B(G[..., 0], G[..., 2] * 4 + G[..., 1], 5, 3))[..., None]; c.grid(G[:, 8::-1], 'rock', 3, tone[:, 8::-1]); c.grid(G[:, :7:-1], 'scrub', 3, tone[:, :7:-1])
-    def up(x, y): i = int(np.argmin(abs(X - x % L))); return float(np.interp(-y, -G[i, :, 1], G[i, :, 2]))
+    rock = lambda m, a, s, k: (lambda x: m + a * np.abs(B(x, x * 0 + k, s, 4)) * 1.6); X = np.linspace(0, L, 289); jut = B(X, X * 0 + 55, 19, 4); prof = [(-5.5, -.02), (-6.2, -.28), (-6.9, -.1), (-7.5, .9), (-8.0, 2.0), (-8.3, 3.2), (-8.9, 4.4), (-10.0, 5.3), (-13, 6.7), (-18, 8.6), (-26, 12.2), (-38, 17.5), (-56, 23)]
+    # beds of rock: finer than the outline, each bed steps out a little over the one below and is broken by cracks
+    pk = np.concatenate([np.linspace(0, 8, 25), np.linspace(8, 12, 9)[1:]]); PY, PZ = (np.interp(pk, range(13), [q[a] for q in prof]) for a in (0, 1)); XX, KK = np.meshgrid(X, pk, indexing='ij'); JJ = jut[:, None]; low = KK < 8
+    Y = PY - (1.5 * JJ + 1.1 * B(XX, PY * 3 + KK * 2., 7, 3)) * np.clip((KK - 2) / 2, 0, 1) * np.interp(KK, (7, 9), (1, .4)); Z = PZ * (1 + .38 * JJ * np.minimum(1, KK / 4)) + np.where(KK < 3, 0, np.where(low, B(XX, KK * 3., 9, 3), 3 * B(XX, KK * 3., 31, 3)))
+    bed = (Z + .9 * B(XX, XX * 0 + 9, 31, 2)) / .85; f = bed - np.floor(bed); held = np.clip((KK - 2.6) / .8, 0, 1) * np.clip((8.6 - KK) / 1.2, 0, 1); hard = .45 + 1.1 * np.abs(B(np.floor(bed) * 7.1 + XX * .3, np.floor(bed) * 3.3, 11, 2)); Y = Y + held * (.62 * hard * np.where(f < .8, f / .8, (1 - f) / .2) + .55 * B(XX, Z * 2.3, 2.6, 3)); G = np.stack([XX, Y, Z], -1); G[-1] = G[0] + [L, 0, 0]
+    tone = np.where(low[..., None], (.98, .97, .90), (.98, .86, .62)) * (1 + .34 * B(XX, Z * 4 + Y, 5, 3) + .16 * held * (f - .5))[..., None]; c.grid(G[:, 24::-1], 'rock', 5, tone[:, 24::-1]); c.grid(G[:, :23:-1], 'scrub', 3, tone[:, :23:-1])
+    def up(x, y): i = int(np.argmin(abs(X - x % L))); return float(np.interp(-y, np.maximum.accumulate(-G[i, :, 1]), G[i, :, 2]))
     def down(x, y): i = int(np.argmin(abs(P[:, 0, 0] - x % L))); return float(np.interp(y, P[i, :, 1], P[i, :, 2]))
     for i in range(70): x, y = R(0, L), -R(10.4, 50); T(('bush', 'thor', 'small', 'bush', 'broad')[i % 5], x, y, up(x, y) - .15, {0: R(.7, 1.4), 1: R(.6, 1.1), 2: R(.5, .9), 3: R(.6, 1.2), 4: R(.45, .75)}[i % 5])
     for i in range(70): x, y = R(0, L), 5. + 40 * R(0, 1) ** 1.6; T(('bush', 'bush', 'small', 'thor', 'broad')[i % 5], x, y, down(x, y) - .15, {0: R(.6, 1.2), 1: R(.5, 1.1), 2: R(.4, .8), 3: R(.6, 1.), 4: R(.4, .6)}[i % 5])

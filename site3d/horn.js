@@ -1,7 +1,7 @@
 // The horn: a real recording (CC0, "Car Horn", Wikimedia Commons). Press and hold: attack, then its steady part for as long as you hold, then its own ending.
-import MARK from './build/horn.json'; import { grab } from './grab.js'
+import MARK from './build/horn.json'; import { grab } from './grab.js'; import { listen } from './ears.js'
 let ac, buf, out, echo
-const wake = () => { if (!ac) { ac = new (window.AudioContext ?? window.webkitAudioContext)(); out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.connect(ac.destination); const n = ac.sampleRate * 1.1, b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / ac.sampleRate * 5.2) * Math.min(1, i / 900) } echo = ac.createConvolver(); echo.buffer = b; echo.connect(out) } ac.resume(); return ac }
+const wake = () => { if (!ac) { ac = listen(); out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.connect(ac.destination); const n = ac.sampleRate * 1.1, b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / ac.sampleRate * 5.2) * Math.min(1, i / 900) } echo = ac.createConvolver(); echo.buffer = b; echo.connect(out) } listen(); return ac }
 export async function hornBuffer(base = '') { return buf ??= grab(base + 'world/horn.wav?v=2').then((r) => r.arrayBuffer()).then((b) => wake().decodeAudioData(b)).catch((e) => { buf = null; throw e }) }
 export function horn(base = '', { room = .12, inside = false } = {}) { // sounds until the returned function is called
   const c = wake(); let gone = false, stop = () => { gone = true }

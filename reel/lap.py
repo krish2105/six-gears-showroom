@@ -1,9 +1,9 @@
 """The laptop shots of the 30-second reel and the story: the live page plays on the laptop, and in the last shot also on a phone beside it.
-run.sh lap desk|end [first last step]     -> frames/reel/desk/0000.jpg ... (75 pictures) and frames/reel/end (135)"""
+run.sh lap desk|end [first last step]     -> frames/reel/desk/0000.jpg ... (60 pictures) and frames/reel/end (105)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import laptop as L
 from laptop import *
-A = sys.argv[sys.argv.index('--') + 1:]; SHOT = A[0]; COUNT = dict(desk=75, end=135)[SHOT]; FRAMES = range(*[int(v) for v in A[1:4]]) if len(A) > 1 else range(COUNT); SHOTS = os.path.join(HERE, 'frames', 'reel')
+A = sys.argv[sys.argv.index('--') + 1:]; SHOT = A[0]; COUNT = dict(desk=60, end=105)[SHOT]; FRAMES = range(*[int(v) for v in A[1:4]]) if len(A) > 1 else range(COUNT); SHOTS = os.path.join(HERE, 'frames', 'reel')
 pic = lambda scene, i: os.path.join(SHOTS, scene, f'{i:04d}.jpg')
 
 
@@ -34,7 +34,7 @@ def main():
     for f in FRAMES:
         p = os.path.join(out, f'{f:04d}.jpg')
         if os.path.exists(p) and not os.environ.get('AGAIN'): continue
-        put(im, pic('screen', min(134, f))); ph and put(ph, pic('coast', min(99, int(f * .73)))); sc.frame_set(f); sc.render.filepath = p; bpy.ops.render.render(write_still=True); n += 1
+        put(im, pic('screen', min(134, f))); ph and put(ph, pic('lanes', min(99, int(f * .73)))); sc.frame_set(f); sc.render.filepath = p; bpy.ops.render.render(write_still=True); n += 1
     print('DONE lap', SHOT, n, f'{(time.time() - t0) / max(1, n):.1f}s each', flush=True)
 
 

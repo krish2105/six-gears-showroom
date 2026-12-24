@@ -20,7 +20,7 @@ k = tall / (hi[2] - lo[2]); root = bpy.data.objects.new('Root', None); sc.collec
 for o in obs:
     if o.parent not in obs: m = o.matrix_world.copy(); o.parent = root; o.matrix_world = m
 root.scale = (k,) * 3; base = (np.array([mid[0], mid[1], lo[2]]) * k); root.location = tuple(-base)
-wide = max(hi[0] - lo[0], hi[1] - lo[1]) * k * 1.12; frame = max(wide, tall * 1.04); sky = SKIES[place]
+wide = max(hi[0] - lo[0], hi[1] - lo[1]) * k * 1.12; frame = max(wide, tall * 1.04); sky = SKIES['day' if place == 'dubai' else place] # its palms stand on other roads too
 w = bpy.data.worlds.new('W'); sc.world = w; w.use_nodes = True; nt = w.node_tree; bg = nt.nodes['Background']
 if sky.get('file'): e = nt.nodes.new('ShaderNodeTexEnvironment'); e.image = bpy.data.images.load(sky['file']); mp = nt.nodes.new('ShaderNodeMapping'); tc = nt.nodes.new('ShaderNodeTexCoord'); mp.inputs['Rotation'].default_value[2] = sky['turn']; nt.links.new(tc.outputs['Generated'], mp.inputs[0]); nt.links.new(mp.outputs[0], e.inputs[0]); nt.links.new(e.outputs[0], bg.inputs[0])
 else: bg.inputs[0].default_value = (*sky['colour'], 1)

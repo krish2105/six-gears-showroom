@@ -24,6 +24,7 @@
       <svg viewBox="0 0 168 122" aria-hidden="true"><path d="M34 31v60M84 31v60M134 31v60M34 61h100"/><circle id="knob" r="9.5" cx="34" cy="31"/></svg>
       <button data-g="0" style="left:20.2%;top:9%">1</button><button data-g="1" style="left:20.2%;top:91%">2</button><button data-g="2" style="left:50%;top:9%">3</button><button data-g="3" style="left:50%;top:91%">4</button><button data-g="4" style="left:79.8%;top:9%">5</button><button data-g="5" style="left:79.8%;top:91%">6</button>
     </div>
+    <p id="pull">Scroll to change gear<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></p>
     <dl id="facts"></dl>
   </section>
   <section id="drive" aria-label="The drive"><div class="chapter" id="ch"><h2></h2><p></p></div>
@@ -36,8 +37,7 @@
 </main>
 <div id="more">
   <div class="block" id="around">
-    <canvas id="live" tabindex="0" role="img" aria-label="The car in 3D. Drag, or use the arrow keys, to turn it."></canvas><div id="frame" aria-hidden="true"><i></i></div><p id="wait" role="status"></p>
-    <div id="fade" aria-hidden="true"></div>
+    <canvas id="live" tabindex="0" role="img" aria-label="The car in 3D. Drag, or use the arrow keys, to turn it."></canvas><canvas id="still" aria-hidden="true"></canvas><div id="frame" aria-hidden="true"><i></i></div><p id="wait" role="status"></p>
     <div class="ahead"><h2>Walk around it.</h2><p id="hint">Drag to turn the car. Tap a door to open it.</p>
       <div class="set" id="faces" role="group" aria-label="Which face"><button data-f="0" aria-pressed="true">2022 face</button><button data-f="1" aria-pressed="false">2026 face</button></div></div>
     <div class="desk" id="desk" data-tab="paint">

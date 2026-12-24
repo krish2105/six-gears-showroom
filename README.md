@@ -26,7 +26,7 @@ Then open http://localhost:5320. Everything the page needs is in `reel/page/`, s
 
 ## What you can do on the page
 
-- Scroll through the film, or click the six gears to change colour. "Go to the 3D car" skips the film.
+- Scroll to change gear: each of the six gears is a colour, and scrolling on takes the last car for a drive. You can also click the gears or press 1 to 6. "Go to the 3D car" skips the film.
 - Pick a car in the showroom and read its details.
 - Turn the car in 3D, change its paint, switch on the lamps, and take a photo.
 - Switch between the 2022 face and the one shown in December 2026.
@@ -39,7 +39,7 @@ Then open http://localhost:5320. Everything the page needs is in `reel/page/`, s
 
 ## How the film scrolls smoothly
 
-The film has 1,260 pictures. Loading them as separate files was too slow, so `reel/film.py` packs them as H.264 in small parts and `reel/page/film.js` unpacks them with the browser's `VideoDecoder`. A small version of the whole film loads first and a sharp one takes over. Every eighth picture stands on its own, so the page can jump anywhere. Browsers without `VideoDecoder` get separate pictures, every fourth one, from `reel/page/fs/`.
+The film has 1,260 pictures. Loading them as separate files was too slow, so `reel/film.py` packs them as H.264 in small parts and `reel/page/film.js` unpacks them with the browser's `VideoDecoder`. A small version of the whole film loads first and a sharp one takes over. If the video chip gives up or goes quiet, `film.js` starts it again, and after five tries the page shows separate pictures from `reel/page/fs`, so scrolling never stops working. Every eighth picture stands on its own, so the page can jump anywhere. Browsers without `VideoDecoder` get separate pictures, every fourth one, from `reel/page/fs/`.
 
 In Chrome at phone size on a slowed connection, the live page went from about 4 new pictures a second to about 58.
 
@@ -48,7 +48,9 @@ In Chrome at phone size on a slowed connection, the live page went from about 4 
 - Phones get a lighter car (about 360,000 triangles instead of 1.2 million) and lighter roads.
 - The light on the walls, the ground and the cabin is worked out once in Blender and stored in the files, so the browser does not have to.
 - The cabin, the engine bay, the new face and each road load only when they are needed.
-- If pictures start to come late, the page lowers its sharpness a little until they are on time again.
+- If pictures start to come late, the page lowers its sharpness a little, and raises it again when there is time to spare.
+- The next road is put together out of sight, a few milliseconds of work before each picture, while the old one keeps moving. Then they change places in one moment, so there is no loading screen between roads. While you drive, the other roads are fetched quietly.
+- A page that stayed open while a new version was published notices it and loads the new one, but never while you are driving.
 
 On a MacBook Pro with an M4 Pro, all thirteen roads, seen from behind, from the side and from the driver's seat, measured 62 to 63 pictures a second, in a 1440 x 860 window drawn at 2489 x 1486 and with the phone version at phone size. `node site3d/pace.mjs 1440 860 jln ladakh coast` measures it again for the roads you name.
 

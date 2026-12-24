@@ -20,4 +20,4 @@ SKIES = {
     'kartavya': dict(file=os.path.join(PH, 'qwantani_late_afternoon_puresky.hdr'), turn=2.02, power=1.0),
     'rann': dict(file=os.path.join(PH, 'qwantani_sunset_puresky.hdr'), turn=-.40, power=1.0, ground=(.55, .42, .34)),
     'marine': dict(file=os.path.join(PH, 'qwantani_sunset_puresky.hdr'), turn=-1.60, power=.55, ground=(.10, .08, .07)),
-    'dubai': dict(file=os.path.join(PH, 'qwantani_late_afternoon_puresky.hdr'), turn=2.4089, power=1.0, ground=(.34, .28, .20)) }
+    'dubai': dict(file=os.path.join(PH, 'qwantani_late_afternoon_puresky.hdr'), turn=2.6185, power=1.0, ground=(.34, .28, .20)) }

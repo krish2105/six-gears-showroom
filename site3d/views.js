@@ -1,5 +1,6 @@
 // Where the eye can go: around the car, into both rows of seats, over the engine, into the boot. The way there is flown, not cut.
 import { MathUtils, Vector3 } from 'three'
+export const HOME = new Vector3(6.15, 1.22, 5.5) // where people stand when they look at a car: low, so the body stands against the sky
 export const NEARER = 1.16, upright = (w, t) => 2 * Math.atan(Math.tan(w * Math.PI / 360) * t / Math.min(NEARER, t)) * 180 / Math.PI   // a phone held upright: hardly further away, a wider lens instead, so the eye stays inside the room
 const V = (x, y, z) => new Vector3(x, y, z), NEAR = .05                                    // inside, the eye turns on the spot: the point looked at is 5 cm away
 export const VIEWS = { // eye, point looked at, where to stand before getting in, which part must be open
@@ -20,7 +21,7 @@ export function pilot(cam, ctl, { calm, open, touched }) {
     cam.near = v.inside ? .03 : .1; cam.updateProjectionMatrix() }
   const api = {
     get name() { return name }, get busy() { return !!trip }, get inside() { return !!VIEWS[name].inside }, look, lens,
-    go(to) { if (to === name && !trip) return; const a = VIEWS[name], b = VIEWS[to], p0 = cam.position.clone(); if (name === 'outside' && !trip) back = p0.clone(); const eye = to === 'outside' ? back ?? V(5.7, 1.85, 5.9) : b.inside ? b.eye.clone() : b.eye.clone().sub(b.look).multiplyScalar(tall()).add(b.look)
+    go(to) { if (to === name && !trip) return; const a = VIEWS[name], b = VIEWS[to], p0 = cam.position.clone(); if (name === 'outside' && !trip) back = p0.clone(); const eye = to === 'outside' ? back ?? HOME.clone() : b.inside ? b.eye.clone() : b.eye.clone().sub(b.look).multiplyScalar(tall()).add(b.look)
       if (!trip) { if (a.inside) look.copy(ctl.target).sub(p0).setLength(1.4).add(p0); else look.copy(ctl.target) } for (const k of ['engine', 'boot']) if (VIEWS[k].keep && k !== to && k === name) open(VIEWS[k].keep, false); if (b.keep) open(b.keep, true); if (b.via) open(b.via, true); if (a.via && !b.inside) open(a.via, true)
       let P = a.inside && b.inside ? [p0, V(-.62, 1.20, 0), eye] : a.inside ? [p0, a.door.clone(), ...round(a.door, eye).slice(1)] : b.inside ? [...round(p0, b.door), eye] : round(p0, eye)
       const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + P[i].distanceTo(P[i - 1])); const len = L.at(-1); name = to; touched(); ctl.enabled = false; cam.near = b.inside || a.inside ? .03 : .1

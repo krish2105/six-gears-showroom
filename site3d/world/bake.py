@@ -32,7 +32,7 @@ if show:
     if os.environ.get('ONLY'): sys.exit()
 n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 3]] - V[F[:, 0]]) if F.shape[1] == 4 else np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); n /= np.maximum(np.linalg.norm(n, axis=1), 1e-9)[:, None]; nv = np.zeros_like(V); np.add.at(nv, F.ravel(), np.repeat(n, F.shape[1], 0)); nv /= np.maximum(np.linalg.norm(nv, axis=1), 1e-9)[:, None]
 # round things are lit as round: corners that meet at one point share their direction when the bend between them is soft
-near_ = np.round(V / .004).astype(np.int64); o_ = np.lexsort((K[np.repeat(np.arange(len(F)), F.shape[1])[np.argsort(F.ravel(), kind='stable')]] // 10, near_[:, 2], near_[:, 1], near_[:, 0])); q_ = near_[o_]; flat_ = nv[o_]; sum_ = flat_.copy()
+near_ = np.round(V / .004).astype(np.int64); own_ = np.zeros(len(V), np.int64); own_[F.ravel()] = np.repeat(K, F.shape[1]) // 10; o_ = np.lexsort((own_, near_[:, 2], near_[:, 1], near_[:, 0])); q_ = near_[o_]; flat_ = nv[o_]; sum_ = flat_.copy()
 for k_ in range(1, 10): same = (q_[k_:] == q_[:-k_]).all(1) & ((flat_[k_:] * flat_[:-k_]).sum(1) > .63); sum_[k_:][same] += flat_[:-k_][same]; sum_[:-k_][same] += flat_[k_:][same]
 nv[o_] = sum_ / np.maximum(np.linalg.norm(sum_, axis=1), 1e-9)[:, None]
 off = np.zeros(len(V)); off[F.ravel()] = np.repeat(home(K, W.L), F.shape[1]); V0 = V; V = V + off[:, None] * np.array([1., 0, 0]); mid = V[F].mean(1); inn = V.copy(); fc = np.zeros(len(V), int); fc[F.ravel()] = np.repeat(np.arange(len(F)), F.shape[1]); inn += np.clip(mid[fc] - V, -.05, .05) * .6                    # a little inside the face, so corners do not go black
