@@ -1,9 +1,9 @@
-import { A as e, At as t, B as n, Bt as r, C as i, Cn as a, Cr as o, Ct as s, D as c, Dn as l, Et as u, Fn as d, Gt as f, H as p, I as m, In as h, Jn as g, Kn as _, L as v, Ln as y, Lt as b, Mt as x, N as S, O as C, On as w, P as T, Pn as E, Qn as ee, R as D, Rn as O, S as k, Sn as A, Sr as j, St as te, Tn as M, Tr as ne, Tt as re, U as N, Un as ie, Wn as P, Wt as ae, Xn as F, Yn as I, Zn as oe, _ as L, _r as R, _t as z, ar as se, at as ce, b as le, br as ue, bt as B, cr as de, ct as et, d as tt, dr as nt, er as rt, et as it, f as at, fr as ot, ft as st, g as V, gr as ct, gt as lt, h as ut, hr as dt, ht as H, i as en, ir as tn, jt as nn, k as rn, kn as an, kt as on, lt as sn, m as cn, mr as ln, mt as un, n as dn, nr as er, or as U, ot as tr, pr as nr, qn as W, r as rr, rr as ir, s as G, sr as K, st as ar, t as q, u as J, v as or, vr as sr, vt as cr, w as lr, wn as ur, wr as Y, wt as dr, x as ei, xn as ti, xr as ni, xt as ri, y as ii, yr as ai, yt as oi, z as si } from "./skin.js";
+import { A as e, At as t, B as n, Bt as r, C as i, Cn as a, Cr as o, Ct as s, D as c, Dn as l, Et as u, Fn as d, Gt as f, H as p, I as m, In as h, Jn as g, Kn as _, L as v, Ln as y, Lt as b, Mt as x, N as S, O as C, On as w, P as T, Pn as E, Qn as D, R as O, Rn as k, S as A, Sn as ee, Sr as j, St as te, Tn as M, Tr as ne, Tt as re, U as N, Un as ie, Wn as ae, Wt as P, Xn as F, Yn as I, Zn as oe, _ as L, _r as R, _t as z, ar as se, at as ce, b as le, br as ue, bt as de, cr as et, ct as tt, d as B, dr as nt, er as rt, et as it, f as at, fr as ot, ft as st, g as V, gr as ct, gt as lt, h as ut, hr as dt, ht as H, i as en, ir as tn, jt as nn, k as rn, kn as an, kt as on, lt as sn, m as cn, mr as ln, mt as un, n as dn, nr as er, or as U, ot as tr, pr as nr, qn as rr, r as ir, rr as ar, s as W, sr as G, st as or, t as K, u as q, v as sr, vr as J, vt as cr, w as lr, wn as ur, wr as Y, wt as dr, x as ei, xn as ti, xr as ni, xt as ri, y as ii, yr as ai, yt as oi, z as si } from "./skin.js";
 import { n as ci, r as li, t as ui } from "./meshopt_decoder.module.js";
-import { MODEL as di, facts as ea, grab as ta, through as X } from "./grab.js";
-import { a as na, c as ra, n as ia, o as aa } from "./glsl.js";
+import { MODEL as di, early as ea, facts as ta, grab as X, through as na } from "./grab.js";
+import { a as ra, c as ia, n as aa, o as oa } from "./glsl.js";
 // node_modules/three/build/three.module.js
-function oa() {
+function sa() {
 	let e = null, t = !1, n = null, r = null;
 	function i(t, a) {
 		r = e.requestAnimationFrame(i), n(t, a);
@@ -23,7 +23,7 @@ function oa() {
 		}
 	};
 }
-function sa(e) {
+function ca(e) {
 	let t = /* @__PURE__ */ new WeakMap();
 	function n(t, n) {
 		let r = t.array, i = t.usage, a = r.byteLength, o = e.createBuffer(), s;
@@ -238,7 +238,7 @@ var Z = {
 	shadow_frag: "uniform vec3 color;\nuniform float opacity;\n#include <common>\n#include <fog_pars_fragment>\n#include <bsdfs>\n#include <lights_pars_begin>\n#include <logdepthbuf_pars_fragment>\n#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>\nvoid main() {\n	#include <logdepthbuf_fragment>\n	gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );\n	#include <tonemapping_fragment>\n	#include <colorspace_fragment>\n	#include <fog_fragment>\n	#include <premultiplied_alpha_fragment>\n}",
 	sprite_vert: "uniform float rotation;\nuniform vec2 center;\n#include <common>\n#include <uv_pars_vertex>\n#include <fog_pars_vertex>\n#include <logdepthbuf_pars_vertex>\n#include <clipping_planes_pars_vertex>\nvoid main() {\n	#include <uv_vertex>\n	vec4 mvPosition = modelViewMatrix[ 3 ];\n	vec2 scale = vec2( length( modelMatrix[ 0 ].xyz ), length( modelMatrix[ 1 ].xyz ) );\n	#ifndef USE_SIZEATTENUATION\n		bool isPerspective = isPerspectiveMatrix( projectionMatrix );\n		if ( isPerspective ) scale *= - mvPosition.z;\n	#endif\n	vec2 alignedPosition = ( position.xy - ( center - vec2( 0.5 ) ) ) * scale;\n	vec2 rotatedPosition;\n	rotatedPosition.x = cos( rotation ) * alignedPosition.x - sin( rotation ) * alignedPosition.y;\n	rotatedPosition.y = sin( rotation ) * alignedPosition.x + cos( rotation ) * alignedPosition.y;\n	mvPosition.xy += rotatedPosition;\n	gl_Position = projectionMatrix * mvPosition;\n	#include <logdepthbuf_vertex>\n	#include <clipping_planes_vertex>\n	#include <fog_vertex>\n}",
 	sprite_frag: "uniform vec3 diffuse;\nuniform float opacity;\n#include <common>\n#include <uv_pars_fragment>\n#include <map_pars_fragment>\n#include <alphamap_pars_fragment>\n#include <alphatest_pars_fragment>\n#include <alphahash_pars_fragment>\n#include <fog_pars_fragment>\n#include <logdepthbuf_pars_fragment>\n#include <clipping_planes_pars_fragment>\nvoid main() {\n	vec4 diffuseColor = vec4( diffuse, opacity );\n	#include <clipping_planes_fragment>\n	vec3 outgoingLight = vec3( 0.0 );\n	#include <logdepthbuf_fragment>\n	#include <map_fragment>\n	#include <alphamap_fragment>\n	#include <alphatest_fragment>\n	#include <alphahash_fragment>\n	outgoingLight = diffuseColor.rgb;\n	#include <opaque_fragment>\n	#include <tonemapping_fragment>\n	#include <colorspace_fragment>\n	#include <fog_fragment>\n}"
-}, ca = class extends ot {
+}, la = class extends ot {
 	constructor(e = 1, t = {}) {
 		super(e, e, t), this.isWebGLCubeRenderTarget = !0;
 		let n = {
@@ -261,7 +261,7 @@ var Z = {
 			uniforms: { tEquirect: { value: null } },
 			vertexShader: "\n\n				varying vec3 vWorldDirection;\n\n				vec3 transformDirection( in vec3 dir, in mat4 matrix ) {\n\n					return normalize( ( matrix * vec4( dir, 0.0 ) ).xyz );\n\n				}\n\n				void main() {\n\n					vWorldDirection = transformDirection( position, modelMatrix );\n\n					#include <begin_vertex>\n					#include <project_vertex>\n\n				}\n			",
 			fragmentShader: "\n\n				uniform sampler2D tEquirect;\n\n				varying vec3 vWorldDirection;\n\n				#include <common>\n\n				void main() {\n\n					vec3 direction = normalize( vWorldDirection );\n\n					vec2 sampleUV = equirectUv( direction );\n\n					gl_FragColor = texture2D( tEquirect, sampleUV );\n\n				}\n			"
-		}, r = new J(5, 5, 5), i = new y({
+		}, r = new q(5, 5, 5), i = new y({
 			name: "CubemapFromEquirect",
 			uniforms: ln(n.uniforms),
 			vertexShader: n.vertexShader,
@@ -278,13 +278,13 @@ var Z = {
 		for (let i = 0; i < 6; i++) e.setRenderTarget(this, i), e.clear(t, n, r);
 		e.setRenderTarget(i);
 	}
-}, la = class {
+}, ua = class {
 	constructor(e, t) {
-		this._renderer = e, this._name = t, this._cubeCamera = new ii(1, 10, null), this._boxMesh = new z(new J(5, 5, 5), null), this._cubemapMaterial = null, this._equirectMaterial = null;
+		this._renderer = e, this._name = t, this._cubeCamera = new ii(1, 10, null), this._boxMesh = new z(new q(5, 5, 5), null), this._cubemapMaterial = null, this._equirectMaterial = null;
 	}
 	fromTexture(e, t) {
 		let n;
-		return e.mapping === 301 || e.mapping === 302 ? (this._cubemapMaterial === null && (this._cubemapMaterial = to(this._name)), n = this._cubemapMaterial, n.uniforms.flipEnvMap.value = e.isRenderTargetTexture === !1 ? -1 : 1) : (this._equirectMaterial === null && (this._equirectMaterial = eo(this._name)), n = this._equirectMaterial), n.uniforms.envMap.value = e, this.render(t, 0, n), t;
+		return e.mapping === 301 || e.mapping === 302 ? (this._cubemapMaterial === null && (this._cubemapMaterial = no(this._name)), n = this._cubemapMaterial, n.uniforms.flipEnvMap.value = e.isRenderTargetTexture === !1 ? -1 : 1) : (this._equirectMaterial === null && (this._equirectMaterial = to(this._name)), n = this._equirectMaterial), n.uniforms.envMap.value = e, this.render(t, 0, n), t;
 	}
 	render(e, t, n) {
 		let r = this._boxMesh, i = this._cubeCamera;
@@ -293,10 +293,10 @@ var Z = {
 		e.viewport.set(0, 0, a, a), i.update(this._renderer, r), e.viewport.set(0, 0, e.width, e.height);
 	}
 	compileCubemapShader() {
-		this._cubemapMaterial === null && (this._cubemapMaterial = to(this._name), this._compileMaterial(this._cubemapMaterial));
+		this._cubemapMaterial === null && (this._cubemapMaterial = no(this._name), this._compileMaterial(this._cubemapMaterial));
 	}
 	compileEquirectangularShader() {
-		this._equirectMaterial === null && (this._equirectMaterial = eo(this._name), this._compileMaterial(this._equirectMaterial));
+		this._equirectMaterial === null && (this._equirectMaterial = to(this._name), this._compileMaterial(this._equirectMaterial));
 	}
 	dispose() {
 		this._cubemapMaterial !== null && this._cubemapMaterial.dispose(), this._equirectMaterial !== null && this._equirectMaterial.dispose(), this._boxMesh.geometry.dispose();
@@ -305,16 +305,16 @@ var Z = {
 		this._boxMesh.material = e, this._renderer.compile(this._boxMesh, this._cubeCamera.children[0]);
 	}
 };
-function ua(e, t, n) {
-	return new ca(e, {
+function da(e, t, n) {
+	return new la(e, {
 		minFilter: tr,
 		generateMipmaps: t,
 		type: N,
-		colorSpace: et,
+		colorSpace: tt,
 		depthBuffer: n
 	});
 }
-function da(e, t, n) {
+function eo(e, t, n) {
 	return new y({
 		name: e,
 		uniforms: t,
@@ -326,24 +326,24 @@ function da(e, t, n) {
 		depthWrite: !1
 	});
 }
-function eo(e) {
-	return da(e + "EquirectangularToCubemap", { envMap: { value: null } }, "\n\n		varying vec3 vWorldDirection;\n\n		uniform sampler2D envMap;\n\n		#include <common>\n\n		void main() {\n\n			// Average four subpixel samples to preserve small, bright features.\n			vec3 direction = normalize( vWorldDirection );\n			vec3 dx = dFdx( direction ) * 0.25;\n			vec3 dy = dFdy( direction ) * 0.25;\n\n			vec3 color = textureLod( envMap, equirectUv( normalize( direction - dx - dy ) ), 0.0 ).rgb;\n			color += textureLod( envMap, equirectUv( normalize( direction + dx - dy ) ), 0.0 ).rgb;\n			color += textureLod( envMap, equirectUv( normalize( direction - dx + dy ) ), 0.0 ).rgb;\n			color += textureLod( envMap, equirectUv( normalize( direction + dx + dy ) ), 0.0 ).rgb;\n			gl_FragColor = vec4( color * 0.25, 1.0 );\n\n		}\n	");
-}
 function to(e) {
-	return da(e + "CubemapToCubemap", {
+	return eo(e + "EquirectangularToCubemap", { envMap: { value: null } }, "\n\n		varying vec3 vWorldDirection;\n\n		uniform sampler2D envMap;\n\n		#include <common>\n\n		void main() {\n\n			// Average four subpixel samples to preserve small, bright features.\n			vec3 direction = normalize( vWorldDirection );\n			vec3 dx = dFdx( direction ) * 0.25;\n			vec3 dy = dFdy( direction ) * 0.25;\n\n			vec3 color = textureLod( envMap, equirectUv( normalize( direction - dx - dy ) ), 0.0 ).rgb;\n			color += textureLod( envMap, equirectUv( normalize( direction + dx - dy ) ), 0.0 ).rgb;\n			color += textureLod( envMap, equirectUv( normalize( direction - dx + dy ) ), 0.0 ).rgb;\n			color += textureLod( envMap, equirectUv( normalize( direction + dx + dy ) ), 0.0 ).rgb;\n			gl_FragColor = vec4( color * 0.25, 1.0 );\n\n		}\n	");
+}
+function no(e) {
+	return eo(e + "CubemapToCubemap", {
 		envMap: { value: null },
 		flipEnvMap: { value: -1 }
 	}, "\n\n		varying vec3 vWorldDirection;\n\n		uniform samplerCube envMap;\n		uniform float flipEnvMap;\n\n		void main() {\n\n			gl_FragColor = vec4( textureLod( envMap, vec3( flipEnvMap * vWorldDirection.x, vWorldDirection.yz ), 0.0 ).rgb, 1.0 );\n\n		}\n	");
 }
-var no = 256, ro = 256, io = 512, ao = class {
+var ro = 256, io = 256, ao = 512, oo = class {
 	constructor(e) {
-		this._cubeMapGenerator = new la(e, "BackgroundBlur"), this._sourceTarget = null, this._blurMaterial = null;
+		this._cubeMapGenerator = new ua(e, "BackgroundBlur"), this._sourceTarget = null, this._blurMaterial = null;
 	}
 	fromTexture(e, t, n = null) {
-		let r = t * 9 - 1, i = (r < 0 ? Math.max(r + 1, 0) : 2 ** r) / 64, a = Math.min(Math.max(sr(6 / i), 16), no), o = Math.min(2 * a, ro), s = 2 / o, c = 2 / a, l = Math.max(Math.sqrt(Math.max(i * i - c * c / 3 - s * s / 6, 0)), .25 * c);
-		n !== null && n.width !== a && (n.dispose(), n = null), n === null && (n = ua(a, !1, !1), n.texture.minFilter = ce);
+		let r = t * 9 - 1, i = (r < 0 ? Math.max(r + 1, 0) : 2 ** r) / 64, a = Math.min(Math.max(J(6 / i), 16), ro), o = Math.min(2 * a, io), s = 2 / o, c = 2 / a, l = Math.max(Math.sqrt(Math.max(i * i - c * c / 3 - s * s / 6, 0)), .25 * c);
+		n !== null && n.width !== a && (n.dispose(), n = null), n === null && (n = da(a, !1, !1), n.texture.minFilter = ce);
 		let u = this._getSourceTarget(e);
-		this._blurMaterial === null && (this._blurMaterial = oo());
+		this._blurMaterial === null && (this._blurMaterial = so());
 		let d = this._blurMaterial.uniforms;
 		return d.envMap.value = u.texture, d.falloff.value = -.5 / (l * l), d.level.value = Math.log2(u.width / o), d.sourceSize.value = o, d.radius.value = a > 16 ? Math.ceil(4 * l / s) : 0, this._cubeMapGenerator.render(n, 0, this._blurMaterial), n;
 	}
@@ -351,12 +351,12 @@ var no = 256, ro = 256, io = 512, ao = class {
 		this._sourceTarget !== null && this._sourceTarget.dispose(), this._blurMaterial !== null && this._blurMaterial.dispose(), this._cubeMapGenerator.dispose();
 	}
 	_getSourceTarget(e) {
-		let t = e.image, n = e.mapping === 301 || e.mapping === 302 ? t[0].width || t[0].image.width : t.width / 8, r = Math.min(Math.max(sr(n), ro), io);
-		return this._sourceTarget !== null && this._sourceTarget.width !== r && (this._sourceTarget.dispose(), this._sourceTarget = null), this._sourceTarget === null && (this._sourceTarget = ua(r, !0, !1)), this._cubeMapGenerator.fromTexture(e, this._sourceTarget), this._sourceTarget;
+		let t = e.image, n = e.mapping === 301 || e.mapping === 302 ? t[0].width || t[0].image.width : t.width / 8, r = Math.min(Math.max(J(n), io), ao);
+		return this._sourceTarget !== null && this._sourceTarget.width !== r && (this._sourceTarget.dispose(), this._sourceTarget = null), this._sourceTarget === null && (this._sourceTarget = da(r, !0, !1)), this._cubeMapGenerator.fromTexture(e, this._sourceTarget), this._sourceTarget;
 	}
 };
-function oo() {
-	return da("BackgroundBlur", {
+function so() {
+	return eo("BackgroundBlur", {
 		envMap: { value: null },
 		falloff: { value: 0 },
 		level: { value: 0 },
@@ -563,7 +563,7 @@ var Q = {
 		alphaMapTransform: { value: /*@__PURE__*/ new H() },
 		alphaTest: { value: 0 }
 	}
-}, so = {
+}, co = {
 	basic: {
 		uniforms: /*@__PURE__*/ j([
 			Q.common,
@@ -750,7 +750,7 @@ var Q = {
 			Q.common,
 			Q.displacementmap,
 			{
-				referencePosition: { value: /*@__PURE__*/ new K() },
+				referencePosition: { value: /*@__PURE__*/ new G() },
 				nearDistance: { value: 1 },
 				farDistance: { value: 1e3 }
 			}
@@ -771,8 +771,8 @@ var Q = {
 		fragmentShader: Z.shadow_frag
 	}
 };
-so.physical = {
-	uniforms: /*@__PURE__*/ j([so.standard.uniforms, {
+co.physical = {
+	uniforms: /*@__PURE__*/ j([co.standard.uniforms, {
 		clearcoat: { value: 0 },
 		clearcoatMap: { value: null },
 		clearcoatMapTransform: { value: /*@__PURE__*/ new H() },
@@ -825,13 +825,13 @@ so.physical = {
 	vertexShader: Z.meshphysical_vert,
 	fragmentShader: Z.meshphysical_frag
 };
-var co = {
+var lo = {
 	r: 0,
 	b: 0,
 	g: 0
-}, lo = /*@__PURE__*/ new lt(), uo = /*@__PURE__*/ new H();
-uo.set(-1, 0, 0, 0, 1, 0, 0, 0, 1);
-function es(e, t, n, r, i, a) {
+}, uo = /*@__PURE__*/ new lt(), es = /*@__PURE__*/ new H();
+es.set(-1, 0, 0, 0, 1, 0, 0, 0, 1);
+function ts(e, t, n, r, i, a) {
 	let o = new V(0), s = i === !0 ? 0 : 1, c, l, u = null, f = 0, p = null, m = /* @__PURE__ */ new WeakMap(), h = null;
 	function g(e) {
 		let n = e.isScene === !0 ? e.background : null;
@@ -856,12 +856,12 @@ function es(e, t, n, r, i, a) {
 		if (r.texture !== n || r.version !== n.pmremVersion || r.blurriness !== i) {
 			let t = n.image;
 			if (!(t && (n.isCubeTexture === !0 ? t.length === 6 && t.includes(void 0) === !1 : t.height > 0))) return null;
-			h === null && (h = new ao(e)), r.renderTarget = h.fromTexture(n, i, r.renderTarget), r.texture !== n && (r.texture !== null && r.texture.removeEventListener("dispose", r.onTextureDispose), n.addEventListener("dispose", r.onTextureDispose), r.texture = n), r.version = n.pmremVersion, r.blurriness = i;
+			h === null && (h = new oo(e)), r.renderTarget = h.fromTexture(n, i, r.renderTarget), r.texture !== n && (r.texture !== null && r.texture.removeEventListener("dispose", r.onTextureDispose), n.addEventListener("dispose", r.onTextureDispose), r.texture = n), r.version = n.pmremVersion, r.blurriness = i;
 		}
 		return r.renderTarget.texture;
 	}
 	function v(t, r) {
-		t.getRGB(co, ue(e)), n.buffers.color.setClear(co.r, co.g, co.b, r, a);
+		t.getRGB(lo, ue(e)), n.buffers.color.setClear(lo.r, lo.g, lo.b, r, a);
 	}
 	return {
 		getClearColor: function() {
@@ -884,11 +884,11 @@ function es(e, t, n, r, i, a) {
 		},
 		addToRenderList: function(t, n) {
 			let i = g(n);
-			i && i.isCubeTexture ? (l === void 0 && (l = new z(new J(1, 1, 1), new y({
+			i && i.isCubeTexture ? (l === void 0 && (l = new z(new q(1, 1, 1), new y({
 				name: "BackgroundCubeMaterial",
-				uniforms: ln(so.backgroundCube.uniforms),
-				vertexShader: so.backgroundCube.vertexShader,
-				fragmentShader: so.backgroundCube.fragmentShader,
+				uniforms: ln(co.backgroundCube.uniforms),
+				vertexShader: co.backgroundCube.vertexShader,
+				fragmentShader: co.backgroundCube.fragmentShader,
 				side: 1,
 				depthTest: !1,
 				depthWrite: !1,
@@ -898,11 +898,11 @@ function es(e, t, n, r, i, a) {
 				this.matrixWorld.copyPosition(n.matrixWorld);
 			}, Object.defineProperty(l.material, "envMap", { get: function() {
 				return this.uniforms.envMap.value;
-			} }), r.update(l)), l.material.uniforms.envMap.value = i, l.material.uniforms.backgroundBlurriness.value = n.backgroundBlurriness, l.material.uniforms.backgroundIntensity.value = n.backgroundIntensity, l.material.uniforms.backgroundRotation.value.setFromMatrix4(lo.makeRotationFromEuler(n.backgroundRotation)).transpose(), i.isRenderTargetTexture === !1 && l.material.uniforms.backgroundRotation.value.premultiply(uo), l.material.toneMapped = L.getTransfer(i.colorSpace) !== d, (u !== i || f !== i.version || p !== e.toneMapping) && (l.material.needsUpdate = !0, u = i, f = i.version, p = e.toneMapping), l.layers.enableAll(), t.unshift(l, l.geometry, l.material, 0, 0, null)) : i && i.isTexture && (c === void 0 && (c = new z(new x(2, 2), new y({
+			} }), r.update(l)), l.material.uniforms.envMap.value = i, l.material.uniforms.backgroundBlurriness.value = n.backgroundBlurriness, l.material.uniforms.backgroundIntensity.value = n.backgroundIntensity, l.material.uniforms.backgroundRotation.value.setFromMatrix4(uo.makeRotationFromEuler(n.backgroundRotation)).transpose(), i.isRenderTargetTexture === !1 && l.material.uniforms.backgroundRotation.value.premultiply(es), l.material.toneMapped = L.getTransfer(i.colorSpace) !== d, (u !== i || f !== i.version || p !== e.toneMapping) && (l.material.needsUpdate = !0, u = i, f = i.version, p = e.toneMapping), l.layers.enableAll(), t.unshift(l, l.geometry, l.material, 0, 0, null)) : i && i.isTexture && (c === void 0 && (c = new z(new x(2, 2), new y({
 				name: "BackgroundMaterial",
-				uniforms: ln(so.background.uniforms),
-				vertexShader: so.background.vertexShader,
-				fragmentShader: so.background.fragmentShader,
+				uniforms: ln(co.background.uniforms),
+				vertexShader: co.background.vertexShader,
+				fragmentShader: co.background.fragmentShader,
 				side: 0,
 				depthTest: !1,
 				depthWrite: !1,
@@ -917,7 +917,7 @@ function es(e, t, n, r, i, a) {
 		}
 	};
 }
-function ts(e, t) {
+function ns(e, t) {
 	let n = e.getParameter(e.MAX_VERTEX_ATTRIBS), r = {}, i = u(null), a = i, o = !1;
 	function s(t) {
 		return e.bindVertexArray(t);
@@ -1104,7 +1104,7 @@ function ts(e, t) {
 		disableUnusedAttributes: g
 	};
 }
-function ns(e, t, n) {
+function rs(e, t, n) {
 	let r;
 	this.setMode = function(e) {
 		r = e;
@@ -1120,7 +1120,7 @@ function ns(e, t, n) {
 		n.update(o, r, 1);
 	};
 }
-function rs(e, t, n, r) {
+function is(e, t, n, r) {
 	let i;
 	function a(t) {
 		if (t === "highp") {
@@ -1167,7 +1167,7 @@ function rs(e, t, n, r) {
 		samples: y
 	};
 }
-function is(e) {
+function as(e) {
 	let t = this, n = null, r = 0, i = !1, a = !1, o = new nn(), s = new H(), c = {
 		value: null,
 		needsUpdate: !1
@@ -1204,17 +1204,17 @@ function is(e) {
 		return t.numPlanes = a, t.numIntersection = 0, l;
 	}
 }
-var as = 256, os = 3, ss = 20, cs = 256, ls = 16, us = 3, ds = /*@__PURE__*/ new K(), ec = /*@__PURE__*/ new V(), tc = class e {
+var os = 256, ss = 3, cs = 20, ls = 256, us = 16, ds = 3, ec = /*@__PURE__*/ new G(), tc = /*@__PURE__*/ new V(), nc = class e {
 	constructor(e) {
-		this._renderer = e, this._cubeSize = 0, this._sourceTarget = null, this._cubeMapGenerator = new la(e, "PMREM"), this._blurMaterial = null, this._ggxMaterial = null, this._integrationMaterial = null;
+		this._renderer = e, this._cubeSize = 0, this._sourceTarget = null, this._cubeMapGenerator = new ua(e, "PMREM"), this._blurMaterial = null, this._ggxMaterial = null, this._integrationMaterial = null;
 	}
 	fromScene(e, t = 0, n = .1, r = 100, i = {}) {
-		let { size: a = 256, position: o = ds } = i, s = this._renderer;
+		let { size: a = 256, position: o = ec } = i, s = this._renderer;
 		this._setSize(a);
 		let c = this._allocateTarget(), l = this._getSourceTarget(!0);
 		t > 0 && (l.texture.mipmapsAutoUpdate = !1);
 		let u = s.autoClear, d = s.autoClearColor, f = s.autoClearDepth, p = s.autoClearStencil, m = e.background;
-		s.autoClear = !0, s.autoClearColor = !0, s.autoClearDepth = !0, s.autoClearStencil = !0, m === null && (e.background = s.getClearColor(ec));
+		s.autoClear = !0, s.autoClearColor = !0, s.autoClearDepth = !0, s.autoClearStencil = !0, m === null && (e.background = s.getClearColor(tc));
 		let h = new ii(n, r, l);
 		return h.position.copy(o), h.update(s, e), s.autoClear = u, s.autoClearColor = d, s.autoClearDepth = f, s.autoClearStencil = p, e.background = m, t > 0 && (l.texture.mipmapsAutoUpdate = !0, this._blur(c, t)), this._applyPMREM(c), c;
 	}
@@ -1237,15 +1237,15 @@ var as = 256, os = 3, ss = 20, cs = 256, ls = 16, us = 3, ds = /*@__PURE__*/ new
 		return t > 0 ? 1 - Math.sqrt(1 - e / t) : 0;
 	}
 	_setSize(e) {
-		this._cubeSize = Math.max(as, sr(e));
+		this._cubeSize = Math.max(os, J(e));
 	}
 	_fromTexture(e, t) {
-		e.mapping === 301 || e.mapping === 302 ? this._setSize(e.image.length === 0 ? as : e.image[0].width || e.image[0].image.width) : this._setSize(e.image.width / 4);
+		e.mapping === 301 || e.mapping === 302 ? this._setSize(e.image.length === 0 ? os : e.image[0].width || e.image[0].image.width) : this._setSize(e.image.width / 4);
 		let n = t || this._allocateTarget();
 		return this._cubeMapGenerator.fromTexture(e, this._getSourceTarget()), this._applyPMREM(n), n;
 	}
 	_allocateTarget() {
-		let e = this._cubeSize, t = ua(e, !1, !1), n = Math.log2(e) - os;
+		let e = this._cubeSize, t = da(e, !1, !1), n = Math.log2(e) - ss;
 		for (let r = 0; r <= n; r++) t.texture.mipmaps.push({
 			width: e >> r,
 			height: e >> r
@@ -1254,37 +1254,37 @@ var as = 256, os = 3, ss = 20, cs = 256, ls = 16, us = 3, ds = /*@__PURE__*/ new
 	}
 	_getSourceTarget(e = !1) {
 		let t = this._cubeSize, n = this._sourceTarget;
-		return (n === null || n.width !== t || e && n.depthBuffer === !1) && (n !== null && n.dispose(), this._sourceTarget = ua(t, !0, e)), this._sourceTarget;
+		return (n === null || n.width !== t || e && n.depthBuffer === !1) && (n !== null && n.dispose(), this._sourceTarget = da(t, !0, e)), this._sourceTarget;
 	}
 	_applyPMREM(t) {
-		this._ggxMaterial === null && (this._ggxMaterial = nc(), this._integrationMaterial = rc());
+		this._ggxMaterial === null && (this._ggxMaterial = rc(), this._integrationMaterial = ic());
 		let n = this._cubeSize, r = t.texture.mipmaps.length - 1, i = this._ggxMaterial.uniforms;
 		i.envMap.value = this._sourceTarget.texture;
 		let a = this._integrationMaterial.uniforms;
-		a.envMap.value = this._sourceTarget.texture, a.sourceLod.value = Math.log2(n / ls);
+		a.envMap.value = this._sourceTarget.texture, a.sourceLod.value = Math.log2(n / us);
 		for (let o = 0; o <= r; o++) {
 			let s = e.lodToRoughness(o, r);
-			if (o > r - us) a.roughness.value = s, this._cubeMapGenerator.render(t, o, this._integrationMaterial);
+			if (o > r - ds) a.roughness.value = s, this._cubeMapGenerator.render(t, o, this._integrationMaterial);
 			else {
-				let e = s > 0 ? Math.log2(n) + .5 * Math.log2(6 / (cs * s ** 4)) + .5 : 0;
+				let e = s > 0 ? Math.log2(n) + .5 * Math.log2(6 / (ls * s ** 4)) + .5 : 0;
 				i.roughness.value = s, i.lodBias.value = e, this._cubeMapGenerator.render(t, o, this._ggxMaterial);
 			}
 		}
 	}
 	_blur(e, t) {
-		this._blurMaterial === null && (this._blurMaterial = ic());
+		this._blurMaterial === null && (this._blurMaterial = ac());
 		let n = this._blurMaterial, r = n.uniforms, i = this._sourceTarget;
 		r.sigma.value = Math.min(t, Math.PI) / Math.SQRT2, r.envMap.value = i.texture, this._cubeMapGenerator.render(e, 0, n), r.envMap.value = e.texture, this._cubeMapGenerator.render(i, 0, n);
 	}
 };
-function nc() {
-	return da("PMREMGGXConvolution", {
+function rc() {
+	return eo("PMREMGGXConvolution", {
 		envMap: { value: null },
 		roughness: { value: 0 },
 		lodBias: { value: 0 }
 	}, `
 
-		#define GGX_SAMPLES ${cs}u
+		#define GGX_SAMPLES ${ls}u
 
 		varying vec3 vWorldDirection;
 
@@ -1368,21 +1368,21 @@ function nc() {
 		}
 	`);
 }
-function rc() {
-	return da("PMREMGGXIntegration", {
+function ic() {
+	return eo("PMREMGGXIntegration", {
 		envMap: { value: null },
 		roughness: { value: 0 },
 		sourceLod: { value: 0 },
-		sourceSize: { value: ls }
+		sourceSize: { value: us }
 	}, "\n\n		varying vec3 vWorldDirection;\n\n		uniform samplerCube envMap;\n		uniform float roughness;\n		uniform float sourceLod;\n		uniform int sourceSize;\n\n		void main() {\n\n			vec3 N = normalize( vWorldDirection );\n\n			float alpha = roughness * roughness;\n			float alpha2 = alpha * alpha;\n\n			float texelSize = 2.0 / float( sourceSize );\n\n			vec3 prefilteredColor = vec3( 0.0 );\n			float totalWeight = 0.0;\n\n			// Pair opposite texels: only the one in N's hemisphere contributes.\n			for ( int face = 0; face < 3; face ++ ) {\n\n				for ( int y = 0; y < sourceSize; y ++ ) {\n\n					for ( int x = 0; x < sourceSize; x ++ ) {\n\n						vec2 uv = ( vec2( x, y ) + 0.5 ) * texelSize - 1.0;\n						vec3 texelDirection = face == 0 ? vec3( 1.0, uv ) : ( face == 1 ? vec3( uv.x, 1.0, uv.y ) : vec3( uv, 1.0 ) );\n\n						float invDistance = inversesqrt( 1.0 + dot( uv, uv ) );\n						float NdotL = dot( N, texelDirection );\n						texelDirection *= NdotL < 0.0 ? - 1.0 : 1.0;\n						NdotL = abs( NdotL ) * invDistance;\n\n						// With V = N, NdotH squared is ( 1 + NdotL ) / 2. Common factors\n						// in the GGX distribution and texel solid angle cancel when normalized.\n						float d = 1.0 + alpha2 + ( alpha2 - 1.0 ) * NdotL;\n						float weight = NdotL * invDistance * invDistance * invDistance / ( d * d );\n\n						prefilteredColor += textureLod( envMap, texelDirection, sourceLod ).rgb * weight;\n						totalWeight += weight;\n\n					}\n\n				}\n\n			}\n\n			gl_FragColor = vec4( prefilteredColor / totalWeight, 1.0 );\n\n		}\n	");
 }
-function ic() {
-	return da("PMREMSphericalGaussianBlur", {
+function ac() {
+	return eo("PMREMSphericalGaussianBlur", {
 		envMap: { value: null },
 		sigma: { value: 0 }
 	}, `
 
-		#define SAMPLES ${ss}
+		#define SAMPLES ${cs}
 		#define GOLDEN_ANGLE 2.39996322973
 
 		varying vec3 vWorldDirection;
@@ -1430,7 +1430,7 @@ function ic() {
 		}
 	`);
 }
-function ac(e) {
+function oc(e) {
 	let t = /* @__PURE__ */ new WeakMap(), n = /* @__PURE__ */ new WeakMap(), r = null;
 	function i(n) {
 		if (n && n.isTexture) {
@@ -1440,7 +1440,7 @@ function ac(e) {
 				{
 					let r = n.image;
 					if (r && r.height > 0) {
-						let i = new ca(r.height);
+						let i = new la(r.height);
 						return i.fromEquirectangularTexture(e, n), t.set(n, i), n.addEventListener("dispose", c), o(i.texture, n.mapping);
 					}
 					return null;
@@ -1454,11 +1454,11 @@ function ac(e) {
 			let i = t.mapping, a = i === 303 || i === 304, o = i === 301 || i === 302;
 			if (a || o) {
 				let i = n.get(t), c = i === void 0 ? 0 : i.texture.pmremVersion;
-				if (t.isRenderTargetTexture && t.pmremVersion !== c) return r === null && (r = new tc(e)), i = a ? r.fromEquirectangular(t, i) : r.fromCubemap(t, i), i.texture.pmremVersion = t.pmremVersion, n.set(t, i), i.texture;
+				if (t.isRenderTargetTexture && t.pmremVersion !== c) return r === null && (r = new nc(e)), i = a ? r.fromEquirectangular(t, i) : r.fromCubemap(t, i), i.texture.pmremVersion = t.pmremVersion, n.set(t, i), i.texture;
 				if (i !== void 0) return i.texture;
 				{
 					let c = t.image;
-					return a && c && c.height > 0 || o && c && s(c) ? (r === null && (r = new tc(e)), i = a ? r.fromEquirectangular(t) : r.fromCubemap(t), i.texture.pmremVersion = t.pmremVersion, n.set(t, i), t.addEventListener("dispose", l), i.texture) : null;
+					return a && c && c.height > 0 || o && c && s(c) ? (r === null && (r = new nc(e)), i = a ? r.fromEquirectangular(t) : r.fromCubemap(t), i.texture.pmremVersion = t.pmremVersion, n.set(t, i), t.addEventListener("dispose", l), i.texture) : null;
 				}
 			}
 		}
@@ -1493,7 +1493,7 @@ function ac(e) {
 		}
 	};
 }
-function oc(e) {
+function sc(e) {
 	let t = {};
 	function n(n) {
 		if (t[n] !== void 0) return t[n];
@@ -1513,7 +1513,7 @@ function oc(e) {
 		}
 	};
 }
-function sc(e, t, n, r) {
+function cc(e, t, n, r) {
 	let i = {}, a = /* @__PURE__ */ new WeakMap(), o = new FinalizationRegistry((e) => delete i[e]);
 	function s(e) {
 		c(e.target);
@@ -1571,7 +1571,7 @@ function sc(e, t, n, r) {
 		}
 	};
 }
-function cc(e, t, n) {
+function lc(e, t, n) {
 	let r, i, a;
 	this.setMode = function(e) {
 		r = e;
@@ -1589,7 +1589,7 @@ function cc(e, t, n) {
 		n.update(s, r, 1);
 	};
 }
-function lc(e) {
+function uc(e) {
 	let t = {
 		geometries: 0,
 		textures: 0
@@ -1630,8 +1630,8 @@ function lc(e) {
 		}
 	};
 }
-function uc(e, t, n) {
-	let r = /* @__PURE__ */ new WeakMap(), a = new de();
+function dc(e, t, n) {
+	let r = /* @__PURE__ */ new WeakMap(), a = new et();
 	return { update: function(o, s, c) {
 		let l = o.morphTargetInfluences, u = s.morphAttributes.position || s.morphAttributes.normal || s.morphAttributes.color, d = u === void 0 ? 0 : u.length, f = r.get(s);
 		if (f === void 0 || f.count !== d) {
@@ -1670,7 +1670,7 @@ function uc(e, t, n) {
 		c.getUniforms().setValue(e, "morphTargetsTexture", f.texture, n), c.getUniforms().setValue(e, "morphTargetsTextureSize", f.size);
 	} };
 }
-function dc(e, t, n, r, i) {
+function el(e, t, n, r, i) {
 	let a = /* @__PURE__ */ new WeakMap();
 	function o(e) {
 		let t = e.target;
@@ -1690,7 +1690,7 @@ function dc(e, t, n, r, i) {
 		}
 	};
 }
-var el = {
+var tl = {
 	1: "LINEAR_TONE_MAPPING",
 	2: "REINHARD_TONE_MAPPING",
 	3: "CINEON_TONE_MAPPING",
@@ -1699,7 +1699,7 @@ var el = {
 	7: "NEUTRAL_TONE_MAPPING",
 	5: "CUSTOM_TONE_MAPPING"
 };
-function tl(e, t, n, r, i, o) {
+function nl(e, t, n, r, i, o) {
 	let s = new ot(t, n, {
 		type: e,
 		depthBuffer: i,
@@ -1779,7 +1779,7 @@ function tl(e, t, n, r, i, o) {
 		}
 		if (g !== e.outputColorSpace || _ !== e.toneMapping) {
 			g = e.outputColorSpace, _ = e.toneMapping, f.defines = {}, L.getTransfer(g) === "srgb" && (f.defines.SRGB_TRANSFER = "");
-			let t = el[_];
+			let t = tl[_];
 			t && (f.defines[t] = ""), f.needsUpdate = !0;
 		}
 		f.uniforms.tDiffuse.value = r.texture, e.setRenderTarget(b), e.render(p, h), b = null, v = !1;
@@ -1789,323 +1789,323 @@ function tl(e, t, n, r, i, o) {
 		s.dispose(), c !== null && c.dispose(), l !== null && l.dispose(), u !== null && u.dispose(), d.dispose(), f.dispose();
 	};
 }
-var nl = /*@__PURE__*/ new W(), rl = /*@__PURE__*/ new rn(1, 1), il = /*@__PURE__*/ new le(1), al = /*@__PURE__*/ new i(), ol = /*@__PURE__*/ new k(), sl = /*@__PURE__*/ new ei(), cl = [], ll = [], ul = /* @__PURE__ */ new Float32Array(16), dl = /* @__PURE__ */ new Float32Array(9), eu = /* @__PURE__ */ new Float32Array(4);
-function tu(e, t, n) {
+var rl = /*@__PURE__*/ new rr(), il = /*@__PURE__*/ new rn(1, 1), al = /*@__PURE__*/ new le(1), ol = /*@__PURE__*/ new i(), sl = /*@__PURE__*/ new A(), cl = /*@__PURE__*/ new ei(), ll = [], ul = [], dl = /* @__PURE__ */ new Float32Array(16), eu = /* @__PURE__ */ new Float32Array(9), tu = /* @__PURE__ */ new Float32Array(4);
+function nu(e, t, n) {
 	let r = e[0];
 	if (r <= 0 || r > 0) return e;
-	let i = t * n, a = cl[i];
-	if (a === void 0 && (a = new Float32Array(i), cl[i] = a), t !== 0) {
+	let i = t * n, a = ll[i];
+	if (a === void 0 && (a = new Float32Array(i), ll[i] = a), t !== 0) {
 		r.toArray(a, 0);
 		for (let r = 1, i = 0; r !== t; ++r) i += n, e[r].toArray(a, i);
 	}
 	return a;
 }
-function nu(e, t) {
+function ru(e, t) {
 	if (e.length !== t.length) return !1;
 	for (let n = 0, r = e.length; n < r; n++) if (e[n] !== t[n]) return !1;
 	return !0;
 }
-function ru(e, t) {
+function iu(e, t) {
 	for (let n = 0, r = t.length; n < r; n++) e[n] = t[n];
 }
-function iu(e, t) {
-	let n = ll[t];
-	n === void 0 && (n = new Int32Array(t), ll[t] = n);
+function au(e, t) {
+	let n = ul[t];
+	n === void 0 && (n = new Int32Array(t), ul[t] = n);
 	for (let r = 0; r !== t; ++r) n[r] = e.allocateTextureUnit();
 	return n;
 }
-function au(e, t) {
+function ou(e, t) {
 	let n = this.cache;
 	n[0] !== t && (e.uniform1f(this.addr, t), n[0] = t);
 }
-function ou(e, t) {
+function su(e, t) {
 	let n = this.cache;
 	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y) && (e.uniform2f(this.addr, t.x, t.y), n[0] = t.x, n[1] = t.y);
 	else {
-		if (nu(n, t)) return;
-		e.uniform2fv(this.addr, t), ru(n, t);
-	}
-}
-function su(e, t) {
-	let n = this.cache;
-	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z) && (e.uniform3f(this.addr, t.x, t.y, t.z), n[0] = t.x, n[1] = t.y, n[2] = t.z);
-	else if (t.r !== void 0) (n[0] !== t.r || n[1] !== t.g || n[2] !== t.b) && (e.uniform3f(this.addr, t.r, t.g, t.b), n[0] = t.r, n[1] = t.g, n[2] = t.b);
-	else {
-		if (nu(n, t)) return;
-		e.uniform3fv(this.addr, t), ru(n, t);
+		if (ru(n, t)) return;
+		e.uniform2fv(this.addr, t), iu(n, t);
 	}
 }
 function cu(e, t) {
 	let n = this.cache;
-	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z || n[3] !== t.w) && (e.uniform4f(this.addr, t.x, t.y, t.z, t.w), n[0] = t.x, n[1] = t.y, n[2] = t.z, n[3] = t.w);
+	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z) && (e.uniform3f(this.addr, t.x, t.y, t.z), n[0] = t.x, n[1] = t.y, n[2] = t.z);
+	else if (t.r !== void 0) (n[0] !== t.r || n[1] !== t.g || n[2] !== t.b) && (e.uniform3f(this.addr, t.r, t.g, t.b), n[0] = t.r, n[1] = t.g, n[2] = t.b);
 	else {
-		if (nu(n, t)) return;
-		e.uniform4fv(this.addr, t), ru(n, t);
+		if (ru(n, t)) return;
+		e.uniform3fv(this.addr, t), iu(n, t);
 	}
 }
 function lu(e, t) {
-	let n = this.cache, r = t.elements;
-	if (r === void 0) {
-		if (nu(n, t)) return;
-		e.uniformMatrix2fv(this.addr, !1, t), ru(n, t);
-	} else {
-		if (nu(n, r)) return;
-		eu.set(r), e.uniformMatrix2fv(this.addr, !1, eu), ru(n, r);
+	let n = this.cache;
+	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z || n[3] !== t.w) && (e.uniform4f(this.addr, t.x, t.y, t.z, t.w), n[0] = t.x, n[1] = t.y, n[2] = t.z, n[3] = t.w);
+	else {
+		if (ru(n, t)) return;
+		e.uniform4fv(this.addr, t), iu(n, t);
 	}
 }
 function uu(e, t) {
 	let n = this.cache, r = t.elements;
 	if (r === void 0) {
-		if (nu(n, t)) return;
-		e.uniformMatrix3fv(this.addr, !1, t), ru(n, t);
+		if (ru(n, t)) return;
+		e.uniformMatrix2fv(this.addr, !1, t), iu(n, t);
 	} else {
-		if (nu(n, r)) return;
-		dl.set(r), e.uniformMatrix3fv(this.addr, !1, dl), ru(n, r);
+		if (ru(n, r)) return;
+		tu.set(r), e.uniformMatrix2fv(this.addr, !1, tu), iu(n, r);
 	}
 }
 function du(e, t) {
 	let n = this.cache, r = t.elements;
 	if (r === void 0) {
-		if (nu(n, t)) return;
-		e.uniformMatrix4fv(this.addr, !1, t), ru(n, t);
+		if (ru(n, t)) return;
+		e.uniformMatrix3fv(this.addr, !1, t), iu(n, t);
 	} else {
-		if (nu(n, r)) return;
-		ul.set(r), e.uniformMatrix4fv(this.addr, !1, ul), ru(n, r);
+		if (ru(n, r)) return;
+		eu.set(r), e.uniformMatrix3fv(this.addr, !1, eu), iu(n, r);
 	}
 }
 function ed(e, t) {
-	let n = this.cache;
-	t = Number(t), n[0] !== t && (e.uniform1i(this.addr, t), n[0] = t);
+	let n = this.cache, r = t.elements;
+	if (r === void 0) {
+		if (ru(n, t)) return;
+		e.uniformMatrix4fv(this.addr, !1, t), iu(n, t);
+	} else {
+		if (ru(n, r)) return;
+		dl.set(r), e.uniformMatrix4fv(this.addr, !1, dl), iu(n, r);
+	}
 }
 function td(e, t) {
 	let n = this.cache;
-	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y) && (e.uniform2i(this.addr, t.x, t.y), n[0] = t.x, n[1] = t.y);
-	else {
-		if (nu(n, t)) return;
-		e.uniform2iv(this.addr, t), ru(n, t);
-	}
+	t = Number(t), n[0] !== t && (e.uniform1i(this.addr, t), n[0] = t);
 }
 function nd(e, t) {
 	let n = this.cache;
-	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z) && (e.uniform3i(this.addr, t.x, t.y, t.z), n[0] = t.x, n[1] = t.y, n[2] = t.z);
+	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y) && (e.uniform2i(this.addr, t.x, t.y), n[0] = t.x, n[1] = t.y);
 	else {
-		if (nu(n, t)) return;
-		e.uniform3iv(this.addr, t), ru(n, t);
+		if (ru(n, t)) return;
+		e.uniform2iv(this.addr, t), iu(n, t);
 	}
 }
 function rd(e, t) {
 	let n = this.cache;
-	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z || n[3] !== t.w) && (e.uniform4i(this.addr, t.x, t.y, t.z, t.w), n[0] = t.x, n[1] = t.y, n[2] = t.z, n[3] = t.w);
+	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z) && (e.uniform3i(this.addr, t.x, t.y, t.z), n[0] = t.x, n[1] = t.y, n[2] = t.z);
 	else {
-		if (nu(n, t)) return;
-		e.uniform4iv(this.addr, t), ru(n, t);
+		if (ru(n, t)) return;
+		e.uniform3iv(this.addr, t), iu(n, t);
 	}
 }
 function id(e, t) {
 	let n = this.cache;
-	n[0] !== t && (e.uniform1ui(this.addr, t), n[0] = t);
+	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z || n[3] !== t.w) && (e.uniform4i(this.addr, t.x, t.y, t.z, t.w), n[0] = t.x, n[1] = t.y, n[2] = t.z, n[3] = t.w);
+	else {
+		if (ru(n, t)) return;
+		e.uniform4iv(this.addr, t), iu(n, t);
+	}
 }
 function ad(e, t) {
 	let n = this.cache;
-	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y) && (e.uniform2ui(this.addr, t.x, t.y), n[0] = t.x, n[1] = t.y);
-	else {
-		if (nu(n, t)) return;
-		e.uniform2uiv(this.addr, t), ru(n, t);
-	}
+	n[0] !== t && (e.uniform1ui(this.addr, t), n[0] = t);
 }
 function od(e, t) {
 	let n = this.cache;
-	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z) && (e.uniform3ui(this.addr, t.x, t.y, t.z), n[0] = t.x, n[1] = t.y, n[2] = t.z);
+	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y) && (e.uniform2ui(this.addr, t.x, t.y), n[0] = t.x, n[1] = t.y);
 	else {
-		if (nu(n, t)) return;
-		e.uniform3uiv(this.addr, t), ru(n, t);
+		if (ru(n, t)) return;
+		e.uniform2uiv(this.addr, t), iu(n, t);
 	}
 }
 function sd(e, t) {
 	let n = this.cache;
+	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z) && (e.uniform3ui(this.addr, t.x, t.y, t.z), n[0] = t.x, n[1] = t.y, n[2] = t.z);
+	else {
+		if (ru(n, t)) return;
+		e.uniform3uiv(this.addr, t), iu(n, t);
+	}
+}
+function cd(e, t) {
+	let n = this.cache;
 	if (t.x !== void 0) (n[0] !== t.x || n[1] !== t.y || n[2] !== t.z || n[3] !== t.w) && (e.uniform4ui(this.addr, t.x, t.y, t.z, t.w), n[0] = t.x, n[1] = t.y, n[2] = t.z, n[3] = t.w);
 	else {
-		if (nu(n, t)) return;
-		e.uniform4uiv(this.addr, t), ru(n, t);
+		if (ru(n, t)) return;
+		e.uniform4uiv(this.addr, t), iu(n, t);
 	}
 }
-function cd(e) {
+function ld(e) {
 	return e.version === 0 && (e.compareFunction = 519, e.needsUpdate = !0), e;
 }
-function ld(e, t, n) {
-	let r = this.cache, i = n.allocateTextureUnit(), a;
-	r[0] !== i && (e.uniform1i(this.addr, i), r[0] = i), a = this.type === e.SAMPLER_2D_SHADOW ? cd(rl) : nl, n.setTexture2D(t || a, i);
-}
 function ud(e, t, n) {
-	let r = this.cache, i = n.allocateTextureUnit();
-	r[0] !== i && (e.uniform1i(this.addr, i), r[0] = i), n.setTexture3D(t || ol, i);
+	let r = this.cache, i = n.allocateTextureUnit(), a;
+	r[0] !== i && (e.uniform1i(this.addr, i), r[0] = i), a = this.type === e.SAMPLER_2D_SHADOW ? ld(il) : rl, n.setTexture2D(t || a, i);
 }
 function dd(e, t, n) {
-	let r = this.cache, i = n.allocateTextureUnit(), a;
-	r[0] !== i && (e.uniform1i(this.addr, i), r[0] = i), a = this.type === e.SAMPLER_CUBE_SHADOW ? cd(il) : sl, n.setTextureCube(t || a, i);
+	let r = this.cache, i = n.allocateTextureUnit();
+	r[0] !== i && (e.uniform1i(this.addr, i), r[0] = i), n.setTexture3D(t || sl, i);
 }
 function ef(e, t, n) {
-	let r = this.cache, i = n.allocateTextureUnit();
-	r[0] !== i && (e.uniform1i(this.addr, i), r[0] = i), n.setTexture2DArray(t || al, i);
+	let r = this.cache, i = n.allocateTextureUnit(), a;
+	r[0] !== i && (e.uniform1i(this.addr, i), r[0] = i), a = this.type === e.SAMPLER_CUBE_SHADOW ? ld(al) : cl, n.setTextureCube(t || a, i);
 }
-function tf(e) {
+function tf(e, t, n) {
+	let r = this.cache, i = n.allocateTextureUnit();
+	r[0] !== i && (e.uniform1i(this.addr, i), r[0] = i), n.setTexture2DArray(t || ol, i);
+}
+function nf(e) {
 	switch (e) {
-		case 5126: return au;
-		case 35664: return ou;
-		case 35665: return su;
-		case 35666: return cu;
-		case 35674: return lu;
-		case 35675: return uu;
-		case 35676: return du;
+		case 5126: return ou;
+		case 35664: return su;
+		case 35665: return cu;
+		case 35666: return lu;
+		case 35674: return uu;
+		case 35675: return du;
+		case 35676: return ed;
 		case 5124:
-		case 35670: return ed;
+		case 35670: return td;
 		case 35667:
-		case 35671: return td;
+		case 35671: return nd;
 		case 35668:
-		case 35672: return nd;
+		case 35672: return rd;
 		case 35669:
-		case 35673: return rd;
-		case 5125: return id;
-		case 36294: return ad;
-		case 36295: return od;
-		case 36296: return sd;
+		case 35673: return id;
+		case 5125: return ad;
+		case 36294: return od;
+		case 36295: return sd;
+		case 36296: return cd;
 		case 35678:
 		case 36198:
 		case 36298:
 		case 36306:
-		case 35682: return ld;
+		case 35682: return ud;
 		case 35679:
 		case 36299:
-		case 36307: return ud;
+		case 36307: return dd;
 		case 35680:
 		case 36300:
 		case 36308:
-		case 36293: return dd;
+		case 36293: return ef;
 		case 36289:
 		case 36303:
 		case 36311:
-		case 36292: return ef;
+		case 36292: return tf;
 	}
-}
-function nf(e, t) {
-	e.uniform1fv(this.addr, t);
 }
 function rf(e, t) {
-	let n = tu(t, this.size, 2);
-	e.uniform2fv(this.addr, n);
+	e.uniform1fv(this.addr, t);
 }
 function af(e, t) {
-	let n = tu(t, this.size, 3);
-	e.uniform3fv(this.addr, n);
+	let n = nu(t, this.size, 2);
+	e.uniform2fv(this.addr, n);
 }
 function of(e, t) {
-	let n = tu(t, this.size, 4);
-	e.uniform4fv(this.addr, n);
+	let n = nu(t, this.size, 3);
+	e.uniform3fv(this.addr, n);
 }
 function sf(e, t) {
-	let n = tu(t, this.size, 4);
-	e.uniformMatrix2fv(this.addr, !1, n);
+	let n = nu(t, this.size, 4);
+	e.uniform4fv(this.addr, n);
 }
 function cf(e, t) {
-	let n = tu(t, this.size, 9);
-	e.uniformMatrix3fv(this.addr, !1, n);
+	let n = nu(t, this.size, 4);
+	e.uniformMatrix2fv(this.addr, !1, n);
 }
 function lf(e, t) {
-	let n = tu(t, this.size, 16);
-	e.uniformMatrix4fv(this.addr, !1, n);
+	let n = nu(t, this.size, 9);
+	e.uniformMatrix3fv(this.addr, !1, n);
 }
 function uf(e, t) {
-	e.uniform1iv(this.addr, t);
+	let n = nu(t, this.size, 16);
+	e.uniformMatrix4fv(this.addr, !1, n);
 }
 function df(e, t) {
-	e.uniform2iv(this.addr, t);
+	e.uniform1iv(this.addr, t);
 }
 function ep(e, t) {
-	e.uniform3iv(this.addr, t);
+	e.uniform2iv(this.addr, t);
 }
 function tp(e, t) {
-	e.uniform4iv(this.addr, t);
+	e.uniform3iv(this.addr, t);
 }
 function np(e, t) {
-	e.uniform1uiv(this.addr, t);
+	e.uniform4iv(this.addr, t);
 }
 function rp(e, t) {
-	e.uniform2uiv(this.addr, t);
+	e.uniform1uiv(this.addr, t);
 }
 function ip(e, t) {
-	e.uniform3uiv(this.addr, t);
+	e.uniform2uiv(this.addr, t);
 }
 function ap(e, t) {
+	e.uniform3uiv(this.addr, t);
+}
+function op(e, t) {
 	e.uniform4uiv(this.addr, t);
 }
-function op(e, t, n) {
-	let r = this.cache, i = t.length, a = iu(n, i), o;
-	nu(r, a) || (e.uniform1iv(this.addr, a), ru(r, a)), o = this.type === e.SAMPLER_2D_SHADOW ? cd(rl) : nl;
+function sp(e, t, n) {
+	let r = this.cache, i = t.length, a = au(n, i), o;
+	ru(r, a) || (e.uniform1iv(this.addr, a), iu(r, a)), o = this.type === e.SAMPLER_2D_SHADOW ? ld(il) : rl;
 	for (let e = 0; e !== i; ++e) n.setTexture2D(t[e] || o, a[e]);
 }
-function sp(e, t, n) {
-	let r = this.cache, i = t.length, a = iu(n, i);
-	nu(r, a) || (e.uniform1iv(this.addr, a), ru(r, a));
-	for (let e = 0; e !== i; ++e) n.setTexture3D(t[e] || ol, a[e]);
-}
 function cp(e, t, n) {
-	let r = this.cache, i = t.length, a = iu(n, i), o;
-	nu(r, a) || (e.uniform1iv(this.addr, a), ru(r, a)), o = this.type === e.SAMPLER_CUBE_SHADOW ? cd(il) : sl;
-	for (let e = 0; e !== i; ++e) n.setTextureCube(t[e] || o, a[e]);
+	let r = this.cache, i = t.length, a = au(n, i);
+	ru(r, a) || (e.uniform1iv(this.addr, a), iu(r, a));
+	for (let e = 0; e !== i; ++e) n.setTexture3D(t[e] || sl, a[e]);
 }
 function lp(e, t, n) {
-	let r = this.cache, i = t.length, a = iu(n, i);
-	nu(r, a) || (e.uniform1iv(this.addr, a), ru(r, a));
-	for (let e = 0; e !== i; ++e) n.setTexture2DArray(t[e] || al, a[e]);
+	let r = this.cache, i = t.length, a = au(n, i), o;
+	ru(r, a) || (e.uniform1iv(this.addr, a), iu(r, a)), o = this.type === e.SAMPLER_CUBE_SHADOW ? ld(al) : cl;
+	for (let e = 0; e !== i; ++e) n.setTextureCube(t[e] || o, a[e]);
 }
-function up(e) {
+function up(e, t, n) {
+	let r = this.cache, i = t.length, a = au(n, i);
+	ru(r, a) || (e.uniform1iv(this.addr, a), iu(r, a));
+	for (let e = 0; e !== i; ++e) n.setTexture2DArray(t[e] || ol, a[e]);
+}
+function dp(e) {
 	switch (e) {
-		case 5126: return nf;
-		case 35664: return rf;
-		case 35665: return af;
-		case 35666: return of;
-		case 35674: return sf;
-		case 35675: return cf;
-		case 35676: return lf;
+		case 5126: return rf;
+		case 35664: return af;
+		case 35665: return of;
+		case 35666: return sf;
+		case 35674: return cf;
+		case 35675: return lf;
+		case 35676: return uf;
 		case 5124:
-		case 35670: return uf;
+		case 35670: return df;
 		case 35667:
-		case 35671: return df;
+		case 35671: return ep;
 		case 35668:
-		case 35672: return ep;
+		case 35672: return tp;
 		case 35669:
-		case 35673: return tp;
-		case 5125: return np;
-		case 36294: return rp;
-		case 36295: return ip;
-		case 36296: return ap;
+		case 35673: return np;
+		case 5125: return rp;
+		case 36294: return ip;
+		case 36295: return ap;
+		case 36296: return op;
 		case 35678:
 		case 36198:
 		case 36298:
 		case 36306:
-		case 35682: return op;
+		case 35682: return sp;
 		case 35679:
 		case 36299:
-		case 36307: return sp;
+		case 36307: return cp;
 		case 35680:
 		case 36300:
 		case 36308:
-		case 36293: return cp;
+		case 36293: return lp;
 		case 36289:
 		case 36303:
 		case 36311:
-		case 36292: return lp;
+		case 36292: return up;
 	}
 }
-var dp = class {
+var em = class {
 	constructor(e, t, n) {
-		this.id = e, this.addr = n, this.cache = [], this.type = t.type, this.setValue = tf(t.type);
-	}
-}, em = class {
-	constructor(e, t, n) {
-		this.id = e, this.addr = n, this.cache = [], this.type = t.type, this.size = t.size, this.setValue = up(t.type);
+		this.id = e, this.addr = n, this.cache = [], this.type = t.type, this.setValue = nf(t.type);
 	}
 }, tm = class {
+	constructor(e, t, n) {
+		this.id = e, this.addr = n, this.cache = [], this.type = t.type, this.size = t.size, this.setValue = dp(t.type);
+	}
+}, nm = class {
 	constructor(e) {
 		this.id = e, this.seq = [], this.map = {};
 	}
@@ -2116,31 +2116,31 @@ var dp = class {
 			a.setValue(e, t[a.id], n);
 		}
 	}
-}, nm = /(\w+)(\])?(\[|\.)?/g;
-function rm(e, t) {
+}, rm = /(\w+)(\])?(\[|\.)?/g;
+function im(e, t) {
 	e.seq.push(t), e.map[t.id] = t;
 }
-function im(e, t, n) {
+function am(e, t, n) {
 	let r = e.name, i = r.length;
-	for (nm.lastIndex = 0;;) {
-		let a = nm.exec(r), o = nm.lastIndex, s = a[1], c = a[2] === "]", l = a[3];
+	for (rm.lastIndex = 0;;) {
+		let a = rm.exec(r), o = rm.lastIndex, s = a[1], c = a[2] === "]", l = a[3];
 		if (c && (s |= 0), l === void 0 || l === "[" && o + 2 === i) {
-			rm(n, l === void 0 ? new dp(s, e, t) : new em(s, e, t));
+			im(n, l === void 0 ? new em(s, e, t) : new tm(s, e, t));
 			break;
 		}
 		{
 			let e = n.map[s];
-			e === void 0 && (e = new tm(s), rm(n, e)), n = e;
+			e === void 0 && (e = new nm(s), im(n, e)), n = e;
 		}
 	}
 }
-var am = class {
+var om = class {
 	constructor(e, t) {
 		this.seq = [], this.map = {};
 		let n = e.getProgramParameter(t, e.ACTIVE_UNIFORMS);
 		for (let r = 0; r < n; ++r) {
 			let n = e.getActiveUniform(t, r);
-			im(n, e.getUniformLocation(t, n.name), this);
+			am(n, e.getUniformLocation(t, n.name), this);
 		}
 		let r = [], i = [];
 		for (let t of this.seq) t.type === e.SAMPLER_2D_SHADOW || t.type === e.SAMPLER_CUBE_SHADOW || t.type === e.SAMPLER_2D_ARRAY_SHADOW ? r.push(t) : i.push(t);
@@ -2169,12 +2169,12 @@ var am = class {
 		return n;
 	}
 };
-function om(e, t, n) {
+function sm(e, t, n) {
 	let r = e.createShader(t);
 	return e.shaderSource(r, n), e.compileShader(r), r;
 }
-var sm = 37297, cm = 0;
-function lm(e, t) {
+var cm = 37297, lm = 0;
+function um(e, t) {
 	let n = e.split("\n"), r = [], i = Math.max(t - 6, 0), a = Math.min(t + 6, n.length);
 	for (let e = i; e < a; e++) {
 		let i = e + 1;
@@ -2182,27 +2182,27 @@ function lm(e, t) {
 	}
 	return r.join("\n");
 }
-var um = /*@__PURE__*/ new H();
-function dm(e) {
-	L._getMatrix(um, L.workingColorSpace, e);
-	let t = `mat3( ${um.elements.map((e) => e.toFixed(4))} )`;
+var dm = /*@__PURE__*/ new H();
+function eh(e) {
+	L._getMatrix(dm, L.workingColorSpace, e);
+	let t = `mat3( ${dm.elements.map((e) => e.toFixed(4))} )`;
 	switch (L.getTransfer(e)) {
 		case sn: return [t, "LinearTransferOETF"];
 		case d: return [t, "sRGBTransferOETF"];
 		default: return Y("WebGLProgram: Unsupported color space: ", e), [t, "LinearTransferOETF"];
 	}
 }
-function eh(e, t, n) {
+function th(e, t, n) {
 	let r = e.getShaderParameter(t, e.COMPILE_STATUS), i = (e.getShaderInfoLog(t) || "").trim();
 	if (r && i === "") return "";
 	let a = /ERROR: 0:(\d+)/.exec(i);
 	if (a) {
 		let r = parseInt(a[1]);
-		return n.toUpperCase() + "\n\n" + i + "\n\n" + lm(e.getShaderSource(t), r);
+		return n.toUpperCase() + "\n\n" + i + "\n\n" + um(e.getShaderSource(t), r);
 	}
 	return i;
 }
-var th = {
+var nh = {
 	1: "Linear",
 	2: "Reinhard",
 	3: "Cineon",
@@ -2210,8 +2210,8 @@ var th = {
 	6: "AgX",
 	7: "Neutral",
 	5: "Custom"
-}, nh = /*@__PURE__*/ new K();
-function rh(e) {
+}, rh = /*@__PURE__*/ new G();
+function ih(e) {
 	let t = [];
 	for (let n in e) {
 		let r = e[n];
@@ -2219,7 +2219,7 @@ function rh(e) {
 	}
 	return t.join("\n");
 }
-function ih(e, t) {
+function ah(e, t) {
 	let n = {}, r = e.getProgramParameter(t, e.ACTIVE_ATTRIBUTES);
 	for (let i = 0; i < r; i++) {
 		let r = e.getActiveAttrib(t, i), a = r.name, o = 1;
@@ -2231,35 +2231,35 @@ function ih(e, t) {
 	}
 	return n;
 }
-function ah(e) {
+function oh(e) {
 	return e !== "";
 }
-function oh(e, t) {
+function sh(e, t) {
 	let n = t.numSpotLightShadows + t.numSpotLightMaps - t.numSpotLightShadowsWithMaps;
 	return e.replace(/NUM_SUN_LIGHTS/g, t.numSunLights).replace(/NUM_DIR_LIGHTS/g, t.numDirLights).replace(/NUM_SPOT_LIGHTS/g, t.numSpotLights).replace(/NUM_SPOT_LIGHT_MAPS/g, t.numSpotLightMaps).replace(/NUM_SPOT_LIGHT_COORDS/g, n).replace(/NUM_RECT_AREA_LIGHTS/g, t.numRectAreaLights).replace(/NUM_POINT_LIGHTS/g, t.numPointLights).replace(/NUM_HEMI_LIGHTS/g, t.numHemiLights).replace(/NUM_SUN_LIGHT_SHADOWS/g, t.numSunLightShadows).replace(/NUM_DIR_LIGHT_SHADOWS/g, t.numDirLightShadows).replace(/NUM_SPOT_LIGHT_SHADOWS_WITH_MAPS/g, t.numSpotLightShadowsWithMaps).replace(/NUM_SPOT_LIGHT_SHADOWS/g, t.numSpotLightShadows).replace(/NUM_POINT_LIGHT_SHADOWS/g, t.numPointLightShadows).replace(/NUM_LIGHT_PROBE_GRIDS/g, t.numLightProbeGrids);
 }
-function sh(e, t) {
+function ch(e, t) {
 	return e.replace(/NUM_CLIPPING_PLANES/g, t.numClippingPlanes).replace(/UNION_CLIPPING_PLANES/g, t.numClippingPlanes - t.numClipIntersection);
 }
-var ch = /^[ \t]*#include +<([\w\d./]+)>/gm;
-function lh(e) {
-	return e.replace(ch, uh);
+var lh = /^[ \t]*#include +<([\w\d./]+)>/gm;
+function uh(e) {
+	return e.replace(lh, dh);
 }
-function uh(e, t) {
+function dh(e, t) {
 	let n = Z[t];
 	if (n === void 0) throw Error("THREE.WebGLProgram: Can not resolve #include <" + t + ">");
-	return lh(n);
+	return uh(n);
 }
-var dh = /#pragma unroll_loop_start\s+for\s*\(\s*int\s+i\s*=\s*(\d+)\s*;\s*i\s*<\s*(\d+)\s*;\s*i\s*\+\+\s*\)\s*{([\s\S]+?)}\s+#pragma unroll_loop_end/g;
-function eg(e) {
-	return e.replace(dh, tg);
+var eg = /#pragma unroll_loop_start\s+for\s*\(\s*int\s+i\s*=\s*(\d+)\s*;\s*i\s*<\s*(\d+)\s*;\s*i\s*\+\+\s*\)\s*{([\s\S]+?)}\s+#pragma unroll_loop_end/g;
+function tg(e) {
+	return e.replace(eg, ng);
 }
-function tg(e, t, n, r) {
+function ng(e, t, n, r) {
 	let i = "";
 	for (let e = parseInt(t); e < parseInt(n); e++) i += r.replace(/\[\s*i\s*\]/g, "[ " + e + " ]").replace(/UNROLLED_LOOP_INDEX/g, e);
 	return i;
 }
-function ng(e) {
+function rg(e) {
 	let t = `precision ${e.precision} float;
 	precision ${e.precision} int;
 	precision ${e.precision} sampler2D;
@@ -2280,28 +2280,28 @@ function ng(e) {
 	`;
 	return e.precision === "highp" ? t += "\n#define HIGH_PRECISION" : e.precision === "mediump" ? t += "\n#define MEDIUM_PRECISION" : e.precision === "lowp" && (t += "\n#define LOW_PRECISION"), t;
 }
-var rg = {
+var ig = {
 	1: "SHADOWMAP_TYPE_PCF",
 	3: "SHADOWMAP_TYPE_VSM"
-}, ig = { 302: "ENVMAP_MODE_REFRACTION" }, ag = {
+}, ag = { 302: "ENVMAP_MODE_REFRACTION" }, og = {
 	0: "ENVMAP_BLENDING_MULTIPLY",
 	1: "ENVMAP_BLENDING_MIX",
 	2: "ENVMAP_BLENDING_ADD"
 };
-function og(e, t, n, r) {
+function sg(e, t, n, r) {
 	let i = e.getContext(), a = n.defines, o = n.vertexShader, s = n.fragmentShader, c = function(e) {
-		return rg[e.shadowMapType] || "SHADOWMAP_TYPE_BASIC";
-	}(n), l = n.envMapPMREM === !0 ? "ENVMAP_TYPE_PMREM" : "ENVMAP_TYPE_CUBE", u = n.envMap === !1 ? "ENVMAP_MODE_REFLECTION" : ig[n.envMapMode] || "ENVMAP_MODE_REFLECTION", d = n.envMap === !1 ? "ENVMAP_BLENDING_NONE" : ag[n.combine] || "ENVMAP_BLENDING_NONE", f = [n.extensionClipCullDistance ? "#extension GL_ANGLE_clip_cull_distance : require" : "", n.extensionMultiDraw ? "#extension GL_ANGLE_multi_draw : require" : ""].filter(ah).join("\n"), p = rh(a), m = i.createProgram(), h, g, _ = n.glslVersion ? "#version " + n.glslVersion + "\n" : "";
+		return ig[e.shadowMapType] || "SHADOWMAP_TYPE_BASIC";
+	}(n), l = n.envMapPMREM === !0 ? "ENVMAP_TYPE_PMREM" : "ENVMAP_TYPE_CUBE", u = n.envMap === !1 ? "ENVMAP_MODE_REFLECTION" : ag[n.envMapMode] || "ENVMAP_MODE_REFLECTION", d = n.envMap === !1 ? "ENVMAP_BLENDING_NONE" : og[n.combine] || "ENVMAP_BLENDING_NONE", f = [n.extensionClipCullDistance ? "#extension GL_ANGLE_clip_cull_distance : require" : "", n.extensionMultiDraw ? "#extension GL_ANGLE_multi_draw : require" : ""].filter(oh).join("\n"), p = ih(a), m = i.createProgram(), h, g, _ = n.glslVersion ? "#version " + n.glslVersion + "\n" : "";
 	n.isRawShaderMaterial ? ((h = [
 		"#define SHADER_TYPE " + n.shaderType,
 		"#define SHADER_NAME " + n.shaderName,
 		p
-	].filter(ah).join("\n")).length > 0 && (h += "\n"), (g = [
+	].filter(oh).join("\n")).length > 0 && (h += "\n"), (g = [
 		"#define SHADER_TYPE " + n.shaderType,
 		"#define SHADER_NAME " + n.shaderName,
 		p
-	].filter(ah).join("\n")).length > 0 && (g += "\n")) : (h = [
-		ng(n),
+	].filter(oh).join("\n")).length > 0 && (g += "\n")) : (h = [
+		rg(n),
 		"#define SHADER_TYPE " + n.shaderType,
 		"#define SHADER_NAME " + n.shaderName,
 		p,
@@ -2431,8 +2431,8 @@ function og(e, t, n, r) {
 		"	attribute vec4 skinWeight;",
 		"#endif",
 		"\n"
-	].filter(ah).join("\n"), g = [
-		ng(n),
+	].filter(oh).join("\n"), g = [
+		rg(n),
 		"#define SHADER_TYPE " + n.shaderType,
 		"#define SHADER_NAME " + n.shaderName,
 		p,
@@ -2506,29 +2506,29 @@ function og(e, t, n, r) {
 		n.toneMapping === 0 ? "" : "#define TONE_MAPPING",
 		n.toneMapping === 0 ? "" : Z.tonemapping_pars_fragment,
 		n.toneMapping === 0 ? "" : function(e, t) {
-			let n = th[t];
+			let n = nh[t];
 			return n === void 0 ? (Y("WebGLProgram: Unsupported toneMapping:", t), "vec3 toneMapping( vec3 color ) { return LinearToneMapping( color ); }") : "vec3 toneMapping( vec3 color ) { return " + n + "ToneMapping( color ); }";
 		}("toneMapping", n.toneMapping),
 		n.dithering ? "#define DITHERING" : "",
 		n.opaque ? "#define OPAQUE" : "",
 		Z.colorspace_pars_fragment,
 		function(e, t) {
-			let n = dm(t);
+			let n = eh(t);
 			return [
 				`vec4 ${e}( vec4 value ) {`,
 				`	return ${n[1]}( vec4( ${n[0]} * value.rgb, value.a ) );`,
 				"}"
 			].join("\n");
 		}("linearToOutputTexel", n.outputColorSpace),
-		(L.getLuminanceCoefficients(nh), [
+		(L.getLuminanceCoefficients(rh), [
 			"float luminance( const in vec3 rgb ) {",
-			`	const vec3 weights = vec3( ${nh.x.toFixed(4)}, ${nh.y.toFixed(4)}, ${nh.z.toFixed(4)} );`,
+			`	const vec3 weights = vec3( ${rh.x.toFixed(4)}, ${rh.y.toFixed(4)}, ${rh.z.toFixed(4)} );`,
 			"	return dot( weights, rgb );",
 			"}"
 		].join("\n")),
 		n.useDepthPacking ? "#define DEPTH_PACKING " + n.depthPacking : "",
 		"\n"
-	].filter(ah).join("\n")), o = lh(o), o = oh(o, n), o = sh(o, n), s = lh(s), s = oh(s, n), s = sh(s, n), o = eg(o), s = eg(s), n.isRawShaderMaterial !== !0 && (_ = "#version 300 es\n", h = [
+	].filter(oh).join("\n")), o = uh(o), o = sh(o, n), o = ch(o, n), s = uh(s), s = sh(s, n), s = ch(s, n), o = tg(o), s = tg(s), n.isRawShaderMaterial !== !0 && (_ = "#version 300 es\n", h = [
 		f,
 		"#define attribute in",
 		"#define varying out",
@@ -2548,7 +2548,7 @@ function og(e, t, n, r) {
 		"#define texture2DProjGradEXT textureProjGrad",
 		"#define textureCubeGradEXT textureGrad"
 	].join("\n") + "\n" + g);
-	let v = _ + h + o, y = _ + g + s, b = om(i, i.VERTEX_SHADER, v), x = om(i, i.FRAGMENT_SHADER, y);
+	let v = _ + h + o, y = _ + g + s, b = sm(i, i.VERTEX_SHADER, v), x = sm(i, i.FRAGMENT_SHADER, y);
 	i.attachShader(m, b), i.attachShader(m, x), n.index0AttributeName === void 0 ? n.hasPositionAttribute === !0 && i.bindAttribLocation(m, 0, "position") : i.bindAttribLocation(m, 0, n.index0AttributeName), i.linkProgram(m);
 	function S(t) {
 		if (e.debug.checkShaderErrors) {
@@ -2556,7 +2556,7 @@ function og(e, t, n, r) {
 			if (i.getProgramParameter(m, i.LINK_STATUS) === !1) {
 				if (l = !1, typeof e.debug.onShaderError == "function") e.debug.onShaderError(i, m, b, x);
 				else {
-					let e = eh(i, b, "vertex"), n = eh(i, x, "fragment");
+					let e = th(i, b, "vertex"), n = th(i, x, "fragment");
 					R("WebGLProgram: Shader Error " + i.getError() + " - VALIDATE_STATUS " + i.getProgramParameter(m, i.VALIDATE_STATUS) + "\n\nMaterial Name: " + t.name + "\nMaterial Type: " + t.type + "\n\nProgram Info Log: " + o + "\n" + e + "\n" + n);
 				}
 			} else o === "" ? (s === "" || c === "") && (u = !1) : Y("WebGLProgram: Program Info Log:", o);
@@ -2573,7 +2573,7 @@ function og(e, t, n, r) {
 				}
 			});
 		}
-		i.deleteShader(b), i.deleteShader(x), C = new am(i, m), w = ih(i, m);
+		i.deleteShader(b), i.deleteShader(x), C = new om(i, m), w = ah(i, m);
 	}
 	let C;
 	this.getUniforms = function() {
@@ -2585,12 +2585,12 @@ function og(e, t, n, r) {
 	};
 	let T = n.rendererExtensionParallelShaderCompile === !1;
 	return this.isReady = function() {
-		return T === !1 && (T = i.getProgramParameter(m, sm)), T;
+		return T === !1 && (T = i.getProgramParameter(m, cm)), T;
 	}, this.destroy = function() {
 		r.releaseStatesOfProgram(this), i.deleteProgram(m), this.program = void 0;
-	}, this.type = n.shaderType, this.name = n.shaderName, this.id = cm++, this.cacheKey = t, this.usedTimes = 1, this.program = m, this.vertexShader = b, this.fragmentShader = x, this;
+	}, this.type = n.shaderType, this.name = n.shaderName, this.id = lm++, this.cacheKey = t, this.usedTimes = 1, this.program = m, this.vertexShader = b, this.fragmentShader = x, this;
 }
-var sg = 0, cg = class {
+var cg = 0, lg = class {
 	constructor() {
 		this.shaderCache = /* @__PURE__ */ new Map(), this.materialCache = /* @__PURE__ */ new Map();
 	}
@@ -2618,15 +2618,15 @@ var sg = 0, cg = class {
 	}
 	_getShaderStage(e) {
 		let t = this.shaderCache, n = t.get(e);
-		return n === void 0 && (n = new lg(e), t.set(e, n)), n;
+		return n === void 0 && (n = new ug(e), t.set(e, n)), n;
 	}
-}, lg = class {
+}, ug = class {
 	constructor(e) {
-		this.id = sg++, this.code = e, this.usedTimes = 0;
+		this.id = cg++, this.code = e, this.usedTimes = 0;
 	}
 };
-function ug(e, t, n, r, i, a) {
-	let o = new it(), s = new cg(), c = /* @__PURE__ */ new Set(), l = [], u = /* @__PURE__ */ new Map(), d = r.logarithmicDepthBuffer, f = {
+function dg(e, t, n, r, i, a) {
+	let o = new it(), s = new lg(), c = /* @__PURE__ */ new Set(), l = [], u = /* @__PURE__ */ new Map(), d = r.logarithmicDepthBuffer, f = {
 		MeshDepthMaterial: "depth",
 		MeshDistanceMaterial: "distance",
 		MeshNormalMaterial: "normal",
@@ -2657,26 +2657,26 @@ function ug(e, t, n, r, i, a) {
 			var g;
 			let _ = u.fog, v = m.geometry, y = i.isMeshStandardMaterial || i.isMeshLambertMaterial || i.isMeshPhongMaterial ? u.environment : null, b = i.isMeshStandardMaterial || i.isMeshLambertMaterial && !i.envMap || i.isMeshPhongMaterial && !i.envMap, x = t.get(i.envMap || y, b), S = f[i.type], C = r.precision;
 			i.precision !== null && (C = r.getMaxPrecision(i.precision)) !== i.precision && Y("WebGLProgram.getParameters:", i.precision, "not supported, using", C, "instead.");
-			let w = v.morphAttributes.position || v.morphAttributes.normal || v.morphAttributes.color, T = w === void 0 ? 0 : w.length, E = 0, ee, D, O, k;
+			let w = v.morphAttributes.position || v.morphAttributes.normal || v.morphAttributes.color, T = w === void 0 ? 0 : w.length, E = 0, D, O, k, A;
 			if (v.morphAttributes.position !== void 0 && (E = 1), v.morphAttributes.normal !== void 0 && (E = 2), v.morphAttributes.color !== void 0 && (E = 3), S) {
-				let e = so[S];
-				ee = e.vertexShader, D = e.fragmentShader;
+				let e = co[S];
+				D = e.vertexShader, O = e.fragmentShader;
 			} else {
-				ee = i.vertexShader, D = i.fragmentShader;
+				D = i.vertexShader, O = i.fragmentShader;
 				let e = s.getVertexShaderStage(i), t = s.getFragmentShaderStage(i);
-				s.update(i, e, t), O = e.id, k = t.id;
+				s.update(i, e, t), k = e.id, A = t.id;
 			}
-			let A = e.getRenderTarget(), j = e.state.buffers.depth.getReversed(), te = m.isInstancedMesh === !0, M = m.isBatchedMesh === !0, ne = !!i.map, re = !!i.matcap, N = !!x, ie = N && x.isPMREMTexture === !0, P = !!i.aoMap, ae = !!i.lightMap, F = !!i.bumpMap && i.wireframe === !1, I = !!i.normalMap, oe = !!i.displacementMap, R = !!i.emissiveMap, z = !!i.metalnessMap, se = !!i.roughnessMap, ce = i.anisotropy > 0, le = i.clearcoat > 0, ue = i.diffuseRoughness > 0, B = i.dispersion > 0, de = i.retroreflectivity > 0, et = i.iridescence > 0, tt = i.sheen > 0, nt = i.transmission > 0, rt = ce && !!i.anisotropyMap, it = le && !!i.clearcoatMap, at = le && !!i.clearcoatNormalMap, ot = le && !!i.clearcoatRoughnessMap, st = ue && !!i.diffuseRoughnessMap, V = et && !!i.iridescenceMap, ct = et && !!i.iridescenceThicknessMap, lt = tt && !!i.sheenColorMap, ut = tt && !!i.sheenRoughnessMap, dt = !!i.specularMap, H = !!i.specularColorMap, en = !!i.specularIntensityMap, tn = nt && !!i.transmissionMap, nn = nt && !!i.thicknessMap, rn = !!i.gradientMap, an = !!i.alphaMap, on = i.alphaTest > 0, sn = !!i.alphaHash, cn = !!i.extensions, ln = 0;
-			i.toneMapped && (A === null || A.isXRRenderTarget === !0) && (ln = e.toneMapping);
+			let ee = e.getRenderTarget(), j = e.state.buffers.depth.getReversed(), te = m.isInstancedMesh === !0, M = m.isBatchedMesh === !0, ne = !!i.map, re = !!i.matcap, N = !!x, ie = N && x.isPMREMTexture === !0, ae = !!i.aoMap, P = !!i.lightMap, F = !!i.bumpMap && i.wireframe === !1, I = !!i.normalMap, oe = !!i.displacementMap, R = !!i.emissiveMap, z = !!i.metalnessMap, se = !!i.roughnessMap, ce = i.anisotropy > 0, le = i.clearcoat > 0, ue = i.diffuseRoughness > 0, de = i.dispersion > 0, et = i.retroreflectivity > 0, tt = i.iridescence > 0, B = i.sheen > 0, nt = i.transmission > 0, rt = ce && !!i.anisotropyMap, it = le && !!i.clearcoatMap, at = le && !!i.clearcoatNormalMap, ot = le && !!i.clearcoatRoughnessMap, st = ue && !!i.diffuseRoughnessMap, V = tt && !!i.iridescenceMap, ct = tt && !!i.iridescenceThicknessMap, lt = B && !!i.sheenColorMap, ut = B && !!i.sheenRoughnessMap, dt = !!i.specularMap, H = !!i.specularColorMap, en = !!i.specularIntensityMap, tn = nt && !!i.transmissionMap, nn = nt && !!i.thicknessMap, rn = !!i.gradientMap, an = !!i.alphaMap, on = i.alphaTest > 0, sn = !!i.alphaHash, cn = !!i.extensions, ln = 0;
+			i.toneMapped && (ee === null || ee.isXRRenderTarget === !0) && (ln = e.toneMapping);
 			let un = ie ? x.isCompressedCubeTexture ? x.image[0].mipmaps : x.mipmaps : null, dn = {
 				shaderID: S,
 				shaderType: i.type,
 				shaderName: i.name,
-				vertexShader: ee,
-				fragmentShader: D,
+				vertexShader: D,
+				fragmentShader: O,
 				defines: i.defines,
-				customVertexShaderID: O,
-				customFragmentShaderID: k,
+				customVertexShaderID: k,
+				customFragmentShaderID: A,
 				isRawShaderMaterial: i.isRawShaderMaterial === !0,
 				glslVersion: i.glslVersion,
 				precision: C,
@@ -2685,7 +2685,7 @@ function ug(e, t, n, r, i, a) {
 				instancing: te,
 				instancingColor: te && m.instanceColor !== null,
 				instancingMorph: te && m.morphTexture !== null,
-				outputColorSpace: A === null ? e.outputColorSpace : A.isXRRenderTarget === !0 ? A.texture.colorSpace : L.workingColorSpace,
+				outputColorSpace: ee === null ? e.outputColorSpace : ee.isXRRenderTarget === !0 ? ee.texture.colorSpace : L.workingColorSpace,
 				alphaToCoverage: !!i.alphaToCoverage,
 				map: ne,
 				matcap: re,
@@ -2694,8 +2694,8 @@ function ug(e, t, n, r, i, a) {
 				envMapPMREM: ie,
 				envMapMaxLod: ie ? un.length - 1 : null,
 				envMapSize: ie ? un[0].width : null,
-				aoMap: P,
-				lightMap: ae,
+				aoMap: ae,
+				lightMap: P,
 				bumpMap: F,
 				normalMap: I,
 				displacementMap: oe,
@@ -2713,12 +2713,12 @@ function ug(e, t, n, r, i, a) {
 				clearcoatRoughnessMap: ot,
 				diffuseRoughness: ue,
 				diffuseRoughnessMap: st,
-				dispersion: B,
-				retroreflection: de,
-				iridescence: et,
+				dispersion: de,
+				retroreflection: et,
+				iridescence: tt,
 				iridescenceMap: V,
 				iridescenceThicknessMap: ct,
-				sheen: tt,
+				sheen: B,
 				sheenColorMap: lt,
 				sheenRoughnessMap: ut,
 				specularMap: dt,
@@ -2734,8 +2734,8 @@ function ug(e, t, n, r, i, a) {
 				alphaHash: sn,
 				combine: i.combine,
 				mapUv: ne && p(i.map.channel),
-				aoMapUv: P && p(i.aoMap.channel),
-				lightMapUv: ae && p(i.lightMap.channel),
+				aoMapUv: ae && p(i.aoMap.channel),
+				lightMapUv: P && p(i.lightMap.channel),
 				bumpMapUv: F && p(i.bumpMap.channel),
 				normalMapUv: I && p(i.normalMap.channel),
 				displacementMapUv: oe && p(i.displacementMap.channel),
@@ -2818,14 +2818,14 @@ function ug(e, t, n, r, i, a) {
 		getUniforms: function(e) {
 			let t = f[e.type], n;
 			if (t) {
-				let e = so[t];
+				let e = co[t];
 				n = oe.clone(e.uniforms);
 			} else n = e.uniforms;
 			return n;
 		},
 		acquireProgram: function(t, n) {
 			let r = u.get(n);
-			return r === void 0 ? (r = new og(e, n, t, i), l.push(r), u.set(n, r)) : ++r.usedTimes, r;
+			return r === void 0 ? (r = new sg(e, n, t, i), l.push(r), u.set(n, r)) : ++r.usedTimes, r;
 		},
 		releaseProgram: function(e) {
 			if (--e.usedTimes === 0) {
@@ -2842,7 +2842,7 @@ function ug(e, t, n, r, i, a) {
 		}
 	};
 }
-function dg() {
+function e_() {
 	let e = /* @__PURE__ */ new WeakMap();
 	return {
 		has: function(t) {
@@ -2863,13 +2863,13 @@ function dg() {
 		}
 	};
 }
-function e_(e, t) {
+function t_(e, t) {
 	return e.groupOrder === t.groupOrder ? e.renderOrder === t.renderOrder ? e.material.id === t.material.id ? e.materialVariant === t.materialVariant ? e.z === t.z ? e.id - t.id : e.z - t.z : e.materialVariant - t.materialVariant : e.material.id - t.material.id : e.renderOrder - t.renderOrder : e.groupOrder - t.groupOrder;
 }
-function t_(e, t) {
+function n_(e, t) {
 	return e.groupOrder === t.groupOrder ? e.renderOrder === t.renderOrder ? e.z === t.z ? e.id - t.id : t.z - e.z : e.renderOrder - t.renderOrder : e.groupOrder - t.groupOrder;
 }
-function n_() {
+function r_() {
 	let e = [], t = 0, n = [], r = [], i = [];
 	function a(e) {
 		let t = 0;
@@ -2913,23 +2913,23 @@ function n_() {
 			}
 		},
 		sort: function(e, t) {
-			n.length > 1 && n.sort(e || e_), r.length > 1 && r.sort(t || t_), i.length > 1 && i.sort(t || t_);
+			n.length > 1 && n.sort(e || t_), r.length > 1 && r.sort(t || n_), i.length > 1 && i.sort(t || n_);
 		}
 	};
 }
-function r_() {
+function i_() {
 	let e = /* @__PURE__ */ new WeakMap();
 	return {
 		get: function(t, n) {
 			let r = e.get(t), i;
-			return r === void 0 ? (i = new n_(), e.set(t, [i])) : n >= r.length ? (i = new n_(), r.push(i)) : i = r[n], i;
+			return r === void 0 ? (i = new r_(), e.set(t, [i])) : n >= r.length ? (i = new r_(), r.push(i)) : i = r[n], i;
 		},
 		dispose: function() {
 			e = /* @__PURE__ */ new WeakMap();
 		}
 	};
 }
-function i_() {
+function a_() {
 	let e = {};
 	return { get: function(t) {
 		if (e[t.id] !== void 0) return e[t.id];
@@ -2938,14 +2938,14 @@ function i_() {
 			case "SunLight":
 			case "DirectionalLight":
 				n = {
-					direction: new K(),
+					direction: new G(),
 					color: new V()
 				};
 				break;
 			case "SpotLight":
 				n = {
-					position: new K(),
-					direction: new K(),
+					position: new G(),
+					direction: new G(),
 					color: new V(),
 					distance: 0,
 					coneCos: 0,
@@ -2955,7 +2955,7 @@ function i_() {
 				break;
 			case "PointLight":
 				n = {
-					position: new K(),
+					position: new G(),
 					color: new V(),
 					distance: 0,
 					decay: 0
@@ -2963,22 +2963,22 @@ function i_() {
 				break;
 			case "HemisphereLight":
 				n = {
-					direction: new K(),
+					direction: new G(),
 					skyColor: new V(),
 					groundColor: new V()
 				};
 				break;
 			case "RectAreaLight": n = {
 				color: new V(),
-				position: new K(),
-				halfWidth: new K(),
-				halfHeight: new K()
+				position: new G(),
+				halfWidth: new G(),
+				halfHeight: new G()
 			};
 		}
 		return e[t.id] = n, n;
 	} };
 }
-function a_() {
+function o_() {
 	let e = {};
 	return { get: function(t) {
 		if (e[t.id] !== void 0) return e[t.id];
@@ -3008,12 +3008,12 @@ function a_() {
 		return e[t.id] = n, n;
 	} };
 }
-var o_ = 0;
-function s_(e, t) {
+var s_ = 0;
+function c_(e, t) {
 	return (t.castShadow ? 2 : 0) - (e.castShadow ? 2 : 0) + +!!t.map - !!e.map;
 }
-function c_(e) {
-	let t = new i_(), n = a_(), r = {
+function l_(e) {
+	let t = new a_(), n = o_(), r = {
 		version: 0,
 		hash: {
 			sunLength: -1,
@@ -3056,11 +3056,11 @@ function c_(e) {
 		pointShadowMatrix: [],
 		hemi: [],
 		numSpotLightShadowsWithMaps: 0
-	}, i = new K(), a = new lt(), o = new lt();
+	}, i = new G(), a = new lt(), o = new lt();
 	return {
 		setup: function(i) {
 			let a = 0, o = 0, s = 0, c = 0, l = 0, u = 0, d = 0, f = 0, p = 0, m = 0, h = 0, g = 0, _ = 0, v = 0, y = 0, b = 0;
-			i.sort(s_);
+			i.sort(c_);
 			for (let e = 0, x = i.length; e < x; e++) {
 				let x = i[e], S = x.color, C = x.intensity, w = x.distance, T = null;
 				if (x.shadow && x.shadow.map && (T = x.shadow.map.texture.format === 1030 ? x.shadow.map.texture : x.shadow.map.depthTexture || x.shadow.map.texture), x.isAmbientLight) a += S.r * C, o += S.g * C, s += S.b * C;
@@ -3107,7 +3107,7 @@ function c_(e) {
 			}
 			m > 0 && (e.has("OES_texture_float_linear") === !0 ? (r.rectAreaLTC1 = Q.LTC_FLOAT_1, r.rectAreaLTC2 = Q.LTC_FLOAT_2) : (r.rectAreaLTC1 = Q.LTC_HALF_1, r.rectAreaLTC2 = Q.LTC_HALF_2)), r.ambient[0] = a, r.ambient[1] = o, r.ambient[2] = s;
 			let x = r.hash;
-			(x.sunLength !== c || x.directionalLength !== d || x.pointLength !== f || x.spotLength !== p || x.rectAreaLength !== m || x.hemiLength !== h || x.numSunShadows !== l || x.numDirectionalShadows !== g || x.numPointShadows !== _ || x.numSpotShadows !== v || x.numSpotMaps !== y) && (r.sun.length = c, r.directional.length = d, r.spot.length = p, r.rectArea.length = m, r.point.length = f, r.hemi.length = h, r.sunShadow.length = l, r.sunShadowMap.length = l, r.sunShadowMatrix.length = u, r.sunShadowCascade.length = u, r.directionalShadow.length = g, r.directionalShadowMap.length = g, r.directionalShadowMatrix.length = g, r.pointShadow.length = _, r.pointShadowMap.length = _, r.pointShadowMatrix.length = _, r.spotShadow.length = v, r.spotShadowMap.length = v, r.spotLightMatrix.length = v + y - b, r.spotLightMap.length = y, r.numSpotLightShadowsWithMaps = b, x.sunLength = c, x.directionalLength = d, x.pointLength = f, x.spotLength = p, x.rectAreaLength = m, x.hemiLength = h, x.numSunShadows = l, x.numDirectionalShadows = g, x.numPointShadows = _, x.numSpotShadows = v, x.numSpotMaps = y, r.version = o_++);
+			(x.sunLength !== c || x.directionalLength !== d || x.pointLength !== f || x.spotLength !== p || x.rectAreaLength !== m || x.hemiLength !== h || x.numSunShadows !== l || x.numDirectionalShadows !== g || x.numPointShadows !== _ || x.numSpotShadows !== v || x.numSpotMaps !== y) && (r.sun.length = c, r.directional.length = d, r.spot.length = p, r.rectArea.length = m, r.point.length = f, r.hemi.length = h, r.sunShadow.length = l, r.sunShadowMap.length = l, r.sunShadowMatrix.length = u, r.sunShadowCascade.length = u, r.directionalShadow.length = g, r.directionalShadowMap.length = g, r.directionalShadowMatrix.length = g, r.pointShadow.length = _, r.pointShadowMap.length = _, r.pointShadowMatrix.length = _, r.spotShadow.length = v, r.spotShadowMap.length = v, r.spotLightMatrix.length = v + y - b, r.spotLightMap.length = y, r.numSpotLightShadowsWithMaps = b, x.sunLength = c, x.directionalLength = d, x.pointLength = f, x.spotLength = p, x.rectAreaLength = m, x.hemiLength = h, x.numSunShadows = l, x.numDirectionalShadows = g, x.numPointShadows = _, x.numSpotShadows = v, x.numSpotMaps = y, r.version = s_++);
 		},
 		setupView: function(e, t) {
 			let n = 0, s = 0, c = 0, l = 0, u = 0, d = 0, f = t.matrixWorldInverse;
@@ -3137,8 +3137,8 @@ function c_(e) {
 		state: r
 	};
 }
-function l_(e) {
-	let t = new c_(e), n = [], r = [], i = [], a = {
+function u_(e) {
+	let t = new l_(e), n = [], r = [], i = [], a = {
 		lightsArray: n,
 		shadowsArray: r,
 		lightProbeGridArray: i,
@@ -3166,35 +3166,35 @@ function l_(e) {
 		}
 	};
 }
-function u_(e) {
+function d_(e) {
 	let t = /* @__PURE__ */ new WeakMap();
 	return {
 		get: function(n, r = 0) {
 			let i = t.get(n), a;
-			return i === void 0 ? (a = new l_(e), t.set(n, [a])) : r >= i.length ? (a = new l_(e), i.push(a)) : a = i[r], a;
+			return i === void 0 ? (a = new u_(e), t.set(n, [a])) : r >= i.length ? (a = new u_(e), i.push(a)) : a = i[r], a;
 		},
 		dispose: function() {
 			t = /* @__PURE__ */ new WeakMap();
 		}
 	};
 }
-var d_ = "void main() {\n	gl_Position = vec4( position, 1.0 );\n}", e1 = "uniform sampler2D shadow_pass;\nuniform vec2 resolution;\nuniform float radius;\nvoid main() {\n	const float samples = float( VSM_SAMPLES );\n	float mean = 0.0;\n	float squared_mean = 0.0;\n	float uvStride = samples <= 1.0 ? 0.0 : 2.0 / ( samples - 1.0 );\n	float uvStart = samples <= 1.0 ? 0.0 : - 1.0;\n	for ( float i = 0.0; i < samples; i ++ ) {\n		float uvOffset = uvStart + i * uvStride;\n		#ifdef HORIZONTAL_PASS\n			vec2 distribution = textureLod( shadow_pass, ( gl_FragCoord.xy + vec2( uvOffset, 0.0 ) * radius ) / resolution, 0.0 ).rg;\n			mean += distribution.x;\n			squared_mean += distribution.y * distribution.y + distribution.x * distribution.x;\n		#else\n			float depth = textureLod( shadow_pass, ( gl_FragCoord.xy + vec2( 0.0, uvOffset ) * radius ) / resolution, 0.0 ).r;\n			mean += depth;\n			squared_mean += depth * depth;\n		#endif\n	}\n	mean = mean / samples;\n	squared_mean = squared_mean / samples;\n	float std_dev = sqrt( max( 0.0, squared_mean - mean * mean ) );\n	gl_FragColor = vec4( mean, std_dev, 0.0, 1.0 );\n}", t1 = [
-	/*@__PURE__*/ new K(1, 0, 0),
-	/*@__PURE__*/ new K(-1, 0, 0),
-	/*@__PURE__*/ new K(0, 1, 0),
-	/*@__PURE__*/ new K(0, -1, 0),
-	/*@__PURE__*/ new K(0, 0, 1),
-	/*@__PURE__*/ new K(0, 0, -1)
-], n1 = [
-	/*@__PURE__*/ new K(0, -1, 0),
-	/*@__PURE__*/ new K(0, -1, 0),
-	/*@__PURE__*/ new K(0, 0, 1),
-	/*@__PURE__*/ new K(0, 0, -1),
-	/*@__PURE__*/ new K(0, -1, 0),
-	/*@__PURE__*/ new K(0, -1, 0)
-], r1 = /*@__PURE__*/ new lt(), i1 = /*@__PURE__*/ new K(), a1 = /*@__PURE__*/ new K();
-function o1(e, t, n) {
-	let r = new si(), i = new U(), a = new U(), o = new de(), s = new oi(), l = new B(), u = {}, d = n.maxTextureSize, f = {
+var e1 = "void main() {\n	gl_Position = vec4( position, 1.0 );\n}", t1 = "uniform sampler2D shadow_pass;\nuniform vec2 resolution;\nuniform float radius;\nvoid main() {\n	const float samples = float( VSM_SAMPLES );\n	float mean = 0.0;\n	float squared_mean = 0.0;\n	float uvStride = samples <= 1.0 ? 0.0 : 2.0 / ( samples - 1.0 );\n	float uvStart = samples <= 1.0 ? 0.0 : - 1.0;\n	for ( float i = 0.0; i < samples; i ++ ) {\n		float uvOffset = uvStart + i * uvStride;\n		#ifdef HORIZONTAL_PASS\n			vec2 distribution = textureLod( shadow_pass, ( gl_FragCoord.xy + vec2( uvOffset, 0.0 ) * radius ) / resolution, 0.0 ).rg;\n			mean += distribution.x;\n			squared_mean += distribution.y * distribution.y + distribution.x * distribution.x;\n		#else\n			float depth = textureLod( shadow_pass, ( gl_FragCoord.xy + vec2( 0.0, uvOffset ) * radius ) / resolution, 0.0 ).r;\n			mean += depth;\n			squared_mean += depth * depth;\n		#endif\n	}\n	mean = mean / samples;\n	squared_mean = squared_mean / samples;\n	float std_dev = sqrt( max( 0.0, squared_mean - mean * mean ) );\n	gl_FragColor = vec4( mean, std_dev, 0.0, 1.0 );\n}", n1 = [
+	/*@__PURE__*/ new G(1, 0, 0),
+	/*@__PURE__*/ new G(-1, 0, 0),
+	/*@__PURE__*/ new G(0, 1, 0),
+	/*@__PURE__*/ new G(0, -1, 0),
+	/*@__PURE__*/ new G(0, 0, 1),
+	/*@__PURE__*/ new G(0, 0, -1)
+], r1 = [
+	/*@__PURE__*/ new G(0, -1, 0),
+	/*@__PURE__*/ new G(0, -1, 0),
+	/*@__PURE__*/ new G(0, 0, 1),
+	/*@__PURE__*/ new G(0, 0, -1),
+	/*@__PURE__*/ new G(0, -1, 0),
+	/*@__PURE__*/ new G(0, -1, 0)
+], i1 = /*@__PURE__*/ new lt(), a1 = /*@__PURE__*/ new G(), o1 = /*@__PURE__*/ new G();
+function s1(e, t, n) {
+	let r = new si(), i = new U(), a = new U(), o = new et(), s = new oi(), l = new de(), u = {}, d = n.maxTextureSize, f = {
 		0: 1,
 		1: 0,
 		2: 2
@@ -3205,12 +3205,12 @@ function o1(e, t, n) {
 			resolution: { value: new U() },
 			radius: { value: 4 }
 		},
-		vertexShader: d_,
-		fragmentShader: e1
+		vertexShader: e1,
+		fragmentShader: t1
 	}), m = p.clone();
 	m.defines.HORIZONTAL_PASS = 1;
 	let h = new at();
-	h.setAttribute("position", new tt(new Float32Array([
+	h.setAttribute("position", new B(new Float32Array([
 		-1,
 		-1,
 		.5,
@@ -3257,7 +3257,7 @@ function o1(e, t, n) {
 						magFilter: ce,
 						generateMipmaps: !1
 					}), f.map.texture.name = u.name + ".shadowMap", f.map.depthTexture = new rn(i.x, i.y, v), f.map.depthTexture.name = u.name + ".shadowMapDepth", f.map.depthTexture.format = c, f.map.depthTexture.compareFunction = null, f.map.depthTexture.minFilter = dr, f.map.depthTexture.magFilter = dr;
-				} else u.isPointLight ? (f.map = new ca(i.x), f.map.depthTexture = new le(i.x, er)) : (f.map = new ot(i.x, i.y), f.map.depthTexture = new rn(i.x, i.y, er)), f.map.depthTexture.name = u.name + ".shadowMap", f.map.depthTexture.format = c, this.type === 1 ? (f.map.depthTexture.compareFunction = g ? 518 : 515, f.map.depthTexture.minFilter = ce, f.map.depthTexture.magFilter = ce) : (f.map.depthTexture.compareFunction = null, f.map.depthTexture.minFilter = dr, f.map.depthTexture.magFilter = dr);
+				} else u.isPointLight ? (f.map = new la(i.x), f.map.depthTexture = new le(i.x, er)) : (f.map = new ot(i.x, i.y), f.map.depthTexture = new rn(i.x, i.y, er)), f.map.depthTexture.name = u.name + ".shadowMap", f.map.depthTexture.format = c, this.type === 1 ? (f.map.depthTexture.compareFunction = g ? 518 : 515, f.map.depthTexture.minFilter = ce, f.map.depthTexture.magFilter = ce) : (f.map.depthTexture.compareFunction = null, f.map.depthTexture.minFilter = dr, f.map.depthTexture.magFilter = dr);
 				f.camera.updateProjectionMatrix();
 			}
 			f.map.isWebGLCubeRenderTarget !== !0 && (f.map.width !== i.x || f.map.height !== i.y) && f.map.setSize(i.x, i.y);
@@ -3268,7 +3268,7 @@ function o1(e, t, n) {
 				let i = f.getCamera(t);
 				if (u.isPointLight) {
 					let e = f.camera, n = f.matrix, r = u.distance || e.far;
-					r !== e.far && (e.far = r, e.updateProjectionMatrix()), i1.setFromMatrixPosition(u.matrixWorld), e.position.copy(i1), a1.copy(e.position), a1.add(t1[t]), e.up.copy(n1[t]), e.lookAt(a1), e.updateMatrixWorld(), n.makeTranslation(-i1.x, -i1.y, -i1.z), r1.multiplyMatrices(e.projectionMatrix, e.matrixWorldInverse), f._frustum.setFromProjectionMatrix(r1, e.coordinateSystem, e.reversedDepth);
+					r !== e.far && (e.far = r, e.updateProjectionMatrix()), a1.setFromMatrixPosition(u.matrixWorld), e.position.copy(a1), o1.copy(e.position), o1.add(n1[t]), e.up.copy(r1[t]), e.lookAt(o1), e.updateMatrixWorld(), n.makeTranslation(-a1.x, -a1.y, -a1.z), i1.multiplyMatrices(e.projectionMatrix, e.matrixWorldInverse), f._frustum.setFromProjectionMatrix(i1, e.coordinateSystem, e.reversedDepth);
 				}
 				if (f.map.isWebGLCubeRenderTarget) e.setRenderTarget(f.map, t), e.clear();
 				else {
@@ -3334,9 +3334,9 @@ function o1(e, t, n) {
 		}
 	}
 }
-function s1(e, t) {
+function c1(e, t) {
 	let n = new function() {
-		let t = !1, n = new de(), r = null, i = new de(0, 0, 0, 0);
+		let t = !1, n = new et(), r = null, i = new et(0, 0, 0, 0);
 		return {
 			setMask: function(n) {
 				r !== n && !t && (e.colorMask(n, n, n, n), r = n);
@@ -3438,17 +3438,17 @@ function s1(e, t) {
 				t = !1, n = null, r = null, i = null, a = null, o = null, s = null, c = null, l = null;
 			}
 		};
-	}(), a = {}, o = /* @__PURE__ */ new WeakMap(), s = {}, c = {}, l = {}, u = /* @__PURE__ */ new WeakMap(), d = [], f = null, p = !1, m = null, h = null, g = null, _ = null, v = null, y = null, b = null, x = new V(0, 0, 0), S = 0, C = !1, w = null, T = null, E = null, ee = null, D = null, O = e.getParameter(e.MAX_COMBINED_TEXTURE_IMAGE_UNITS), k = !1, A = 0, j = e.getParameter(e.VERSION);
-	j.indexOf("WebGL") === -1 ? j.indexOf("OpenGL ES") !== -1 && (A = parseFloat(/^OpenGL ES (\d)/.exec(j)[1]), k = A >= 2) : (A = parseFloat(/^WebGL (\d)/.exec(j)[1]), k = A >= 1);
-	let te = null, M = {}, ne = e.getParameter(e.SCISSOR_BOX), re = e.getParameter(e.VIEWPORT), N = new de().fromArray(ne), ie = new de().fromArray(re);
-	function P(t, n, r, i) {
+	}(), a = {}, o = /* @__PURE__ */ new WeakMap(), s = {}, c = {}, l = {}, u = /* @__PURE__ */ new WeakMap(), d = [], f = null, p = !1, m = null, h = null, g = null, _ = null, v = null, y = null, b = null, x = new V(0, 0, 0), S = 0, C = !1, w = null, T = null, E = null, D = null, O = null, k = e.getParameter(e.MAX_COMBINED_TEXTURE_IMAGE_UNITS), A = !1, ee = 0, j = e.getParameter(e.VERSION);
+	j.indexOf("WebGL") === -1 ? j.indexOf("OpenGL ES") !== -1 && (ee = parseFloat(/^OpenGL ES (\d)/.exec(j)[1]), A = ee >= 2) : (ee = parseFloat(/^WebGL (\d)/.exec(j)[1]), A = ee >= 1);
+	let te = null, M = {}, ne = e.getParameter(e.SCISSOR_BOX), re = e.getParameter(e.VIEWPORT), N = new et().fromArray(ne), ie = new et().fromArray(re);
+	function ae(t, n, r, i) {
 		let a = /* @__PURE__ */ new Uint8Array(4), o = e.createTexture();
 		e.bindTexture(t, o), e.texParameteri(t, e.TEXTURE_MIN_FILTER, e.NEAREST), e.texParameteri(t, e.TEXTURE_MAG_FILTER, e.NEAREST);
 		for (let o = 0; o < r; o++) t === e.TEXTURE_3D || t === e.TEXTURE_2D_ARRAY ? e.texImage3D(n, 0, e.RGBA, 1, 1, i, 0, e.RGBA, e.UNSIGNED_BYTE, a) : e.texImage2D(n + o, 0, e.RGBA, 1, 1, 0, e.RGBA, e.UNSIGNED_BYTE, a);
 		return o;
 	}
-	let ae = {};
-	ae[e.TEXTURE_2D] = P(e.TEXTURE_2D, e.TEXTURE_2D, 1), ae[e.TEXTURE_CUBE_MAP] = P(e.TEXTURE_CUBE_MAP, e.TEXTURE_CUBE_MAP_POSITIVE_X, 6), ae[e.TEXTURE_2D_ARRAY] = P(e.TEXTURE_2D_ARRAY, e.TEXTURE_2D_ARRAY, 1, 1), ae[e.TEXTURE_3D] = P(e.TEXTURE_3D, e.TEXTURE_3D, 1, 1), n.setClear(0, 0, 0, 1), r.setClear(1), i.setClear(0), F(e.DEPTH_TEST), r.setFunc(3), se(!1), ce(1), F(e.CULL_FACE), z(0);
+	let P = {};
+	P[e.TEXTURE_2D] = ae(e.TEXTURE_2D, e.TEXTURE_2D, 1), P[e.TEXTURE_CUBE_MAP] = ae(e.TEXTURE_CUBE_MAP, e.TEXTURE_CUBE_MAP_POSITIVE_X, 6), P[e.TEXTURE_2D_ARRAY] = ae(e.TEXTURE_2D_ARRAY, e.TEXTURE_2D_ARRAY, 1, 1), P[e.TEXTURE_3D] = ae(e.TEXTURE_3D, e.TEXTURE_3D, 1, 1), n.setClear(0, 0, 0, 1), r.setClear(1), i.setClear(0), F(e.DEPTH_TEST), r.setFunc(3), se(!1), ce(1), F(e.CULL_FACE), z(0);
 	function F(t) {
 		s[t] !== !0 && (e.enable(t), s[t] = !0);
 	}
@@ -3523,7 +3523,7 @@ function s1(e, t) {
 		t === 0 ? I(e.CULL_FACE) : (F(e.CULL_FACE), t !== T && (t === 1 ? e.cullFace(e.BACK) : t === 2 ? e.cullFace(e.FRONT) : e.cullFace(e.FRONT_AND_BACK))), T = t;
 	}
 	function le(t, n, i) {
-		t ? (F(e.POLYGON_OFFSET_FILL), (ee !== n || D !== i) && (ee = n, D = i, r.getReversed() && (n = -n, i = -i), e.polygonOffset(n, i))) : I(e.POLYGON_OFFSET_FILL);
+		t ? (F(e.POLYGON_OFFSET_FILL), (D !== n || O !== i) && (D = n, O = i, r.getReversed() && (n = -n, i = -i), e.polygonOffset(n, i))) : I(e.POLYGON_OFFSET_FILL);
 	}
 	return {
 		buffers: {
@@ -3565,22 +3565,22 @@ function s1(e, t) {
 		setFlipSided: se,
 		setCullFace: ce,
 		setLineWidth: function(t) {
-			t !== E && (k && e.lineWidth(t), E = t);
+			t !== E && (A && e.lineWidth(t), E = t);
 		},
 		setPolygonOffset: le,
 		setScissorTest: function(t) {
 			t ? F(e.SCISSOR_TEST) : I(e.SCISSOR_TEST);
 		},
 		activeTexture: function(t) {
-			t === void 0 && (t = e.TEXTURE0 + O - 1), te !== t && (e.activeTexture(t), te = t);
+			t === void 0 && (t = e.TEXTURE0 + k - 1), te !== t && (e.activeTexture(t), te = t);
 		},
 		bindTexture: function(t, n, r) {
-			r === void 0 && (r = te === null ? e.TEXTURE0 + O - 1 : te);
+			r === void 0 && (r = te === null ? e.TEXTURE0 + k - 1 : te);
 			let i = M[r];
 			i === void 0 && (i = {
 				type: void 0,
 				texture: void 0
-			}, M[r] = i), (i.type !== t || i.texture !== n) && (te !== r && (e.activeTexture(r), te = r), e.bindTexture(t, n || ae[t]), i.type = t, i.texture = n);
+			}, M[r] = i), (i.type !== t || i.texture !== n) && (te !== r && (e.activeTexture(r), te = r), e.bindTexture(t, n || P[t]), i.type = t, i.texture = n);
 		},
 		unbindTexture: function() {
 			let t = M[te];
@@ -3679,11 +3679,11 @@ function s1(e, t) {
 			ie.equals(t) === !1 && (e.viewport(t.x, t.y, t.z, t.w), ie.copy(t));
 		},
 		reset: function() {
-			e.disable(e.BLEND), e.disable(e.CULL_FACE), e.disable(e.DEPTH_TEST), e.disable(e.POLYGON_OFFSET_FILL), e.disable(e.SCISSOR_TEST), e.disable(e.STENCIL_TEST), e.disable(e.SAMPLE_ALPHA_TO_COVERAGE), e.blendEquation(e.FUNC_ADD), e.blendFunc(e.ONE, e.ZERO), e.blendFuncSeparate(e.ONE, e.ZERO, e.ONE, e.ZERO), e.blendColor(0, 0, 0, 0), e.colorMask(!0, !0, !0, !0), e.clearColor(0, 0, 0, 0), e.depthMask(!0), e.depthFunc(e.LESS), r.setReversed(!1), e.clearDepth(1), e.stencilMask(0xffffffff), e.stencilFunc(e.ALWAYS, 0, 0xffffffff), e.stencilOp(e.KEEP, e.KEEP, e.KEEP), e.clearStencil(0), e.cullFace(e.BACK), e.frontFace(e.CCW), e.polygonOffset(0, 0), e.activeTexture(e.TEXTURE0), e.bindFramebuffer(e.FRAMEBUFFER, null), e.bindFramebuffer(e.DRAW_FRAMEBUFFER, null), e.bindFramebuffer(e.READ_FRAMEBUFFER, null), e.useProgram(null), e.lineWidth(1), e.scissor(0, 0, e.canvas.width, e.canvas.height), e.viewport(0, 0, e.canvas.width, e.canvas.height), e.pixelStorei(e.PACK_ALIGNMENT, 4), e.pixelStorei(e.UNPACK_ALIGNMENT, 4), e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL, !1), e.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !1), e.pixelStorei(e.UNPACK_COLORSPACE_CONVERSION_WEBGL, e.BROWSER_DEFAULT_WEBGL), e.pixelStorei(e.PACK_ROW_LENGTH, 0), e.pixelStorei(e.PACK_SKIP_PIXELS, 0), e.pixelStorei(e.PACK_SKIP_ROWS, 0), e.pixelStorei(e.UNPACK_ROW_LENGTH, 0), e.pixelStorei(e.UNPACK_IMAGE_HEIGHT, 0), e.pixelStorei(e.UNPACK_SKIP_PIXELS, 0), e.pixelStorei(e.UNPACK_SKIP_ROWS, 0), e.pixelStorei(e.UNPACK_SKIP_IMAGES, 0), s = {}, c = {}, te = null, M = {}, l = {}, a = {}, u = /* @__PURE__ */ new WeakMap(), d = [], f = null, p = !1, m = null, h = null, g = null, _ = null, v = null, y = null, b = null, x = new V(0, 0, 0), S = 0, C = !1, w = null, T = null, E = null, ee = null, D = null, N.set(0, 0, e.canvas.width, e.canvas.height), ie.set(0, 0, e.canvas.width, e.canvas.height), n.reset(), r.reset(), i.reset();
+			e.disable(e.BLEND), e.disable(e.CULL_FACE), e.disable(e.DEPTH_TEST), e.disable(e.POLYGON_OFFSET_FILL), e.disable(e.SCISSOR_TEST), e.disable(e.STENCIL_TEST), e.disable(e.SAMPLE_ALPHA_TO_COVERAGE), e.blendEquation(e.FUNC_ADD), e.blendFunc(e.ONE, e.ZERO), e.blendFuncSeparate(e.ONE, e.ZERO, e.ONE, e.ZERO), e.blendColor(0, 0, 0, 0), e.colorMask(!0, !0, !0, !0), e.clearColor(0, 0, 0, 0), e.depthMask(!0), e.depthFunc(e.LESS), r.setReversed(!1), e.clearDepth(1), e.stencilMask(0xffffffff), e.stencilFunc(e.ALWAYS, 0, 0xffffffff), e.stencilOp(e.KEEP, e.KEEP, e.KEEP), e.clearStencil(0), e.cullFace(e.BACK), e.frontFace(e.CCW), e.polygonOffset(0, 0), e.activeTexture(e.TEXTURE0), e.bindFramebuffer(e.FRAMEBUFFER, null), e.bindFramebuffer(e.DRAW_FRAMEBUFFER, null), e.bindFramebuffer(e.READ_FRAMEBUFFER, null), e.useProgram(null), e.lineWidth(1), e.scissor(0, 0, e.canvas.width, e.canvas.height), e.viewport(0, 0, e.canvas.width, e.canvas.height), e.pixelStorei(e.PACK_ALIGNMENT, 4), e.pixelStorei(e.UNPACK_ALIGNMENT, 4), e.pixelStorei(e.UNPACK_FLIP_Y_WEBGL, !1), e.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !1), e.pixelStorei(e.UNPACK_COLORSPACE_CONVERSION_WEBGL, e.BROWSER_DEFAULT_WEBGL), e.pixelStorei(e.PACK_ROW_LENGTH, 0), e.pixelStorei(e.PACK_SKIP_PIXELS, 0), e.pixelStorei(e.PACK_SKIP_ROWS, 0), e.pixelStorei(e.UNPACK_ROW_LENGTH, 0), e.pixelStorei(e.UNPACK_IMAGE_HEIGHT, 0), e.pixelStorei(e.UNPACK_SKIP_PIXELS, 0), e.pixelStorei(e.UNPACK_SKIP_ROWS, 0), e.pixelStorei(e.UNPACK_SKIP_IMAGES, 0), s = {}, c = {}, te = null, M = {}, l = {}, a = {}, u = /* @__PURE__ */ new WeakMap(), d = [], f = null, p = !1, m = null, h = null, g = null, _ = null, v = null, y = null, b = null, x = new V(0, 0, 0), S = 0, C = !1, w = null, T = null, E = null, D = null, O = null, N.set(0, 0, e.canvas.width, e.canvas.height), ie.set(0, 0, e.canvas.width, e.canvas.height), n.reset(), r.reset(), i.reset();
 		}
 	};
 }
-function c1(e, t, n, r, i, a, o) {
+function l1(e, t, n, r, i, a, o) {
 	let c = t.has("WEBGL_multisampled_render_to_texture") ? t.get("WEBGL_multisampled_render_to_texture") : null, l = typeof navigator > "u" ? !1 : /OculusBrowser/g.test(navigator.userAgent), d = new U(), f = /* @__PURE__ */ new WeakMap(), p = /* @__PURE__ */ new Set(), m, h = /* @__PURE__ */ new WeakMap(), g = /* @__PURE__ */ new Set(), _ = new FinalizationRegistry((e) => g.delete(e)), v = !1;
 	try {
 		v = typeof OffscreenCanvas < "u" && new OffscreenCanvas(1, 1).getContext("2d") !== null;
@@ -3727,32 +3727,32 @@ function c1(e, t, n, r, i, a, o) {
 		}
 		return (l === e.R16F || l === e.R32F || l === e.RG16F || l === e.RG32F || l === e.RGBA16F || l === e.RGBA32F) && t.get("EXT_color_buffer_float"), l;
 	}
-	function ee(t, n) {
+	function D(t, n) {
 		let r;
 		return t ? n === null || n === 1014 || n === 1020 ? r = e.DEPTH24_STENCIL8 : n === 1015 ? r = e.DEPTH32F_STENCIL8 : n === 1012 && (r = e.DEPTH24_STENCIL8, Y("DepthTexture: 16 bit depth attachment is not supported with stencil. Using 24-bit attachment.")) : n === null || n === 1014 || n === 1020 ? r = e.DEPTH_COMPONENT24 : n === 1015 ? r = e.DEPTH_COMPONENT32F : n === 1012 && (r = e.DEPTH_COMPONENT16), r;
 	}
-	function D(e, t) {
+	function O(e, t) {
 		return x(e) === !0 || e.isFramebufferTexture && e.minFilter !== 1003 && e.minFilter !== 1006 ? Math.log2(Math.max(t.width, t.height)) + 1 : e.mipmaps.length > 0 ? e.mipmaps.length : e.isCompressedTexture && Array.isArray(e.image) ? t.mipmaps.length : 1;
 	}
-	function O(e) {
+	function k(e) {
 		let t = new WeakRef(e);
 		r.get(e).__ref = t, g.add(t), _.register(e, t, t);
 	}
-	function k(e) {
+	function A(e) {
 		let t = r.get(e).__ref;
 		t !== void 0 && (g.delete(t), _.unregister(t));
 	}
-	function A(e) {
+	function ee(e) {
 		te(e.target);
 	}
 	function j(e) {
 		M(e.target);
 	}
 	function te(e) {
-		e.removeEventListener("dispose", A), k(e), N(e), e.isVideoTexture && f.delete(e), e.isHTMLTexture && p.delete(e);
+		e.removeEventListener("dispose", ee), A(e), N(e), e.isVideoTexture && f.delete(e), e.isHTMLTexture && p.delete(e);
 	}
 	function M(e) {
-		e.removeEventListener("dispose", j), k(e), P(e);
+		e.removeEventListener("dispose", j), A(e), ae(e);
 	}
 	function N(e) {
 		let t = r.get(e);
@@ -3770,7 +3770,7 @@ function c1(e, t, n, r, i, a, o) {
 		let i = t.source, a = h.get(i);
 		delete a[n.__cacheKey], o.memory.textures--;
 	}
-	function P(t) {
+	function ae(t) {
 		let n = r.get(t);
 		n.__depthDisposeCallback && n.__depthDisposeCallback();
 		let i = t.depthTexture;
@@ -3792,7 +3792,7 @@ function c1(e, t, n, r, i, a, o) {
 		}
 		r.remove(t);
 	}
-	let ae = 0;
+	let P = 0;
 	function F(e) {
 		let t = [];
 		return t.push(e.wrapS), t.push(e.wrapT), t.push(e.wrapR || 0), t.push(e.magFilter), t.push(e.minFilter), t.push(e.anisotropy), t.push(e.internalFormat), t.push(e.format), t.push(e.type), t.push(e.generateMipmaps), t.push(e.mipmapsAutoUpdate), t.push(e.premultiplyAlpha), t.push(e.flipY), t.push(e.unpackAlignment), t.push(e.colorSpace), t.join();
@@ -3807,7 +3807,7 @@ function c1(e, t, n, r, i, a, o) {
 			if (e === null) Y("WebGLRenderer: Texture marked for update but no image data found.");
 			else if (e.complete === !1) Y("WebGLRenderer: Texture marked for update but image is incomplete");
 			else {
-				tt(a, t, i);
+				B(a, t, i);
 				return;
 			}
 		} else t.isExternalTexture && (a.__webglTexture = t.sourceTexture ? t.sourceTexture : null);
@@ -3826,7 +3826,7 @@ function c1(e, t, n, r, i, a, o) {
 		[u]: e.NEAREST_MIPMAP_NEAREST,
 		[re]: e.NEAREST_MIPMAP_LINEAR,
 		[ce]: e.LINEAR,
-		[ar]: e.LINEAR_MIPMAP_NEAREST,
+		[or]: e.LINEAR_MIPMAP_NEAREST,
 		[tr]: e.LINEAR_MIPMAP_LINEAR
 	}, le = {
 		512: e.NEVER,
@@ -3848,9 +3848,9 @@ function c1(e, t, n, r, i, a, o) {
 			}
 		}
 	}
-	function B(t, n) {
+	function de(t, n) {
 		let r = !1;
-		t.__webglInit === void 0 && (t.__webglInit = !0, n.addEventListener("dispose", A), O(n));
+		t.__webglInit === void 0 && (t.__webglInit = !0, n.addEventListener("dispose", ee), k(n));
 		let i = n.source, a = h.get(i);
 		a === void 0 && (a = {}, h.set(i, a));
 		let s = F(n);
@@ -3864,18 +3864,18 @@ function c1(e, t, n, r, i, a, o) {
 		}
 		return r;
 	}
-	function de(e, t, n) {
+	function et(e, t, n) {
 		return Math.floor(Math.floor(e / n) / t);
 	}
-	function et(t, r, i, a) {
+	function tt(t, r, i, a) {
 		let o = t.updateRanges;
 		if (o.length === 0) n.texSubImage2D(e.TEXTURE_2D, 0, 0, 0, r.width, r.height, i, a, r.data);
 		else {
 			o.sort((e, t) => e.start - t.start);
 			let s = 0;
 			for (let e = 1; e < o.length; e++) {
-				let t = o[s], n = o[e], i = t.start + t.count, a = de(n.start, r.width, 4), c = de(t.start, r.width, 4);
-				n.start <= i + 1 && a === c && de(n.start + n.count - 1, r.width, 4) === a ? t.count = Math.max(t.count, n.start + n.count - t.start) : (++s, o[s] = n);
+				let t = o[s], n = o[e], i = t.start + t.count, a = et(n.start, r.width, 4), c = et(t.start, r.width, 4);
+				n.start <= i + 1 && a === c && et(n.start + n.count - 1, r.width, 4) === a ? t.count = Math.max(t.count, n.start + n.count - t.start) : (++s, o[s] = n);
 			}
 			o.length = s + 1;
 			let c = n.getParameter(e.UNPACK_ROW_LENGTH), l = n.getParameter(e.UNPACK_SKIP_PIXELS), u = n.getParameter(e.UNPACK_SKIP_ROWS);
@@ -3887,10 +3887,10 @@ function c1(e, t, n, r, i, a, o) {
 			t.clearUpdateRanges(), n.pixelStorei(e.UNPACK_ROW_LENGTH, c), n.pixelStorei(e.UNPACK_SKIP_PIXELS, l), n.pixelStorei(e.UNPACK_SKIP_ROWS, u);
 		}
 	}
-	function tt(t, o, s) {
+	function B(t, o, s) {
 		let c = e.TEXTURE_2D;
 		(o.isDataArrayTexture || o.isCompressedArrayTexture) && (c = e.TEXTURE_2D_ARRAY), o.isData3DTexture && (c = e.TEXTURE_3D);
-		let l = B(t, o), u = o.source;
+		let l = de(t, o), u = o.source;
 		n.bindTexture(c, t.__webglTexture, e.TEXTURE0 + s);
 		let d = r.get(u);
 		if (u.version !== d.__version || l === !0) {
@@ -3903,14 +3903,14 @@ function c1(e, t, n, r, i, a, o) {
 			r = dt(o, r);
 			let f = a.convert(o.format, o.colorSpace), m = a.convert(o.type), h = E(o.internalFormat, f, m, o.normalized, o.colorSpace, o.isVideoTexture);
 			ue(c, o);
-			let g, _ = o.mipmaps, v = o.isVideoTexture !== !0, y = d.__version === void 0 || l === !0, w = u.dataReady, T = D(o, r);
-			if (o.isDepthTexture) h = ee(o.format === C, o.type), y && (v ? n.texStorage2D(e.TEXTURE_2D, 1, h, r.width, r.height) : n.texImage2D(e.TEXTURE_2D, 0, h, r.width, r.height, 0, f, m, null));
+			let g, _ = o.mipmaps, v = o.isVideoTexture !== !0, y = d.__version === void 0 || l === !0, w = u.dataReady, T = O(o, r);
+			if (o.isDepthTexture) h = D(o.format === C, o.type), y && (v ? n.texStorage2D(e.TEXTURE_2D, 1, h, r.width, r.height) : n.texImage2D(e.TEXTURE_2D, 0, h, r.width, r.height, 0, f, m, null));
 			else if (o.isDataTexture) {
 				if (_.length > 0) {
 					v && y && n.texStorage2D(e.TEXTURE_2D, T, h, _[0].width, _[0].height);
 					for (let t = 0, r = _.length; t < r; t++) g = _[t], v ? w && n.texSubImage2D(e.TEXTURE_2D, t, 0, 0, g.width, g.height, f, m, g.data) : n.texImage2D(e.TEXTURE_2D, t, h, g.width, g.height, 0, f, m, g.data);
 					o.generateMipmaps = !1;
-				} else v ? (y && n.texStorage2D(e.TEXTURE_2D, T, h, r.width, r.height), w && et(o, r, f, m)) : n.texImage2D(e.TEXTURE_2D, 0, h, r.width, r.height, 0, f, m, r.data);
+				} else v ? (y && n.texStorage2D(e.TEXTURE_2D, T, h, r.width, r.height), w && tt(o, r, f, m)) : n.texImage2D(e.TEXTURE_2D, 0, h, r.width, r.height, 0, f, m, r.data);
 			} else if (o.isCompressedTexture) {
 				if (o.isCompressedArrayTexture) {
 					v && y && n.texStorage3D(e.TEXTURE_2D_ARRAY, T, h, _[0].width, _[0].height, r.depth);
@@ -4000,7 +4000,7 @@ function c1(e, t, n, r, i, a, o) {
 	}
 	function nt(t, o, s) {
 		if (o.image.length !== 6) return;
-		let c = B(t, o), l = o.source;
+		let c = de(t, o), l = o.source;
 		n.bindTexture(e.TEXTURE_CUBE_MAP, t.__webglTexture, e.TEXTURE0 + s);
 		let u = r.get(l);
 		if (l.version !== u.__version || c === !0) {
@@ -4009,37 +4009,37 @@ function c1(e, t, n, r, i, a, o) {
 			n.pixelStorei(e.UNPACK_FLIP_Y_WEBGL, o.flipY), n.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL, o.premultiplyAlpha), n.pixelStorei(e.UNPACK_ALIGNMENT, o.unpackAlignment), n.pixelStorei(e.UNPACK_COLORSPACE_CONVERSION_WEBGL, d);
 			let f = o.isCompressedTexture || o.image[0].isCompressedTexture, p = o.image[0] && o.image[0].isDataTexture, m = [];
 			for (let e = 0; e < 6; e++) !f && !p ? m[e] = b(o.image[e], !0, i.maxCubemapSize) : m[e] = p ? o.image[e].image : o.image[e], m[e] = dt(o, m[e]);
-			let h = m[0], g = a.convert(o.format, o.colorSpace), _ = a.convert(o.type), v = E(o.internalFormat, g, _, o.normalized, o.colorSpace), y = o.isVideoTexture !== !0, w = u.__version === void 0 || c === !0, T = l.dataReady, O = D(o, h), k;
+			let h = m[0], g = a.convert(o.format, o.colorSpace), _ = a.convert(o.type), v = E(o.internalFormat, g, _, o.normalized, o.colorSpace), y = o.isVideoTexture !== !0, w = u.__version === void 0 || c === !0, T = l.dataReady, k = O(o, h), A;
 			if (ue(e.TEXTURE_CUBE_MAP, o), o.isDepthTexture) {
-				if (v = ee(o.format === C, o.type), w) {
+				if (v = D(o.format === C, o.type), w) {
 					if (y) n.texStorage2D(e.TEXTURE_CUBE_MAP, 1, v, h.width, h.height);
 					else for (let t = 0; t < 6; t++) n.texImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, 0, v, h.width, h.height, 0, g, _, null);
 				}
 			} else if (f) {
-				y && w && n.texStorage2D(e.TEXTURE_CUBE_MAP, O, v, h.width, h.height);
+				y && w && n.texStorage2D(e.TEXTURE_CUBE_MAP, k, v, h.width, h.height);
 				for (let t = 0; t < 6; t++) {
-					k = m[t].mipmaps;
-					for (let r = 0; r < k.length; r++) {
-						let i = k[r];
+					A = m[t].mipmaps;
+					for (let r = 0; r < A.length; r++) {
+						let i = A[r];
 						o.format === 1023 ? y ? T && n.texSubImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, r, 0, 0, i.width, i.height, g, _, i.data) : n.texImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, r, v, i.width, i.height, 0, g, _, i.data) : g === null ? Y("WebGLRenderer: Attempt to load unsupported compressed texture format in .setTextureCube()") : y ? T && n.compressedTexSubImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, r, 0, 0, i.width, i.height, g, i.data) : n.compressedTexImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, r, v, i.width, i.height, 0, i.data);
 					}
 				}
 			} else {
-				if (k = o.mipmaps, y && w) {
-					k.length > 0 && O++;
+				if (A = o.mipmaps, y && w) {
+					A.length > 0 && k++;
 					let t = H(m[0]);
-					n.texStorage2D(e.TEXTURE_CUBE_MAP, O, v, t.width, t.height);
+					n.texStorage2D(e.TEXTURE_CUBE_MAP, k, v, t.width, t.height);
 				}
 				for (let t = 0; t < 6; t++) if (p) {
 					y ? T && n.texSubImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, 0, 0, 0, m[t].width, m[t].height, g, _, m[t].data) : n.texImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, 0, v, m[t].width, m[t].height, 0, g, _, m[t].data);
-					for (let r = 0; r < k.length; r++) {
-						let i = k[r].image[t].image;
+					for (let r = 0; r < A.length; r++) {
+						let i = A[r].image[t].image;
 						y ? T && n.texSubImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, r + 1, 0, 0, i.width, i.height, g, _, i.data) : n.texImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, r + 1, v, i.width, i.height, 0, g, _, i.data);
 					}
 				} else {
 					y ? T && n.texSubImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, 0, 0, 0, g, _, m[t]) : n.texImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, 0, v, g, _, m[t]);
-					for (let r = 0; r < k.length; r++) {
-						let i = k[r];
+					for (let r = 0; r < A.length; r++) {
+						let i = A[r];
 						y ? T && n.texSubImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, r + 1, 0, 0, g, _, i.image[t]) : n.texImage2D(e.TEXTURE_CUBE_MAP_POSITIVE_X + t, r + 1, v, g, _, i.image[t]);
 					}
 				}
@@ -4058,7 +4058,7 @@ function c1(e, t, n, r, i, a, o) {
 	}
 	function it(t, n, r) {
 		if (e.bindRenderbuffer(e.RENDERBUFFER, t), n.depthBuffer) {
-			let i = n.depthTexture, a = i && i.isDepthTexture ? i.type : null, o = ee(n.stencilBuffer, a), s = n.stencilBuffer ? e.DEPTH_STENCIL_ATTACHMENT : e.DEPTH_ATTACHMENT;
+			let i = n.depthTexture, a = i && i.isDepthTexture ? i.type : null, o = D(n.stencilBuffer, a), s = n.stencilBuffer ? e.DEPTH_STENCIL_ATTACHMENT : e.DEPTH_ATTACHMENT;
 			lt(n) ? c.renderbufferStorageMultisampleEXT(e.RENDERBUFFER, V(n), o, n.width, n.height) : r ? e.renderbufferStorageMultisample(e.RENDERBUFFER, V(n), o, n.width, n.height) : e.renderbufferStorage(e.RENDERBUFFER, o, n.width, n.height), e.framebufferRenderbuffer(e.FRAMEBUFFER, s, e.RENDERBUFFER, t);
 		} else {
 			let t = n.textures;
@@ -4126,26 +4126,26 @@ function c1(e, t, n, r, i, a, o) {
 		return typeof HTMLImageElement < "u" && e instanceof HTMLImageElement ? (d.width = e.naturalWidth || e.width, d.height = e.naturalHeight || e.height) : typeof VideoFrame < "u" && e instanceof VideoFrame ? (d.width = e.displayWidth, d.height = e.displayHeight) : (d.width = e.width, d.height = e.height), d;
 	}
 	this.allocateTextureUnit = function() {
-		let e = ae;
-		return e >= i.maxTextures && Y("WebGLTextures: Trying to use " + (e + 1) + " texture units while this GPU supports only " + i.maxTextures), ae += 1, e;
+		let e = P;
+		return e >= i.maxTextures && Y("WebGLTextures: Trying to use " + (e + 1) + " texture units while this GPU supports only " + i.maxTextures), P += 1, e;
 	}, this.resetTextureUnits = function() {
-		ae = 0;
+		P = 0;
 	}, this.getTextureUnits = function() {
-		return ae;
+		return P;
 	}, this.setTextureUnits = function(e) {
-		ae = e;
+		P = e;
 	}, this.setTexture2D = I, this.setTexture2DArray = function(t, i) {
 		let a = r.get(t);
-		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? tt(a, t, i) : (t.isExternalTexture && (a.__webglTexture = t.sourceTexture ? t.sourceTexture : null), n.bindTexture(e.TEXTURE_2D_ARRAY, a.__webglTexture, e.TEXTURE0 + i));
+		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? B(a, t, i) : (t.isExternalTexture && (a.__webglTexture = t.sourceTexture ? t.sourceTexture : null), n.bindTexture(e.TEXTURE_2D_ARRAY, a.__webglTexture, e.TEXTURE0 + i));
 	}, this.setTexture3D = function(t, i) {
 		let a = r.get(t);
-		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? tt(a, t, i) : n.bindTexture(e.TEXTURE_3D, a.__webglTexture, e.TEXTURE0 + i);
+		t.isRenderTargetTexture === !1 && t.version > 0 && a.__version !== t.version ? B(a, t, i) : n.bindTexture(e.TEXTURE_3D, a.__webglTexture, e.TEXTURE0 + i);
 	}, this.setTextureCube = oe, this.rebindTextures = function(t, n, i) {
 		let a = r.get(t);
 		n !== void 0 && rt(a.__webglFramebuffer, t, t.texture, e.COLOR_ATTACHMENT0, e.TEXTURE_2D, 0), i !== void 0 && ot(t);
 	}, this.setupRenderTarget = function(t) {
 		let i = t.texture, s = r.get(t), c = r.get(i);
-		t.addEventListener("dispose", j), O(t);
+		t.addEventListener("dispose", j), k(t);
 		let l = t.textures, u = t.isWebGLCubeRenderTarget === !0, d = l.length > 1;
 		if (d || (c.__webglTexture === void 0 && (c.__webglTexture = e.createTexture()), c.__version = i.version, o.memory.textures++), u) {
 			s.__webglFramebuffer = [];
@@ -4233,7 +4233,7 @@ function c1(e, t, n, r, i, a, o) {
 		g.clear(), p.clear();
 	};
 }
-function l1(e, t) {
+function u1(e, t) {
 	return { convert: function(n, r = "") {
 		let i, a = L.getTransfer(r);
 		if (n === 1009) return e.UNSIGNED_BYTE;
@@ -4327,7 +4327,7 @@ function l1(e, t) {
 		return n === 1020 ? e.UNSIGNED_INT_24_8 : e[n] === void 0 ? null : e[n];
 	} };
 }
-var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "\nuniform sampler2DArray depthColor;\nuniform float depthWidth;\nuniform float depthHeight;\n\nvoid main() {\n\n	vec2 coord = vec2( gl_FragCoord.x / depthWidth, gl_FragCoord.y / depthHeight );\n\n	if ( coord.x >= 1.0 ) {\n\n		gl_FragDepth = texture( depthColor, vec3( coord.x - 1.0, coord.y, 1 ) ).r;\n\n	} else {\n\n		gl_FragDepth = texture( depthColor, vec3( coord.x, coord.y, 0 ) ).r;\n\n	}\n\n}", e0 = class {
+var d1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", e0 = "\nuniform sampler2DArray depthColor;\nuniform float depthWidth;\nuniform float depthHeight;\n\nvoid main() {\n\n	vec2 coord = vec2( gl_FragCoord.x / depthWidth, gl_FragCoord.y / depthHeight );\n\n	if ( coord.x >= 1.0 ) {\n\n		gl_FragDepth = texture( depthColor, vec3( coord.x - 1.0, coord.y, 1 ) ).r;\n\n	} else {\n\n		gl_FragDepth = texture( depthColor, vec3( coord.x, coord.y, 0 ) ).r;\n\n	}\n\n}", t0 = class {
 	constructor() {
 		this.texture = null, this.mesh = null, this.depthNear = 0, this.depthFar = 0;
 	}
@@ -4340,8 +4340,8 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 	getMesh(e) {
 		if (this.texture !== null && this.mesh === null) {
 			let t = e.cameras[0].viewport, n = new y({
-				vertexShader: u1,
-				fragmentShader: d1,
+				vertexShader: d1,
+				fragmentShader: e0,
 				uniforms: {
 					depthColor: { value: this.texture },
 					depthWidth: { value: t.z },
@@ -4358,14 +4358,14 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 	getDepthTexture() {
 		return this.texture;
 	}
-}, t0 = class extends S {
+}, n0 = class extends S {
 	constructor(e, n) {
 		super();
-		let i = this, a = null, o = 1, s = null, l = "local-floor", u = 1, d = null, f = null, p = null, m = null, h = null, g = null, _ = typeof XRWebGLBinding < "u", v = new e0(), y = {}, b = n.getContextAttributes(), x = null, S = null, w = [], E = [], D = new U(), O = null, k = null, A = new t();
-		A.viewport = new de();
+		let i = this, a = null, o = 1, s = null, l = "local-floor", u = 1, d = null, f = null, p = null, m = null, h = null, g = null, _ = typeof XRWebGLBinding < "u", v = new t0(), y = {}, b = n.getContextAttributes(), x = null, S = null, w = [], E = [], O = new U(), k = null, A = null, ee = new t();
+		ee.viewport = new et();
 		let j = new t();
-		j.viewport = new de();
-		let te = [A, j], M = new G(), ne = null, re = null;
+		j.viewport = new et();
+		let te = [ee, j], M = new W(), ne = null, re = null;
 		this.cameraAutoUpdate = !0, this.enabled = !1, this.isPresenting = !1, this.getController = function(e) {
 			let t = w[e];
 			return t === void 0 && (t = new nr(), w[e] = t), t.getTargetRaySpace();
@@ -4386,16 +4386,16 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 			}));
 		}
 		function ie() {
-			a.removeEventListener("select", N), a.removeEventListener("selectstart", N), a.removeEventListener("selectend", N), a.removeEventListener("squeeze", N), a.removeEventListener("squeezestart", N), a.removeEventListener("squeezeend", N), a.removeEventListener("end", ie), a.removeEventListener("inputsourceschange", P);
+			a.removeEventListener("select", N), a.removeEventListener("selectstart", N), a.removeEventListener("selectend", N), a.removeEventListener("squeeze", N), a.removeEventListener("squeezestart", N), a.removeEventListener("squeezeend", N), a.removeEventListener("end", ie), a.removeEventListener("inputsourceschange", ae);
 			for (let e = 0; e < w.length; e++) {
 				let t = E[e];
 				t !== null && (E[e] = null, w[e].disconnect(t));
 			}
 			ne = null, re = null, v.reset();
 			for (let e in y) delete y[e];
-			if (e.setRenderTarget(x), h = null, m = null, p = null, a = null, S = null, L.stop(), i.isPresenting = !1, e.setPixelRatio(O), e.setSize(D.width, D.height, !1), k !== null) {
-				let e = k.camera;
-				e.fov = k.fov, e.zoom = k.zoom, e.updateProjectionMatrix(), k = null;
+			if (e.setRenderTarget(x), h = null, m = null, p = null, a = null, S = null, L.stop(), i.isPresenting = !1, e.setPixelRatio(k), e.setSize(O.width, O.height, !1), A !== null) {
+				let e = A.camera;
+				e.fov = A.fov, e.zoom = A.zoom, e.updateProjectionMatrix(), A = null;
 			}
 			i.dispatchEvent({ type: "sessionend" });
 		}
@@ -4417,7 +4417,7 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 			return a;
 		}, this.setSession = async function(t) {
 			if ((a = t) !== null) {
-				if (x = e.getRenderTarget(), a.addEventListener("select", N), a.addEventListener("selectstart", N), a.addEventListener("selectend", N), a.addEventListener("squeeze", N), a.addEventListener("squeezestart", N), a.addEventListener("squeezeend", N), a.addEventListener("end", ie), a.addEventListener("inputsourceschange", P), b.xrCompatible !== !0 && await n.makeXRCompatible(), O = e.getPixelRatio(), e.getSize(D), _ && "createProjectionLayer" in XRWebGLBinding.prototype) {
+				if (x = e.getRenderTarget(), a.addEventListener("select", N), a.addEventListener("selectstart", N), a.addEventListener("selectend", N), a.addEventListener("squeeze", N), a.addEventListener("squeezestart", N), a.addEventListener("squeezeend", N), a.addEventListener("end", ie), a.addEventListener("inputsourceschange", ae), b.xrCompatible !== !0 && await n.makeXRCompatible(), k = e.getPixelRatio(), e.getSize(O), _ && "createProjectionLayer" in XRWebGLBinding.prototype) {
 					let t = null, r = null, i = null;
 					b.depth && (i = b.stencil ? n.DEPTH24_STENCIL8 : n.DEPTH_COMPONENT24, t = b.stencil ? C : c, r = b.stencil ? rt : er);
 					let s = {
@@ -4426,8 +4426,8 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 						scaleFactor: o
 					};
 					p = this.getBinding(), m = p.createProjectionLayer(s), a.updateRenderState({ layers: [m] }), e.setPixelRatio(1), e.setSize(m.textureWidth, m.textureHeight, !1), S = new ot(m.textureWidth, m.textureHeight, {
-						format: ae,
-						type: ee,
+						format: P,
+						type: D,
 						depthTexture: new rn(m.textureWidth, m.textureHeight, r, void 0, void 0, void 0, void 0, void 0, void 0, t),
 						stencilBuffer: b.stencil,
 						colorSpace: e.outputColorSpace,
@@ -4446,8 +4446,8 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 						framebufferScaleFactor: o
 					};
 					h = new XRWebGLLayer(a, n, t), a.updateRenderState({ baseLayer: h }), e.setPixelRatio(1), e.setSize(h.framebufferWidth, h.framebufferHeight, !1), S = new ot(h.framebufferWidth, h.framebufferHeight, {
-						format: ae,
-						type: ee,
+						format: P,
+						type: D,
 						colorSpace: e.outputColorSpace,
 						stencilBuffer: b.stencil,
 						resolveDepthBuffer: h.ignoreDepthValues === !1,
@@ -4463,7 +4463,7 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 		}, this.getDepthTexture = function() {
 			return v.getDepthTexture();
 		};
-		function P(e) {
+		function ae(e) {
 			for (let t = 0; t < e.removed.length; t++) {
 				let n = e.removed[t], r = E.indexOf(n);
 				r >= 0 && (E[r] = null, w[r].disconnect(n));
@@ -4490,14 +4490,14 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 		this.updateCamera = function(e) {
 			if (a === null) return;
 			let t = e.near, n = e.far;
-			v.texture !== null && (v.depthNear > 0 && (t = v.depthNear), v.depthFar > 0 && (n = v.depthFar)), M.near = j.near = A.near = t, M.far = j.far = A.far = n, (ne !== M.near || re !== M.far) && (a.updateRenderState({
+			v.texture !== null && (v.depthNear > 0 && (t = v.depthNear), v.depthFar > 0 && (n = v.depthFar)), M.near = j.near = ee.near = t, M.far = j.far = ee.far = n, (ne !== M.near || re !== M.far) && (a.updateRenderState({
 				depthNear: M.near,
 				depthFar: M.far
-			}), ne = M.near, re = M.far), M.layers.mask = e.layers.mask | 6, A.layers.mask = M.layers.mask & -5, j.layers.mask = M.layers.mask & -3;
+			}), ne = M.near, re = M.far), M.layers.mask = e.layers.mask | 6, ee.layers.mask = M.layers.mask & -5, j.layers.mask = M.layers.mask & -3;
 			let r = e.parent, i = M.cameras;
 			F(M, r);
 			for (let e = 0; e < i.length; e++) F(i[e], r);
-			M.projectionMatrix.copy(A.projectionMatrix), M.projectionMatrixInverse.copy(A.projectionMatrixInverse), k === null && e.isPerspectiveCamera && (k = {
+			M.projectionMatrix.copy(ee.projectionMatrix), M.projectionMatrixInverse.copy(ee.projectionMatrixInverse), A === null && e.isPerspectiveCamera && (A = {
 				camera: e,
 				fov: e.fov,
 				zoom: e.zoom
@@ -4519,7 +4519,7 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 		}, this.getCameraTexture = function(e) {
 			return y[e];
 		};
-		let oe = null, L = new oa();
+		let oe = null, L = new sa();
 		L.setAnimationLoop(function(n, r) {
 			if (f = r.getViewerPose(d || s), g = r, f !== null) {
 				let n = f.views;
@@ -4534,7 +4534,7 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 						o = t.viewport, i === 0 && (e.setRenderTargetTextures(S, t.colorTexture, t.depthStencilTexture), e.setRenderTarget(S));
 					}
 					let s = te[i];
-					s === void 0 && (s = new t(), s.layers.enable(i), s.viewport = new de(), te[i] = s), s.matrix.fromArray(a.transform.matrix), s.matrix.decompose(s.position, s.quaternion, s.scale), s.projectionMatrix.fromArray(a.projectionMatrix), s.projectionMatrixInverse.copy(s.projectionMatrix).invert(), s.viewport.set(o.x, o.y, o.width, o.height), i === 0 && (M.matrix.copy(s.matrix), M.matrix.decompose(M.position, M.quaternion, M.scale)), r === !0 && M.cameras.push(s);
+					s === void 0 && (s = new t(), s.layers.enable(i), s.viewport = new et(), te[i] = s), s.matrix.fromArray(a.transform.matrix), s.matrix.decompose(s.position, s.quaternion, s.scale), s.projectionMatrix.fromArray(a.projectionMatrix), s.projectionMatrixInverse.copy(s.projectionMatrix).invert(), s.viewport.set(o.x, o.y, o.width, o.height), i === 0 && (M.matrix.copy(s.matrix), M.matrix.decompose(M.position, M.quaternion, M.scale)), r === !0 && M.cameras.push(s);
 				}
 				let o = a.enabledFeatures;
 				if (o && o.includes("depth-sensing") && a.depthUsage == "gpu-optimized" && _) {
@@ -4567,16 +4567,16 @@ var u1 = "\nvoid main() {\n\n	gl_Position = vec4( position, 1.0 );\n\n}", d1 = "
 			oe = e;
 		}, this.dispose = function() {};
 	}
-}, n0 = /*@__PURE__*/ new lt(), r0 = /*@__PURE__*/ new H();
-r0.set(-1, 0, 0, 0, 1, 0, 0, 0, 1);
-function i0(e, t) {
+}, r0 = /*@__PURE__*/ new lt(), i0 = /*@__PURE__*/ new H();
+i0.set(-1, 0, 0, 0, 1, 0, 0, 0, 1);
+function a0(e, t) {
 	function n(e, t) {
 		e.matrixAutoUpdate === !0 && e.updateMatrix(), t.value.copy(e.matrix);
 	}
 	function r(e, r) {
 		e.opacity.value = r.opacity, r.color && e.diffuse.value.copy(r.color), r.emissive && e.emissive.value.copy(r.emissive).multiplyScalar(r.emissiveIntensity), r.map && (e.map.value = r.map, n(r.map, e.mapTransform)), r.alphaMap && (e.alphaMap.value = r.alphaMap, n(r.alphaMap, e.alphaMapTransform)), r.bumpMap && (e.bumpMap.value = r.bumpMap, n(r.bumpMap, e.bumpMapTransform), e.bumpScale.value = r.bumpScale, r.side === 1 && (e.bumpScale.value *= -1)), r.normalMap && (e.normalMap.value = r.normalMap, n(r.normalMap, e.normalMapTransform), e.normalScale.value.copy(r.normalScale), r.side === 1 && e.normalScale.value.negate()), r.displacementMap && (e.displacementMap.value = r.displacementMap, n(r.displacementMap, e.displacementMapTransform), e.displacementScale.value = r.displacementScale, e.displacementBias.value = r.displacementBias), r.emissiveMap && (e.emissiveMap.value = r.emissiveMap, n(r.emissiveMap, e.emissiveMapTransform)), r.specularMap && (e.specularMap.value = r.specularMap, n(r.specularMap, e.specularMapTransform)), r.alphaTest > 0 && (e.alphaTest.value = r.alphaTest);
 		let i = t.get(r), a = i.envMap, o = i.envMapRotation;
-		a && (e.envMap.value = a, e.envMapRotation.value.setFromMatrix4(n0.makeRotationFromEuler(o)).transpose(), a.isCubeTexture && a.isRenderTargetTexture === !1 && e.envMapRotation.value.premultiply(r0), e.reflectivity.value = r.reflectivity, e.ior.value = r.ior, e.refractionRatio.value = r.refractionRatio), r.lightMap && (e.lightMap.value = r.lightMap, e.lightMapIntensity.value = r.lightMapIntensity, n(r.lightMap, e.lightMapTransform)), r.aoMap && (e.aoMap.value = r.aoMap, e.aoMapIntensity.value = r.aoMapIntensity, n(r.aoMap, e.aoMapTransform));
+		a && (e.envMap.value = a, e.envMapRotation.value.setFromMatrix4(r0.makeRotationFromEuler(o)).transpose(), a.isCubeTexture && a.isRenderTargetTexture === !1 && e.envMapRotation.value.premultiply(i0), e.reflectivity.value = r.reflectivity, e.ior.value = r.ior, e.refractionRatio.value = r.refractionRatio), r.lightMap && (e.lightMap.value = r.lightMap, e.lightMapIntensity.value = r.lightMapIntensity, n(r.lightMap, e.lightMapTransform)), r.aoMap && (e.aoMap.value = r.aoMap, e.aoMapIntensity.value = r.aoMapIntensity, n(r.aoMap, e.aoMapTransform));
 	}
 	function i(e, t, r, i) {
 		e.diffuse.value.copy(t.color), e.opacity.value = t.opacity, e.size.value = t.size * r, e.scale.value = i * .5, t.map && (e.map.value = t.map, n(t.map, e.uvTransform)), t.alphaMap && (e.alphaMap.value = t.alphaMap, n(t.alphaMap, e.alphaMapTransform)), t.alphaTest > 0 && (e.alphaTest.value = t.alphaTest);
@@ -4612,7 +4612,7 @@ function i0(e, t) {
 		}
 	};
 }
-function a0(e, t, n, r) {
+function o0(e, t, n, r) {
 	let i = {}, a = {};
 	function o(t) {
 		let n = i[t.id], r = t.uniforms, a = t.__cache;
@@ -4710,7 +4710,7 @@ function a0(e, t, n, r) {
 		}
 	};
 }
-var o0 = new Uint16Array([
+var s0 = new Uint16Array([
 	12469,
 	15057,
 	12620,
@@ -5223,13 +5223,13 @@ var o0 = new Uint16Array([
 	1398,
 	13702,
 	1183
-]), s0 = null;
-function c0() {
-	return s0 === null && (s0 = new lr(o0, 16, 16, ti, N), s0.name = "DFG_LUT", s0.minFilter = ce, s0.magFilter = ce, s0.wrapS = ut, s0.wrapT = ut, s0.generateMipmaps = !1, s0.needsUpdate = !0), s0;
+]), c0 = null;
+function l0() {
+	return c0 === null && (c0 = new lr(s0, 16, 16, ti, N), c0.name = "DFG_LUT", c0.minFilter = ce, c0.magFilter = ce, c0.wrapS = ut, c0.wrapT = ut, c0.generateMipmaps = !1, c0.needsUpdate = !0), c0;
 }
-var l0 = class {
+var u0 = class {
 	constructor(e = {}) {
-		let { canvas: t = dt(), context: r = null, depth: i = !0, stencil: a = !1, alpha: s = !1, antialias: c = !1, premultipliedAlpha: u = !0, preserveDrawingBuffer: d = !1, powerPreference: p = "default", failIfMajorPerformanceCaveat: m = !1, reversedDepthBuffer: h = !1, outputBufferType: g = ee } = e;
+		let { canvas: t = dt(), context: r = null, depth: i = !0, stencil: a = !1, alpha: s = !1, antialias: c = !1, premultipliedAlpha: u = !0, preserveDrawingBuffer: d = !1, powerPreference: p = "default", failIfMajorPerformanceCaveat: m = !1, reversedDepthBuffer: h = !1, outputBufferType: g = D } = e;
 		this.isWebGLRenderer = !0;
 		let _;
 		if (r !== null) {
@@ -5238,14 +5238,14 @@ var l0 = class {
 		} else _ = s;
 		let v = g, y = /* @__PURE__ */ new Set([
 			f,
-			A,
+			ee,
 			l
 		]), b = /* @__PURE__ */ new Set([
-			ee,
+			D,
 			er,
 			se,
 			rt,
-			ir,
+			ar,
 			tn
 		]), x = /* @__PURE__ */ new Uint32Array(4), S = /* @__PURE__ */ new Int32Array(4), C = {
 			textures: [],
@@ -5253,7 +5253,7 @@ var l0 = class {
 			max: [],
 			resolution: [],
 			intensity: []
-		}, w = null, T = null, D = [], O = [], k = null;
+		}, w = null, T = null, O = [], k = [], A = null;
 		this.domElement = t, this.debug = {
 			checkShaderErrors: !0,
 			diagnostics: { keywords: !1 },
@@ -5261,7 +5261,7 @@ var l0 = class {
 		}, this.autoClear = !0, this.autoClearColor = !0, this.autoClearDepth = !0, this.autoClearStencil = !0, this.sortObjects = !0, this.clippingPlanes = [], this.localClippingEnabled = !1, this.toneMapping = 0, this.toneMappingExposure = 1, this.transmissionResolutionScale = 1;
 		let j = this, te = !1, M = null, ne = null, re = null, ie = null;
 		this._outputColorSpace = E;
-		let P = 0, ae = 0, F = null, I = -1, oe = null, z = new de(), ce = new de(), le = null, ue = new V(0), B = 0, et = t.width, tt = t.height, it = 1, at = null, st = null, ct = new de(0, 0, et, tt), ut = new de(0, 0, et, tt), H = !1, en = new si(), nn = new n(), rn = !1, an = !1, on = new lt(), sn = new K(), cn = new de(), ln = {
+		let ae = 0, P = 0, F = null, I = -1, oe = null, z = new et(), ce = new et(), le = null, ue = new V(0), de = 0, tt = t.width, B = t.height, it = 1, at = null, st = null, ct = new et(0, 0, tt, B), ut = new et(0, 0, tt, B), H = !1, en = new si(), nn = new n(), rn = !1, an = !1, on = new lt(), sn = new G(), cn = new et(), ln = {
 			background: null,
 			fog: null,
 			environment: null,
@@ -5275,7 +5275,7 @@ var l0 = class {
 		function nr(e, n) {
 			return t.getContext(e, n);
 		}
-		let W, rr, G, ar, q, J, or, sr, cr, lr, ur, dr, ei, ti, ri, ii, ai, oi, ci, li, ui, di, ea;
+		let rr, ir, W, or, K, q, sr, J, cr, lr, ur, dr, ei, ti, ri, ii, ai, oi, ci, li, ui, di, ea;
 		try {
 			let e = {
 				alpha: !0,
@@ -5296,32 +5296,32 @@ var l0 = class {
 			throw t.removeEventListener("webglcontextlost", na, !1), t.removeEventListener("webglcontextrestored", ra, !1), t.removeEventListener("webglcontextcreationerror", ia, !1), R("WebGLRenderer: " + e.message), e;
 		}
 		function ta() {
-			W = new oc(U), W.init(), ui = new l1(U, W), rr = new rs(U, W, e, ui), G = new s1(U, W), rr.reversedDepthBuffer && h && G.buffers.depth.setReversed(!0), ne = U.createFramebuffer(), re = U.createFramebuffer(), ie = U.createFramebuffer(), ar = new lc(U), q = new dg(), J = new c1(U, W, G, q, rr, ui, ar), or = new ac(j), sr = new sa(U), di = new ts(U, sr), cr = new sc(U, sr, ar, di), lr = new dc(U, cr, sr, di, ar), oi = new uc(U, rr, J), ri = new is(q), ur = new ug(j, or, W, rr, di, ri), dr = new i0(j, q), ei = new r_(), ti = new u_(W), ai = new es(j, or, G, lr, _, u), ii = new o1(j, lr, rr), ea = new a0(U, ar, rr, G), ci = new ns(U, W, ar), li = new cc(U, W, ar), ar.programs = ur.programs, j.capabilities = rr, j.extensions = W, j.properties = q, j.renderLists = ei, j.shadowMap = ii, j.state = G, j.info = ar;
+			rr = new sc(U), rr.init(), ui = new u1(U, rr), ir = new is(U, rr, e, ui), W = new c1(U, rr), ir.reversedDepthBuffer && h && W.buffers.depth.setReversed(!0), ne = U.createFramebuffer(), re = U.createFramebuffer(), ie = U.createFramebuffer(), or = new uc(U), K = new e_(), q = new l1(U, rr, W, K, ir, ui, or), sr = new oc(j), J = new ca(U), di = new ns(U, J), cr = new cc(U, J, or, di), lr = new el(U, cr, J, di, or), oi = new dc(U, ir, q), ri = new as(K), ur = new dg(j, sr, rr, ir, di, ri), dr = new a0(j, K), ei = new i_(), ti = new d_(rr), ai = new ts(j, sr, W, lr, _, u), ii = new s1(j, lr, ir), ea = new o0(U, or, ir, W), ci = new rs(U, rr, or), li = new lc(U, rr, or), or.programs = ur.programs, j.capabilities = ir, j.extensions = rr, j.properties = K, j.renderLists = ei, j.shadowMap = ii, j.state = W, j.info = or;
 		}
-		v !== 1009 && (k = new tl(v, t.width, t.height, c, i, a));
-		let X = new t0(j, U);
+		v !== 1009 && (A = new nl(v, t.width, t.height, c, i, a));
+		let X = new n0(j, U);
 		this.xr = X, this.getContext = function() {
 			return U;
 		}, this.getContextAttributes = function() {
 			return U.getContextAttributes();
 		}, this.forceContextLoss = function() {
-			let e = W.get("WEBGL_lose_context");
+			let e = rr.get("WEBGL_lose_context");
 			e && e.loseContext();
 		}, this.forceContextRestore = function() {
-			let e = W.get("WEBGL_lose_context");
+			let e = rr.get("WEBGL_lose_context");
 			e && e.restoreContext();
 		}, this.getPixelRatio = function() {
 			return it;
 		}, this.setPixelRatio = function(e) {
-			e !== void 0 && e !== it && (it = e, this.setSize(et, tt, !1));
+			e !== void 0 && e !== it && (it = e, this.setSize(tt, B, !1));
 		}, this.getSize = function(e) {
-			return e.set(et, tt);
+			return e.set(tt, B);
 		}, this.setSize = function(e, n, r = !0) {
-			X.isPresenting ? Y("WebGLRenderer: Can't change size while VR device is presenting.") : (et = e, tt = n, t.width = Math.floor(e * it), t.height = Math.floor(n * it), r === !0 && (t.style.width = e + "px", t.style.height = n + "px"), k !== null && k.setSize(t.width, t.height), this.setViewport(0, 0, e, n));
+			X.isPresenting ? Y("WebGLRenderer: Can't change size while VR device is presenting.") : (tt = e, B = n, t.width = Math.floor(e * it), t.height = Math.floor(n * it), r === !0 && (t.style.width = e + "px", t.style.height = n + "px"), A !== null && A.setSize(t.width, t.height), this.setViewport(0, 0, e, n));
 		}, this.getDrawingBufferSize = function(e) {
-			return e.set(et * it, tt * it).floor();
+			return e.set(tt * it, B * it).floor();
 		}, this.setDrawingBufferSize = function(e, n, r) {
-			et = e, tt = n, it = r, t.width = Math.floor(e * r), t.height = Math.floor(n * r), k !== null && k.setSize(t.width, t.height), this.setViewport(0, 0, e, n);
+			tt = e, B = n, it = r, t.width = Math.floor(e * r), t.height = Math.floor(n * r), A !== null && A.setSize(t.width, t.height), this.setViewport(0, 0, e, n);
 		}, this.setEffects = function(e) {
 			if (v === 1009) R("WebGLRenderer: setEffects() requires outputBufferType set to HalfFloatType or FloatType.");
 			else {
@@ -5331,22 +5331,22 @@ var l0 = class {
 						break;
 					}
 				}
-				k.setEffects(e || []);
+				A.setEffects(e || []);
 			}
 		}, this.getCurrentViewport = function(e) {
 			return e.copy(z);
 		}, this.getViewport = function(e) {
 			return e.copy(ct);
 		}, this.setViewport = function(e, t, n, r) {
-			e.isVector4 ? ct.set(e.x, e.y, e.z, e.w) : ct.set(e, t, n, r), G.viewport(z.copy(ct).multiplyScalar(dn()).round());
+			e.isVector4 ? ct.set(e.x, e.y, e.z, e.w) : ct.set(e, t, n, r), W.viewport(z.copy(ct).multiplyScalar(dn()).round());
 		}, this.getScissor = function(e) {
 			return e.copy(ut);
 		}, this.setScissor = function(e, t, n, r) {
-			e.isVector4 ? ut.set(e.x, e.y, e.z, e.w) : ut.set(e, t, n, r), G.scissor(ce.copy(ut).multiplyScalar(dn()).round());
+			e.isVector4 ? ut.set(e.x, e.y, e.z, e.w) : ut.set(e, t, n, r), W.scissor(ce.copy(ut).multiplyScalar(dn()).round());
 		}, this.getScissorTest = function() {
 			return H;
 		}, this.setScissorTest = function(e) {
-			G.setScissorTest(H = e);
+			W.setScissorTest(H = e);
 		}, this.setOpaqueSort = function(e) {
 			at = e;
 		}, this.setTransparentSort = function(e) {
@@ -5382,15 +5382,15 @@ var l0 = class {
 		}, this.setNodesHandler = function(e) {
 			e.setRenderer(this), M = e;
 		}, this.dispose = function() {
-			t.removeEventListener("webglcontextlost", na, !1), t.removeEventListener("webglcontextrestored", ra, !1), t.removeEventListener("webglcontextcreationerror", ia, !1), k !== null && k.dispose(), ai.dispose(), ei.dispose(), ti.dispose(), J.dispose(), q.dispose(), or.dispose(), lr.dispose(), cr.dispose(), di.dispose(), ea.dispose(), ur.dispose(), X.dispose(), X.removeEventListener("sessionstart", la), X.removeEventListener("sessionend", ua), da.stop();
+			t.removeEventListener("webglcontextlost", na, !1), t.removeEventListener("webglcontextrestored", ra, !1), t.removeEventListener("webglcontextcreationerror", ia, !1), A !== null && A.dispose(), ai.dispose(), ei.dispose(), ti.dispose(), q.dispose(), K.dispose(), sr.dispose(), lr.dispose(), cr.dispose(), di.dispose(), ea.dispose(), ur.dispose(), X.dispose(), X.removeEventListener("sessionstart", la), X.removeEventListener("sessionend", ua), da.stop();
 		};
 		function na(e) {
 			e.preventDefault(), ni("WebGLRenderer: Context Lost."), te = !0;
 		}
 		function ra() {
 			ni("WebGLRenderer: Context Restored."), te = !1;
-			let e = ar.autoReset, t = ii.enabled, n = ii.autoUpdate, r = ii.needsUpdate, i = ii.type;
-			ta(), ar.autoReset = e, ii.enabled = t, ii.autoUpdate = n, ii.needsUpdate = r, ii.type = i;
+			let e = or.autoReset, t = ii.enabled, n = ii.autoUpdate, r = ii.needsUpdate, i = ii.type;
+			ta(), or.autoReset = e, ii.enabled = t, ii.autoUpdate = n, ii.needsUpdate = r, ii.type = i;
 		}
 		function ia(e) {
 			R("WebGLRenderer: A WebGL context could not be created. Reason: ", e.statusMessage);
@@ -5399,17 +5399,17 @@ var l0 = class {
 			let t = e.target;
 			t.removeEventListener("dispose", aa), function(e) {
 				(function(e) {
-					let t = q.get(e).programs;
+					let t = K.get(e).programs;
 					t !== void 0 && (t.forEach(function(e) {
 						ur.releaseProgram(e);
 					}), e.isShaderMaterial || e.isNodeMaterial) && ur.releaseShaderCache(e);
-				})(e), q.remove(e);
+				})(e), K.remove(e);
 			}(t);
 		}
 		this.renderBufferDirect = function(e, t, n, r, i, a) {
 			t === null && (t = ln);
 			let o = i.isMesh && i.matrixWorld.determinantAffine() < 0, s = lo(e, t, n, r, i);
-			G.setMaterial(r, o);
+			W.setMaterial(r, o);
 			let c = n.index, l = 1;
 			if (r.wireframe === !0) {
 				if ((c = cr.getWireframeAttribute(n)) === void 0) return;
@@ -5421,15 +5421,15 @@ var l0 = class {
 			if (m < 0 || m === 1e400) return;
 			di.setup(i, r, s, n, c);
 			let h, g = ci;
-			if (c !== null && (h = sr.get(c), (g = li).setIndex(h)), i.isMesh) r.wireframe === !0 ? (G.setLineWidth(r.wireframeLinewidth * dn()), g.setMode(U.LINES)) : g.setMode(U.TRIANGLES);
+			if (c !== null && (h = J.get(c), (g = li).setIndex(h)), i.isMesh) r.wireframe === !0 ? (W.setLineWidth(r.wireframeLinewidth * dn()), g.setMode(U.LINES)) : g.setMode(U.TRIANGLES);
 			else if (i.isLine) {
 				let e = r.linewidth;
-				e === void 0 && (e = 1), G.setLineWidth(e * dn()), i.isLineSegments ? g.setMode(U.LINES) : i.isLineLoop ? g.setMode(U.LINE_LOOP) : g.setMode(U.LINE_STRIP);
+				e === void 0 && (e = 1), W.setLineWidth(e * dn()), i.isLineSegments ? g.setMode(U.LINES) : i.isLineLoop ? g.setMode(U.LINE_LOOP) : g.setMode(U.LINE_STRIP);
 			} else i.isPoints ? g.setMode(U.POINTS) : i.isSprite && g.setMode(U.TRIANGLES);
 			if (i.isBatchedMesh) {
-				if (W.get("WEBGL_multi_draw")) g.renderMultiDraw(i._multiDrawStarts, i._multiDrawCounts, i._multiDrawCount);
+				if (rr.get("WEBGL_multi_draw")) g.renderMultiDraw(i._multiDrawStarts, i._multiDrawCounts, i._multiDrawCount);
 				else {
-					let e = i._multiDrawStarts, t = i._multiDrawCounts, n = i._multiDrawCount, a = c ? sr.get(c).bytesPerElement : 1, o = q.get(r).currentProgram.getUniforms();
+					let e = i._multiDrawStarts, t = i._multiDrawCounts, n = i._multiDrawCount, a = c ? J.get(c).bytesPerElement : 1, o = K.get(r).currentProgram.getUniforms();
 					for (let r = 0; r < n; r++) o.setValue(U, "_gl_DrawID", r), g.render(e[r] / a, t[r]);
 				}
 			} else if (i.isInstancedMesh) g.renderInstances(f, m, i.count);
@@ -5438,11 +5438,11 @@ var l0 = class {
 				g.renderInstances(f, m, t);
 			} else g.render(f, m);
 		};
-		function Z(e, t, n, r) {
+		function oa(e, t, n, r) {
 			M !== null && e.isNodeMaterial && M.setObject(r, e), rn === !0 && ri.setState(e, n, !1), e.transparent === !0 && e.side === 2 && e.forceSinglePass === !1 ? (e.side = 1, e.needsUpdate = !0, oo(e, t, r), e.side = 0, e.needsUpdate = !0, oo(e, t, r), e.side = 2) : oo(e, t, r);
 		}
 		this.compile = function(e, t, n = null) {
-			n === null && (n = e), M !== null && M.renderStart(e, t, n), T = ti.get(n), T.init(t), O.push(T), n.traverseVisible(function(e) {
+			n === null && (n = e), M !== null && M.renderStart(e, t, n), T = ti.get(n), T.init(t), k.push(T), n.traverseVisible(function(e) {
 				e.isLight && e.layers.test(t.layers) && (T.pushLight(e), e.castShadow && T.pushShadow(e));
 			}), e !== n && e.traverseVisible(function(e) {
 				e.isLight && e.layers.test(t.layers) && (T.pushLight(e), e.castShadow && T.pushShadow(e));
@@ -5454,35 +5454,35 @@ var l0 = class {
 				if (i) {
 					if (Array.isArray(i)) for (let a = 0; a < i.length; a++) {
 						let o = i[a];
-						Z(o, n, t, e), r.add(o);
+						oa(o, n, t, e), r.add(o);
 					}
-					else Z(i, n, t, e), r.add(i);
+					else oa(i, n, t, e), r.add(i);
 				}
-			}), T = O.pop(), M !== null && M.renderEnd(), r;
+			}), T = k.pop(), M !== null && M.renderEnd(), r;
 		}, this.compileAsync = function(e, t, n = null) {
 			let r = this.compile(e, t, n);
 			return new Promise((t) => {
 				function n() {
 					r.forEach(function(e) {
-						let t = q.get(e).currentProgram;
+						let t = K.get(e).currentProgram;
 						(t === void 0 || t.isReady()) && r.delete(e);
 					}), r.size === 0 ? t(e) : setTimeout(n, 10);
 				}
-				W.get("KHR_parallel_shader_compile") === null ? setTimeout(n, 10) : n();
+				rr.get("KHR_parallel_shader_compile") === null ? setTimeout(n, 10) : n();
 			});
 		};
-		let ca = null;
+		let Z = null;
 		function la() {
 			da.stop();
 		}
 		function ua() {
 			da.start();
 		}
-		let da = new oa();
+		let da = new sa();
 		da.setAnimationLoop(function(e) {
-			ca && ca(e);
+			Z && Z(e);
 		}), typeof self < "u" && da.setContext(self), this.setAnimationLoop = function(e) {
-			ca = e, X.setAnimationLoop(e), e === null ? da.stop() : da.start();
+			Z = e, X.setAnimationLoop(e), e === null ? da.stop() : da.start();
 		}, X.addEventListener("sessionstart", la), X.addEventListener("sessionend", ua), this.render = function(e, t) {
 			if (t !== void 0 && t.isCamera !== !0) {
 				R("WebGLRenderer.render: camera is not an instance of THREE.Camera.");
@@ -5490,14 +5490,14 @@ var l0 = class {
 			}
 			if (te === !0) return;
 			M !== null && M.renderStart(e, t);
-			let n = X.enabled === !0 && X.isPresenting === !0, r = k !== null && (F === null || n) && k.begin(j, F);
-			if (e.matrixWorldAutoUpdate === !0 && e.updateMatrixWorld(), t.parent === null && t.matrixWorldAutoUpdate === !0 && t.updateMatrixWorld(), X.enabled === !0 && X.isPresenting === !0 && (k === null || k.isCompositing() === !1) && (X.cameraAutoUpdate === !0 && X.updateCamera(t), t = X.getCamera()), e.isScene === !0 && e.onBeforeRender(j, e, t, F), T = ti.get(e, O.length), T.init(t), T.state.textureUnits = J.getTextureUnits(), O.push(T), on.multiplyMatrices(t.projectionMatrix, t.matrixWorldInverse), t.isArrayCamera ? nn.setFromArrayCamera(t) : en.setFromProjectionMatrix(on, nt, t.reversedDepth), an = this.localClippingEnabled, rn = ri.init(this.clippingPlanes, an), w = ei.get(e, D.length), w.init(), D.push(w), this.info.render.frame++, X.enabled === !0 && X.isPresenting === !0) {
+			let n = X.enabled === !0 && X.isPresenting === !0, r = A !== null && (F === null || n) && A.begin(j, F);
+			if (e.matrixWorldAutoUpdate === !0 && e.updateMatrixWorld(), t.parent === null && t.matrixWorldAutoUpdate === !0 && t.updateMatrixWorld(), X.enabled === !0 && X.isPresenting === !0 && (A === null || A.isCompositing() === !1) && (X.cameraAutoUpdate === !0 && X.updateCamera(t), t = X.getCamera()), e.isScene === !0 && e.onBeforeRender(j, e, t, F), T = ti.get(e, k.length), T.init(t), T.state.textureUnits = q.getTextureUnits(), k.push(T), on.multiplyMatrices(t.projectionMatrix, t.matrixWorldInverse), t.isArrayCamera ? nn.setFromArrayCamera(t) : en.setFromProjectionMatrix(on, nt, t.reversedDepth), an = this.localClippingEnabled, rn = ri.init(this.clippingPlanes, an), w = ei.get(e, O.length), w.init(), O.push(w), this.info.render.frame++, X.enabled === !0 && X.isPresenting === !0) {
 				let e = j.xr.getDepthSensingMesh();
 				e !== null && eo(e, t, -1e400, j.sortObjects);
 			}
 			eo(e, t, 0, j.sortObjects), w.finish(), M !== null && M.updateLights(T.state.lightsArray), j.sortObjects === !0 && w.sort(at, st), (un = X.enabled === !1 || X.isPresenting === !1 || X.hasDepthSensing() === !1) && ai.addToRenderList(w, e), this.info.autoReset === !0 && this.info.reset(), rn === !0 && ri.beginShadows();
 			let i = T.state.shadowsArray;
-			if (ii.render(i, e, t), rn === !0 && ri.endShadows(), (r && k.hasRenderPass()) === !1) {
+			if (ii.render(i, e, t), rn === !0 && ri.endShadows(), (r && A.hasRenderPass()) === !1) {
 				let n = w.opaque, r = w.transmissive;
 				if (T.setupLights(), t.isArrayCamera) {
 					let i = t.cameras;
@@ -5509,7 +5509,7 @@ var l0 = class {
 					}
 				} else r.length > 0 && no(n, r, e, t), un && ai.render(e), to(w, e, t);
 			}
-			F !== null && ae === 0 && (J.updateMultisampleRenderTarget(F), J.updateRenderTargetMipmap(F)), r && k.end(j), e.isScene === !0 && e.onAfterRender(j, e, t), di.resetDefaultState(), I = -1, oe = null, O.pop(), O.length > 0 ? (T = O[O.length - 1], J.setTextureUnits(T.state.textureUnits), rn === !0 && ri.setGlobalState(j.clippingPlanes, T.state.camera)) : T = null, D.pop(), w = D.length > 0 ? D[D.length - 1] : null, M !== null && M.renderEnd();
+			F !== null && P === 0 && (q.updateMultisampleRenderTarget(F), q.updateRenderTargetMipmap(F)), r && A.end(j), e.isScene === !0 && e.onAfterRender(j, e, t), di.resetDefaultState(), I = -1, oe = null, k.pop(), k.length > 0 ? (T = k[k.length - 1], q.setTextureUnits(T.state.textureUnits), rn === !0 && ri.setGlobalState(j.clippingPlanes, T.state.camera)) : T = null, O.pop(), w = O.length > 0 ? O[O.length - 1] : null, M !== null && M.renderEnd();
 		};
 		function eo(e, t, n, r) {
 			if (e.visible === !1) return;
@@ -5543,17 +5543,17 @@ var l0 = class {
 		}
 		function to(e, t, n, r) {
 			let { opaque: i, transmissive: a, transparent: o } = e;
-			T.setupLightsView(n), rn === !0 && ri.setGlobalState(j.clippingPlanes, n), r && G.viewport(z.copy(r)), i.length > 0 && ro(i, t, n), a.length > 0 && ro(a, t, n), o.length > 0 && ro(o, t, n), G.buffers.depth.setTest(!0), G.buffers.depth.setMask(!0), G.buffers.color.setMask(!0), G.setPolygonOffset(!1);
+			T.setupLightsView(n), rn === !0 && ri.setGlobalState(j.clippingPlanes, n), r && W.viewport(z.copy(r)), i.length > 0 && ro(i, t, n), a.length > 0 && ro(a, t, n), o.length > 0 && ro(o, t, n), W.buffers.depth.setTest(!0), W.buffers.depth.setMask(!0), W.buffers.color.setMask(!0), W.setPolygonOffset(!1);
 		}
 		function no(e, t, n, r) {
 			if ((n.isScene === !0 ? n.overrideMaterial : null) !== null) return;
 			if (T.state.transmissionRenderTarget[r.id] === void 0) {
-				let e = W.has("EXT_color_buffer_half_float") || W.has("EXT_color_buffer_float");
+				let e = rr.has("EXT_color_buffer_half_float") || rr.has("EXT_color_buffer_float");
 				T.state.transmissionRenderTarget[r.id] = new ot(1, 1, {
 					generateMipmaps: !0,
-					type: e ? N : ee,
+					type: e ? N : D,
 					minFilter: tr,
-					samples: Math.max(4, rr.samples),
+					samples: Math.max(4, ir.samples),
 					stencilBuffer: a,
 					resolveDepthBuffer: !1,
 					resolveStencilBuffer: !1,
@@ -5565,11 +5565,11 @@ var l0 = class {
 			let i = T.state.transmissionRenderTarget[r.id], o = r.viewport || z;
 			i.setSize(o.z * j.transmissionResolutionScale, o.w * j.transmissionResolutionScale);
 			let s = j.getRenderTarget(), c = j.getActiveCubeFace(), l = j.getActiveMipmapLevel();
-			j.setRenderTarget(i), j.getClearColor(ue), (B = j.getClearAlpha()) < 1 && j.setClearColor(0xffffff, .5), j.clear(), un && ai.render(n);
+			j.setRenderTarget(i), j.getClearColor(ue), (de = j.getClearAlpha()) < 1 && j.setClearColor(0xffffff, .5), j.clear(), un && ai.render(n);
 			let u = j.toneMapping;
 			j.toneMapping = 0;
 			let d = r.viewport;
-			if (r.viewport !== void 0 && (r.viewport = void 0), T.setupLightsView(r), rn === !0 && ri.setGlobalState(j.clippingPlanes, r), ro(e, n, r), J.updateMultisampleRenderTarget(i), J.updateRenderTargetMipmap(i), W.has("WEBGL_multisampled_render_to_texture") === !1) {
+			if (r.viewport !== void 0 && (r.viewport = void 0), T.setupLightsView(r), rn === !0 && ri.setGlobalState(j.clippingPlanes, r), ro(e, n, r), q.updateMultisampleRenderTarget(i), q.updateRenderTargetMipmap(i), rr.has("WEBGL_multisampled_render_to_texture") === !1) {
 				let e = !1;
 				for (let i = 0, a = t.length; i < a; i++) {
 					let { object: a, geometry: o, material: s, group: c } = t[i];
@@ -5578,9 +5578,9 @@ var l0 = class {
 						s.side = 1, s.needsUpdate = !0, io(a, n, r, o, s, c), s.side = t, s.needsUpdate = !0, e = !0;
 					}
 				}
-				e === !0 && (J.updateMultisampleRenderTarget(i), J.updateRenderTargetMipmap(i));
+				e === !0 && (q.updateMultisampleRenderTarget(i), q.updateRenderTargetMipmap(i));
 			}
-			j.setRenderTarget(s, c, l), j.setClearColor(ue, B), d !== void 0 && (r.viewport = d), j.toneMapping = u;
+			j.setRenderTarget(s, c, l), j.setClearColor(ue, de), d !== void 0 && (r.viewport = d), j.toneMapping = u;
 		}
 		function ro(e, t, n) {
 			let r = t.isScene === !0 ? t.overrideMaterial : null;
@@ -5599,10 +5599,10 @@ var l0 = class {
 		}
 		function oo(e, t, n) {
 			t.isScene !== !0 && (t = ln);
-			let r = q.get(e), i = T.state.lights, a = T.state.shadowsArray, o = i.state.version, s = ur.getParameters(e, i.state, a, t, n, T.state.lightProbeGridArray), c = ur.getProgramCacheKey(s), l = r.programs;
+			let r = K.get(e), i = T.state.lights, a = T.state.shadowsArray, o = i.state.version, s = ur.getParameters(e, i.state, a, t, n, T.state.lightProbeGridArray), c = ur.getProgramCacheKey(s), l = r.programs;
 			r.environment = e.isMeshStandardMaterial || e.isMeshLambertMaterial || e.isMeshPhongMaterial ? t.environment : null, r.fog = t.fog;
 			let u = e.isMeshStandardMaterial || e.isMeshLambertMaterial && !e.envMap || e.isMeshPhongMaterial && !e.envMap;
-			r.envMap = or.get(e.envMap || r.environment, u), r.envMapRotation = r.environment !== null && e.envMap === null ? t.environmentRotation : e.envMapRotation, l === void 0 && (e.addEventListener("dispose", aa), l = /* @__PURE__ */ new Map(), r.programs = l, r.programVariants = /* @__PURE__ */ new Map());
+			r.envMap = sr.get(e.envMap || r.environment, u), r.envMapRotation = r.environment !== null && e.envMap === null ? t.environmentRotation : e.envMapRotation, l === void 0 && (e.addEventListener("dispose", aa), l = /* @__PURE__ */ new Map(), r.programs = l, r.programVariants = /* @__PURE__ */ new Map());
 			let d = l.get(c);
 			if (d !== void 0) {
 				if (r.currentProgram === d && r.lightsStateVersion === o) return co(e, s), d;
@@ -5610,26 +5610,26 @@ var l0 = class {
 			let f = r.uniforms;
 			return (!e.isShaderMaterial && !e.isRawShaderMaterial || e.clipping === !0) && (f.clippingPlanes = ri.uniform), co(e, s), r.needsLights = e.isMeshLambertMaterial || e.isMeshToonMaterial || e.isMeshPhongMaterial || e.isMeshStandardMaterial || e.isShadowMaterial || e.isShaderMaterial && e.lights === !0, r.lightsStateVersion = o, r.needsLights && (f.ambientLightColor.value = i.state.ambient, f.sunLights.value = i.state.sun, f.sunLightShadows.value = i.state.sunShadow, f.directionalLights.value = i.state.directional, f.directionalLightShadows.value = i.state.directionalShadow, f.spotLights.value = i.state.spot, f.spotLightShadows.value = i.state.spotShadow, f.rectAreaLights.value = i.state.rectArea, f.ltc_1.value = i.state.rectAreaLTC1, f.ltc_2.value = i.state.rectAreaLTC2, f.pointLights.value = i.state.point, f.pointLightShadows.value = i.state.pointShadow, f.hemisphereLights.value = i.state.hemi, f.sunShadowMatrix.value = i.state.sunShadowMatrix, f.sunShadowCascade.value = i.state.sunShadowCascade, f.directionalShadowMatrix.value = i.state.directionalShadowMatrix, f.spotLightMatrix.value = i.state.spotLightMatrix, f.spotLightMap.value = i.state.spotLightMap, f.pointShadowMatrix.value = i.state.pointShadowMatrix), r.numLightProbeGrids = ao(T.state.lightProbeGridArray), r.currentProgram = d, r.uniformsList = null, d;
 		}
-		function Q(e, t, n, r, i) {
-			let a = q.get(e), o = a.currentProgram.id + "," + r + "," + i, s = a.programVariants.get(o);
+		function so(e, t, n, r, i) {
+			let a = K.get(e), o = a.currentProgram.id + "," + r + "," + i, s = a.programVariants.get(o);
 			return s === void 0 ? (s = oo(e, t, n), a.programVariants.set(o, s)) : (a.currentProgram = s, a.uniformsList = null, a.outputColorSpace = r, a.toneMapping = i), s;
 		}
-		function so(e) {
+		function Q(e) {
 			if (e.uniformsList === null) {
 				let t = e.currentProgram.getUniforms();
-				e.uniformsList = am.seqWithValue(t.seq, e.uniforms);
+				e.uniformsList = om.seqWithValue(t.seq, e.uniforms);
 			}
 			return e.uniformsList;
 		}
 		function co(e, t) {
-			let n = q.get(e);
+			let n = K.get(e);
 			n.outputColorSpace = t.outputColorSpace, n.batching = t.batching, n.batchingColor = t.batchingColor, n.instancing = t.instancing, n.instancingColor = t.instancingColor, n.instancingMorph = t.instancingMorph, n.skinning = t.skinning, n.morphTargets = t.morphTargets, n.morphNormals = t.morphNormals, n.morphColors = t.morphColors, n.morphTargetsCount = t.morphTargetsCount, n.numClippingPlanes = t.numClippingPlanes, n.numIntersection = t.numClipIntersection, n.vertexAlphas = t.vertexAlphas, n.vertexTangents = t.vertexTangents, n.toneMapping = t.toneMapping;
 		}
 		function lo(e, t, n, r, i) {
-			t.isScene !== !0 && (t = ln), J.resetTextureUnits();
-			let a = t.fog, o = r.isMeshStandardMaterial || r.isMeshLambertMaterial || r.isMeshPhongMaterial ? t.environment : null, s = F === null ? j.outputColorSpace : F.isXRRenderTarget === !0 ? F.texture.colorSpace : L.workingColorSpace, c = r.isMeshStandardMaterial || r.isMeshLambertMaterial && !r.envMap || r.isMeshPhongMaterial && !r.envMap, l = or.get(r.envMap || o, c), u = r.vertexColors === !0 && !!n.attributes.color && n.attributes.color.itemSize === 4, d = !!n.attributes.tangent && (!!r.normalMap || r.anisotropy > 0), f = !!n.morphAttributes.position, p = !!n.morphAttributes.normal, m = !!n.morphAttributes.color, h = 0;
+			t.isScene !== !0 && (t = ln), q.resetTextureUnits();
+			let a = t.fog, o = r.isMeshStandardMaterial || r.isMeshLambertMaterial || r.isMeshPhongMaterial ? t.environment : null, s = F === null ? j.outputColorSpace : F.isXRRenderTarget === !0 ? F.texture.colorSpace : L.workingColorSpace, c = r.isMeshStandardMaterial || r.isMeshLambertMaterial && !r.envMap || r.isMeshPhongMaterial && !r.envMap, l = sr.get(r.envMap || o, c), u = r.vertexColors === !0 && !!n.attributes.color && n.attributes.color.itemSize === 4, d = !!n.attributes.tangent && (!!r.normalMap || r.anisotropy > 0), f = !!n.morphAttributes.position, p = !!n.morphAttributes.normal, m = !!n.morphAttributes.color, h = 0;
 			r.toneMapped && (F === null || F.isXRRenderTarget === !0) && (h = j.toneMapping);
-			let g = n.morphAttributes.position || n.morphAttributes.normal || n.morphAttributes.color, _ = g === void 0 ? 0 : g.length, v = q.get(r), y = T.state.lights;
+			let g = n.morphAttributes.position || n.morphAttributes.normal || n.morphAttributes.color, _ = g === void 0 ? 0 : g.length, v = K.get(r), y = T.state.lights;
 			if (rn === !0 && (an === !0 || e !== oe)) {
 				let t = e === oe && r.id === I;
 				ri.setState(r, e, t);
@@ -5637,30 +5637,30 @@ var l0 = class {
 			let b = !1, x = !1;
 			r.version === v.__version ? v.needsLights && v.lightsStateVersion !== y.state.version || i.isBatchedMesh && v.batching === !1 || !i.isBatchedMesh && v.batching === !0 || i.isBatchedMesh && v.batchingColor === !0 && i._colorsTexture === null || i.isBatchedMesh && v.batchingColor === !1 && i._colorsTexture !== null || i.isInstancedMesh && v.instancing === !1 || !i.isInstancedMesh && v.instancing === !0 || i.isSkinnedMesh && v.skinning === !1 || !i.isSkinnedMesh && v.skinning === !0 || i.isInstancedMesh && v.instancingColor === !0 && i.instanceColor === null || i.isInstancedMesh && v.instancingColor === !1 && i.instanceColor !== null || i.isInstancedMesh && v.instancingMorph === !0 && i.morphTexture === null || i.isInstancedMesh && v.instancingMorph === !1 && i.morphTexture !== null ? b = !0 : v.envMap === l ? r.fog === !0 && v.fog !== a || v.numClippingPlanes !== void 0 && (v.numClippingPlanes !== ri.numPlanes || v.numIntersection !== ri.numIntersection) ? b = !0 : v.vertexAlphas === u && v.vertexTangents === d && v.morphTargets === f && v.morphNormals === p && v.morphColors === m && v.morphTargetsCount === _ && v.numLightProbeGrids === ao(T.state.lightProbeGridArray) ? (v.outputColorSpace !== s || v.toneMapping !== h) && (x = !0) : b = !0 : b = !0 : (b = !0, v.__version = r.version);
 			let S = v.currentProgram;
-			(b === !0 || x === !0) && (S = x === !0 ? Q(r, t, i, s, h) : oo(r, t, i), M && r.isNodeMaterial && M.onUpdateProgram(r, S, v));
-			let w = !1, E = !1, ee = !1, D = S.getUniforms(), O = v.uniforms;
-			if (G.useProgram(S.program) && (ee = E = w = !0), r.id !== I && (I = r.id, E = !0), w || oe !== e) {
-				G.buffers.depth.getReversed() && e.reversedDepth !== !0 && (e._reversedDepth = !0, e.updateProjectionMatrix()), D.setValue(U, "projectionMatrix", e.projectionMatrix), D.setValue(U, "viewMatrix", e.matrixWorldInverse);
-				let t = D.map.cameraPosition;
-				t !== void 0 && t.setValue(U, sn.setFromMatrixPosition(e.matrixWorld)), rr.logarithmicDepthBuffer && D.setValue(U, "logDepthBufFC", 2 / (Math.log(e.far + 1) / Math.LN2)), (r.isMeshPhongMaterial || r.isMeshToonMaterial || r.isMeshLambertMaterial || r.isMeshBasicMaterial || r.isMeshStandardMaterial || r.isShaderMaterial) && D.setValue(U, "isOrthographic", e.isOrthographicCamera === !0), oe !== e && (oe = e, ee = E = !0);
+			(b === !0 || x === !0) && (S = x === !0 ? so(r, t, i, s, h) : oo(r, t, i), M && r.isNodeMaterial && M.onUpdateProgram(r, S, v));
+			let w = !1, E = !1, D = !1, O = S.getUniforms(), k = v.uniforms;
+			if (W.useProgram(S.program) && (D = E = w = !0), r.id !== I && (I = r.id, E = !0), w || oe !== e) {
+				W.buffers.depth.getReversed() && e.reversedDepth !== !0 && (e._reversedDepth = !0, e.updateProjectionMatrix()), O.setValue(U, "projectionMatrix", e.projectionMatrix), O.setValue(U, "viewMatrix", e.matrixWorldInverse);
+				let t = O.map.cameraPosition;
+				t !== void 0 && t.setValue(U, sn.setFromMatrixPosition(e.matrixWorld)), ir.logarithmicDepthBuffer && O.setValue(U, "logDepthBufFC", 2 / (Math.log(e.far + 1) / Math.LN2)), (r.isMeshPhongMaterial || r.isMeshToonMaterial || r.isMeshLambertMaterial || r.isMeshBasicMaterial || r.isMeshStandardMaterial || r.isShaderMaterial) && O.setValue(U, "isOrthographic", e.isOrthographicCamera === !0), oe !== e && (oe = e, D = E = !0);
 			}
-			if (v.needsLights && (y.state.sunShadowMap.length > 0 && D.setValue(U, "sunShadowMap", y.state.sunShadowMap, J), y.state.directionalShadowMap.length > 0 && D.setValue(U, "directionalShadowMap", y.state.directionalShadowMap, J), y.state.spotShadowMap.length > 0 && D.setValue(U, "spotShadowMap", y.state.spotShadowMap, J), y.state.pointShadowMap.length > 0 && D.setValue(U, "pointShadowMap", y.state.pointShadowMap, J)), i.isSkinnedMesh) {
-				D.setOptional(U, i, "bindMatrix"), D.setOptional(U, i, "bindMatrixInverse");
+			if (v.needsLights && (y.state.sunShadowMap.length > 0 && O.setValue(U, "sunShadowMap", y.state.sunShadowMap, q), y.state.directionalShadowMap.length > 0 && O.setValue(U, "directionalShadowMap", y.state.directionalShadowMap, q), y.state.spotShadowMap.length > 0 && O.setValue(U, "spotShadowMap", y.state.spotShadowMap, q), y.state.pointShadowMap.length > 0 && O.setValue(U, "pointShadowMap", y.state.pointShadowMap, q)), i.isSkinnedMesh) {
+				O.setOptional(U, i, "bindMatrix"), O.setOptional(U, i, "bindMatrixInverse");
 				let e = i.skeleton;
-				e && (e.boneTexture === null && e.computeBoneTexture(), D.setValue(U, "boneTexture", e.boneTexture, J));
+				e && (e.boneTexture === null && e.computeBoneTexture(), O.setValue(U, "boneTexture", e.boneTexture, q));
 			}
-			i.isBatchedMesh && (D.setOptional(U, i, "batchingTexture"), D.setValue(U, "batchingTexture", i._matricesTexture, J), D.setOptional(U, i, "batchingIdTexture"), D.setValue(U, "batchingIdTexture", i._indirectTexture, J), D.setOptional(U, i, "batchingColorTexture"), i._colorsTexture !== null && D.setValue(U, "batchingColorTexture", i._colorsTexture, J));
-			let k = n.morphAttributes;
-			if ((k.position !== void 0 || k.normal !== void 0 || k.color !== void 0) && oi.update(i, n, S), (E || v.receiveShadow !== i.receiveShadow) && (v.receiveShadow = i.receiveShadow, D.setValue(U, "receiveShadow", i.receiveShadow)), (r.isMeshStandardMaterial || r.isMeshLambertMaterial || r.isMeshPhongMaterial) && r.envMap === null && t.environment !== null && (O.envMapIntensity.value = t.environmentIntensity), O.dfgLUT !== void 0 && (O.dfgLUT.value = c0()), E) {
-				if (D.setValue(U, "toneMappingExposure", j.toneMappingExposure), v.needsLights && uo(O, ee), a && r.fog === !0 && dr.refreshFogUniforms(O, a), dr.refreshMaterialUniforms(O, r, it, tt, T.state.transmissionRenderTarget[e.id]), v.needsLights && v.numLightProbeGrids > 0) {
+			i.isBatchedMesh && (O.setOptional(U, i, "batchingTexture"), O.setValue(U, "batchingTexture", i._matricesTexture, q), O.setOptional(U, i, "batchingIdTexture"), O.setValue(U, "batchingIdTexture", i._indirectTexture, q), O.setOptional(U, i, "batchingColorTexture"), i._colorsTexture !== null && O.setValue(U, "batchingColorTexture", i._colorsTexture, q));
+			let A = n.morphAttributes;
+			if ((A.position !== void 0 || A.normal !== void 0 || A.color !== void 0) && oi.update(i, n, S), (E || v.receiveShadow !== i.receiveShadow) && (v.receiveShadow = i.receiveShadow, O.setValue(U, "receiveShadow", i.receiveShadow)), (r.isMeshStandardMaterial || r.isMeshLambertMaterial || r.isMeshPhongMaterial) && r.envMap === null && t.environment !== null && (k.envMapIntensity.value = t.environmentIntensity), k.dfgLUT !== void 0 && (k.dfgLUT.value = l0()), E) {
+				if (O.setValue(U, "toneMappingExposure", j.toneMappingExposure), v.needsLights && uo(k, D), a && r.fog === !0 && dr.refreshFogUniforms(k, a), dr.refreshMaterialUniforms(k, r, it, B, T.state.transmissionRenderTarget[e.id]), v.needsLights && v.numLightProbeGrids > 0) {
 					let e = C, t = 0;
 					for (let n of T.state.lightProbeGridArray) n.texture !== null && (e.textures[t] = n.texture, e.min[t] = n.boundingBox.min, e.max[t] = n.boundingBox.max, e.resolution[t] = n.resolution, e.intensity[t] = n.intensity, t++);
 					for (let n in e) e[n].length = t;
-					O.probesSH.value = e.textures, O.probesMin.value = e.min, O.probesMax.value = e.max, O.probesResolution.value = e.resolution, O.probesIntensity.value = e.intensity;
+					k.probesSH.value = e.textures, k.probesMin.value = e.min, k.probesMax.value = e.max, k.probesResolution.value = e.resolution, k.probesIntensity.value = e.intensity;
 				}
-				am.upload(U, so(v), O, J);
+				om.upload(U, Q(v), k, q);
 			}
-			if (r.isShaderMaterial && r.uniformsNeedUpdate === !0 && (am.upload(U, so(v), O, J), r.uniformsNeedUpdate = !1), r.isSpriteMaterial && D.setValue(U, "center", i.center), D.setValue(U, "modelViewMatrix", i.modelViewMatrix), D.setValue(U, "normalMatrix", i.normalMatrix), D.setValue(U, "modelMatrix", i.matrixWorld), r.uniformsGroups !== void 0) {
+			if (r.isShaderMaterial && r.uniformsNeedUpdate === !0 && (om.upload(U, Q(v), k, q), r.uniformsNeedUpdate = !1), r.isSpriteMaterial && O.setValue(U, "center", i.center), O.setValue(U, "modelViewMatrix", i.modelViewMatrix), O.setValue(U, "normalMatrix", i.normalMatrix), O.setValue(U, "modelMatrix", i.matrixWorld), r.uniformsGroups !== void 0) {
 				let e = r.uniformsGroups;
 				for (let t = 0, n = e.length; t < n; t++) {
 					let n = e[t];
@@ -5673,72 +5673,72 @@ var l0 = class {
 			e.ambientLightColor.needsUpdate = t, e.sunLights.needsUpdate = t, e.sunLightShadows.needsUpdate = t, e.directionalLights.needsUpdate = t, e.directionalLightShadows.needsUpdate = t, e.pointLights.needsUpdate = t, e.pointLightShadows.needsUpdate = t, e.spotLights.needsUpdate = t, e.spotLightShadows.needsUpdate = t, e.rectAreaLights.needsUpdate = t, e.hemisphereLights.needsUpdate = t;
 		}
 		this.getActiveCubeFace = function() {
-			return P;
-		}, this.getActiveMipmapLevel = function() {
 			return ae;
+		}, this.getActiveMipmapLevel = function() {
+			return P;
 		}, this.getRenderTarget = function() {
 			return F;
 		}, this.setRenderTargetTextures = function(e, t, n) {
-			let r = q.get(e);
-			r.__autoAllocateDepthBuffer = e.resolveDepthBuffer === !1, r.__autoAllocateDepthBuffer === !1 && (r.__useRenderToTexture = !1), q.get(e.texture).__webglTexture = t, q.get(e.depthTexture).__webglTexture = r.__autoAllocateDepthBuffer ? void 0 : n, r.__hasExternalTextures = !0;
+			let r = K.get(e);
+			r.__autoAllocateDepthBuffer = e.resolveDepthBuffer === !1, r.__autoAllocateDepthBuffer === !1 && (r.__useRenderToTexture = !1), K.get(e.texture).__webglTexture = t, K.get(e.depthTexture).__webglTexture = r.__autoAllocateDepthBuffer ? void 0 : n, r.__hasExternalTextures = !0;
 		}, this.setRenderTargetFramebuffer = function(e, t) {
-			let n = q.get(e);
+			let n = K.get(e);
 			n.__webglFramebuffer = t, n.__useDefaultFramebuffer = t === void 0;
 		}, this.setRenderTarget = function(e, t = 0, n = 0) {
-			F = e, P = t, ae = n;
+			F = e, ae = t, P = n;
 			let r = null, i = !1, a = !1;
 			if (e) {
-				let o = q.get(e);
+				let o = K.get(e);
 				if (o.__useDefaultFramebuffer !== void 0) {
-					G.bindFramebuffer(U.FRAMEBUFFER, o.__webglFramebuffer), z.copy(e.viewport), ce.copy(e.scissor), le = e.scissorTest, G.viewport(z), G.scissor(ce), G.setScissorTest(le), I = -1;
+					W.bindFramebuffer(U.FRAMEBUFFER, o.__webglFramebuffer), z.copy(e.viewport), ce.copy(e.scissor), le = e.scissorTest, W.viewport(z), W.scissor(ce), W.setScissorTest(le), I = -1;
 					return;
 				}
-				if (o.__webglFramebuffer === void 0) J.setupRenderTarget(e);
-				else if (o.__hasExternalTextures) J.rebindTextures(e, q.get(e.texture).__webglTexture, q.get(e.depthTexture).__webglTexture);
+				if (o.__webglFramebuffer === void 0) q.setupRenderTarget(e);
+				else if (o.__hasExternalTextures) q.rebindTextures(e, K.get(e.texture).__webglTexture, K.get(e.depthTexture).__webglTexture);
 				else if (e.depthBuffer) {
 					let t = e.depthTexture;
 					if (o.__boundDepthTexture !== t) {
-						if (t !== null && q.has(t) && (e.width !== t.image.width || e.height !== t.image.height)) throw Error("THREE.WebGLRenderer: Attached DepthTexture is initialized to the incorrect size.");
-						J.setupDepthRenderbuffer(e);
+						if (t !== null && K.has(t) && (e.width !== t.image.width || e.height !== t.image.height)) throw Error("THREE.WebGLRenderer: Attached DepthTexture is initialized to the incorrect size.");
+						q.setupDepthRenderbuffer(e);
 					}
 				}
 				let s = e.texture;
 				(s.isData3DTexture || s.isDataArrayTexture || s.isCompressedArrayTexture) && (a = !0);
-				let c = q.get(e).__webglFramebuffer;
-				e.isWebGLCubeRenderTarget ? (r = Array.isArray(c[t]) ? c[t][n] : c[t], i = !0) : r = e.samples > 0 && J.useMultisampledRTT(e) === !1 ? q.get(e).__webglMultisampledFramebuffer : Array.isArray(c) ? c[n] : c, z.copy(e.viewport), ce.copy(e.scissor), le = e.scissorTest;
+				let c = K.get(e).__webglFramebuffer;
+				e.isWebGLCubeRenderTarget ? (r = Array.isArray(c[t]) ? c[t][n] : c[t], i = !0) : r = e.samples > 0 && q.useMultisampledRTT(e) === !1 ? K.get(e).__webglMultisampledFramebuffer : Array.isArray(c) ? c[n] : c, z.copy(e.viewport), ce.copy(e.scissor), le = e.scissorTest;
 			} else z.copy(ct).multiplyScalar(it).round(), ce.copy(ut).multiplyScalar(it).round(), le = H;
-			if (n !== 0 && (r = ne), G.bindFramebuffer(U.FRAMEBUFFER, r) && G.drawBuffers(e, r), G.viewport(z), G.scissor(ce), G.setScissorTest(le), i) {
-				let r = q.get(e.texture);
+			if (n !== 0 && (r = ne), W.bindFramebuffer(U.FRAMEBUFFER, r) && W.drawBuffers(e, r), W.viewport(z), W.scissor(ce), W.setScissorTest(le), i) {
+				let r = K.get(e.texture);
 				U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_CUBE_MAP_POSITIVE_X + t, r.__webglTexture, n);
 			} else if (a) {
 				let r = t;
 				for (let t = 0; t < e.textures.length; t++) {
-					let i = q.get(e.textures[t]);
+					let i = K.get(e.textures[t]);
 					U.framebufferTextureLayer(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0 + t, i.__webglTexture, n, r);
 				}
 			} else if (e !== null && n !== 0) {
-				let t = q.get(e.texture);
+				let t = K.get(e.texture);
 				U.framebufferTexture2D(U.FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, t.__webglTexture, n);
 			}
 			I = -1;
 		};
-		function as(e) {
-			let t = q.get(e);
-			return (t.__readFormat !== e.format || t.__readType !== e.type) && (t.__readFormat = e.format, t.__readType = e.type, t.__formatReadable = rr.textureFormatReadable(e.format), t.__typeReadable = rr.textureTypeReadable(e.type)), t;
+		function es(e) {
+			let t = K.get(e);
+			return (t.__readFormat !== e.format || t.__readType !== e.type) && (t.__readFormat = e.format, t.__readType = e.type, t.__formatReadable = ir.textureFormatReadable(e.format), t.__typeReadable = ir.textureTypeReadable(e.type)), t;
 		}
 		this.readRenderTargetPixels = function(e, t, n, r, i, a, o, s = 0) {
 			if (!(e && e.isWebGLRenderTarget)) {
 				R("WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");
 				return;
 			}
-			let c = q.get(e).__webglFramebuffer;
+			let c = K.get(e).__webglFramebuffer;
 			if (e.isWebGLCubeRenderTarget && o !== void 0 && (c = c[o]), Array.isArray(c) && (c = c[0]), c) {
-				let o = G.getBoundFramebuffer(U.READ_FRAMEBUFFER);
-				G.bindFramebuffer(U.READ_FRAMEBUFFER, c);
+				let o = W.getBoundFramebuffer(U.READ_FRAMEBUFFER);
+				W.bindFramebuffer(U.READ_FRAMEBUFFER, c);
 				try {
 					let o = e.textures[s], c = o.format, l = o.type;
 					e.textures.length > 1 && U.readBuffer(U.COLOR_ATTACHMENT0 + s);
-					let u = as(o);
+					let u = es(o);
 					if (u.__formatReadable === !1) {
 						R("WebGLRenderer.readRenderTargetPixels: renderTarget is not in RGBA or implementation defined format.");
 						return;
@@ -5749,23 +5749,23 @@ var l0 = class {
 					}
 					t >= 0 && t <= e.width - r && n >= 0 && n <= e.height - i && U.readPixels(t, n, r, i, ui.convert(c), ui.convert(l), a);
 				} finally {
-					G.bindFramebuffer(U.READ_FRAMEBUFFER, o);
+					W.bindFramebuffer(U.READ_FRAMEBUFFER, o);
 				}
 			}
 		}, this.readRenderTargetPixelsAsync = async function(e, t, n, r, i, a, s, c = 0) {
 			if (!(e && e.isWebGLRenderTarget)) throw Error("THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.");
-			let l = q.get(e).__webglFramebuffer;
+			let l = K.get(e).__webglFramebuffer;
 			if (e.isWebGLCubeRenderTarget && s !== void 0 && (l = l[s]), Array.isArray(l) && (l = l[0]), l) {
 				if (t >= 0 && t <= e.width - r && n >= 0 && n <= e.height - i) {
-					let s = G.getBoundFramebuffer(U.READ_FRAMEBUFFER);
-					G.bindFramebuffer(U.READ_FRAMEBUFFER, l);
+					let s = W.getBoundFramebuffer(U.READ_FRAMEBUFFER);
+					W.bindFramebuffer(U.READ_FRAMEBUFFER, l);
 					let u = e.textures[c], d = u.format, f = u.type;
 					e.textures.length > 1 && U.readBuffer(U.COLOR_ATTACHMENT0 + c);
-					let p = as(u);
+					let p = es(u);
 					if (p.__formatReadable === !1) throw Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.");
 					if (p.__typeReadable === !1) throw Error("THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.");
 					let m = U.createBuffer();
-					U.bindBuffer(U.PIXEL_PACK_BUFFER, m), U.bufferData(U.PIXEL_PACK_BUFFER, a.byteLength, U.STREAM_READ), U.readPixels(t, n, r, i, ui.convert(d), ui.convert(f), 0), U.bindBuffer(U.PIXEL_PACK_BUFFER, null), G.bindFramebuffer(U.READ_FRAMEBUFFER, s);
+					U.bindBuffer(U.PIXEL_PACK_BUFFER, m), U.bufferData(U.PIXEL_PACK_BUFFER, a.byteLength, U.STREAM_READ), U.readPixels(t, n, r, i, ui.convert(d), ui.convert(f), 0), U.bindBuffer(U.PIXEL_PACK_BUFFER, null), W.bindFramebuffer(U.READ_FRAMEBUFFER, s);
 					let h = U.fenceSync(U.SYNC_GPU_COMMANDS_COMPLETE, 0);
 					return U.flush(), await o(U, h, 4), U.bindBuffer(U.PIXEL_PACK_BUFFER, m), U.getBufferSubData(U.PIXEL_PACK_BUFFER, 0, a), U.bindBuffer(U.PIXEL_PACK_BUFFER, null), U.deleteBuffer(m), U.deleteSync(h), a;
 				}
@@ -5773,7 +5773,7 @@ var l0 = class {
 			}
 		}, this.copyFramebufferToTexture = function(e, t = null, n = 0) {
 			let r = 2 ** -n, i = Math.floor(e.image.width * r), a = Math.floor(e.image.height * r), o = t === null ? 0 : t.x, s = t === null ? 0 : t.y;
-			J.setTexture2D(e, 0), G.activeTexture(U.TEXTURE0), U.copyTexSubImage2D(U.TEXTURE_2D, n, 0, 0, o, s, i, a), G.unbindTexture();
+			q.setTexture2D(e, 0), W.activeTexture(U.TEXTURE0), U.copyTexSubImage2D(U.TEXTURE_2D, n, 0, 0, o, s, i, a), W.unbindTexture();
 		}, this.copyTextureToTexture = function(e, t, n = null, r = null, i = 0, a = 0) {
 			let o, s, c, l, u, d, f, p, m, h = e.isCompressedTexture ? e.mipmaps[a] : e.image;
 			if (n !== null) o = n.max.x - n.min.x, s = n.max.y - n.min.y, c = n.isBox3 ? n.max.z - n.min.z : 1, l = n.min.x, u = n.min.y, d = n.isBox3 ? n.min.z : 0;
@@ -5783,28 +5783,28 @@ var l0 = class {
 			}
 			r === null ? m = p = f = 0 : (f = r.x, p = r.y, m = r.z);
 			let g = ui.convert(t.format), _ = ui.convert(t.type), v;
-			t.isData3DTexture ? (J.setTexture3D(t, 0), v = U.TEXTURE_3D) : t.isDataArrayTexture || t.isCompressedArrayTexture ? (J.setTexture2DArray(t, 0), v = U.TEXTURE_2D_ARRAY) : (J.setTexture2D(t, 0), v = U.TEXTURE_2D), G.activeTexture(U.TEXTURE0), G.pixelStorei(U.UNPACK_FLIP_Y_WEBGL, t.flipY), G.pixelStorei(U.UNPACK_PREMULTIPLY_ALPHA_WEBGL, t.premultiplyAlpha), G.pixelStorei(U.UNPACK_ALIGNMENT, t.unpackAlignment);
-			let y = G.getParameter(U.UNPACK_ROW_LENGTH), b = G.getParameter(U.UNPACK_IMAGE_HEIGHT), x = G.getParameter(U.UNPACK_SKIP_PIXELS), S = G.getParameter(U.UNPACK_SKIP_ROWS), C = G.getParameter(U.UNPACK_SKIP_IMAGES);
-			G.pixelStorei(U.UNPACK_ROW_LENGTH, h.width), G.pixelStorei(U.UNPACK_IMAGE_HEIGHT, h.height), G.pixelStorei(U.UNPACK_SKIP_PIXELS, l), G.pixelStorei(U.UNPACK_SKIP_ROWS, u), G.pixelStorei(U.UNPACK_SKIP_IMAGES, d);
+			t.isData3DTexture ? (q.setTexture3D(t, 0), v = U.TEXTURE_3D) : t.isDataArrayTexture || t.isCompressedArrayTexture ? (q.setTexture2DArray(t, 0), v = U.TEXTURE_2D_ARRAY) : (q.setTexture2D(t, 0), v = U.TEXTURE_2D), W.activeTexture(U.TEXTURE0), W.pixelStorei(U.UNPACK_FLIP_Y_WEBGL, t.flipY), W.pixelStorei(U.UNPACK_PREMULTIPLY_ALPHA_WEBGL, t.premultiplyAlpha), W.pixelStorei(U.UNPACK_ALIGNMENT, t.unpackAlignment);
+			let y = W.getParameter(U.UNPACK_ROW_LENGTH), b = W.getParameter(U.UNPACK_IMAGE_HEIGHT), x = W.getParameter(U.UNPACK_SKIP_PIXELS), S = W.getParameter(U.UNPACK_SKIP_ROWS), C = W.getParameter(U.UNPACK_SKIP_IMAGES);
+			W.pixelStorei(U.UNPACK_ROW_LENGTH, h.width), W.pixelStorei(U.UNPACK_IMAGE_HEIGHT, h.height), W.pixelStorei(U.UNPACK_SKIP_PIXELS, l), W.pixelStorei(U.UNPACK_SKIP_ROWS, u), W.pixelStorei(U.UNPACK_SKIP_IMAGES, d);
 			let w = e.isDataArrayTexture || e.isData3DTexture, T = t.isDataArrayTexture || t.isData3DTexture;
 			if (e.isDepthTexture) {
-				let n = q.get(e), r = q.get(t), h = q.get(n.__renderTarget), g = q.get(r.__renderTarget);
-				G.bindFramebuffer(U.READ_FRAMEBUFFER, h.__webglFramebuffer), G.bindFramebuffer(U.DRAW_FRAMEBUFFER, g.__webglFramebuffer);
-				for (let n = 0; n < c; n++) w && (U.framebufferTextureLayer(U.READ_FRAMEBUFFER, U.COLOR_ATTACHMENT0, q.get(e).__webglTexture, i, d + n), U.framebufferTextureLayer(U.DRAW_FRAMEBUFFER, U.COLOR_ATTACHMENT0, q.get(t).__webglTexture, a, m + n)), U.blitFramebuffer(l, u, l + o, u + s, f, p, f + o, p + s, U.DEPTH_BUFFER_BIT, U.NEAREST);
-				G.bindFramebuffer(U.READ_FRAMEBUFFER, null), G.bindFramebuffer(U.DRAW_FRAMEBUFFER, null);
-			} else if (i !== 0 || e.isRenderTargetTexture || q.has(e)) {
-				let n = q.get(e), r = q.get(t);
-				G.bindFramebuffer(U.READ_FRAMEBUFFER, re), G.bindFramebuffer(U.DRAW_FRAMEBUFFER, ie);
+				let n = K.get(e), r = K.get(t), h = K.get(n.__renderTarget), g = K.get(r.__renderTarget);
+				W.bindFramebuffer(U.READ_FRAMEBUFFER, h.__webglFramebuffer), W.bindFramebuffer(U.DRAW_FRAMEBUFFER, g.__webglFramebuffer);
+				for (let n = 0; n < c; n++) w && (U.framebufferTextureLayer(U.READ_FRAMEBUFFER, U.COLOR_ATTACHMENT0, K.get(e).__webglTexture, i, d + n), U.framebufferTextureLayer(U.DRAW_FRAMEBUFFER, U.COLOR_ATTACHMENT0, K.get(t).__webglTexture, a, m + n)), U.blitFramebuffer(l, u, l + o, u + s, f, p, f + o, p + s, U.DEPTH_BUFFER_BIT, U.NEAREST);
+				W.bindFramebuffer(U.READ_FRAMEBUFFER, null), W.bindFramebuffer(U.DRAW_FRAMEBUFFER, null);
+			} else if (i !== 0 || e.isRenderTargetTexture || K.has(e)) {
+				let n = K.get(e), r = K.get(t);
+				W.bindFramebuffer(U.READ_FRAMEBUFFER, re), W.bindFramebuffer(U.DRAW_FRAMEBUFFER, ie);
 				for (let e = 0; e < c; e++) w ? U.framebufferTextureLayer(U.READ_FRAMEBUFFER, U.COLOR_ATTACHMENT0, n.__webglTexture, i, d + e) : U.framebufferTexture2D(U.READ_FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, n.__webglTexture, i), T ? U.framebufferTextureLayer(U.DRAW_FRAMEBUFFER, U.COLOR_ATTACHMENT0, r.__webglTexture, a, m + e) : U.framebufferTexture2D(U.DRAW_FRAMEBUFFER, U.COLOR_ATTACHMENT0, U.TEXTURE_2D, r.__webglTexture, a), i === 0 ? T ? U.copyTexSubImage3D(v, a, f, p, m + e, l, u, o, s) : U.copyTexSubImage2D(v, a, f, p, l, u, o, s) : U.blitFramebuffer(l, u, l + o, u + s, f, p, f + o, p + s, U.COLOR_BUFFER_BIT, U.NEAREST);
-				G.bindFramebuffer(U.READ_FRAMEBUFFER, null), G.bindFramebuffer(U.DRAW_FRAMEBUFFER, null);
+				W.bindFramebuffer(U.READ_FRAMEBUFFER, null), W.bindFramebuffer(U.DRAW_FRAMEBUFFER, null);
 			} else T ? e.isDataTexture || e.isData3DTexture ? U.texSubImage3D(v, a, f, p, m, o, s, c, g, _, h.data) : t.isCompressedArrayTexture ? U.compressedTexSubImage3D(v, a, f, p, m, h.width, h.height, c, g, h.data) : U.texSubImage3D(v, a, f, p, m, o, s, c, g, _, h) : e.isDataTexture ? U.texSubImage2D(U.TEXTURE_2D, a, f, p, o, s, g, _, h.data) : e.isCompressedTexture ? U.compressedTexSubImage2D(U.TEXTURE_2D, a, f, p, h.width, h.height, g, h.data) : U.texSubImage2D(U.TEXTURE_2D, a, f, p, o, s, g, _, h);
-			G.pixelStorei(U.UNPACK_ROW_LENGTH, y), G.pixelStorei(U.UNPACK_IMAGE_HEIGHT, b), G.pixelStorei(U.UNPACK_SKIP_PIXELS, x), G.pixelStorei(U.UNPACK_SKIP_ROWS, S), G.pixelStorei(U.UNPACK_SKIP_IMAGES, C), a === 0 && t.generateMipmaps === !0 && t.mipmapsAutoUpdate === !0 && U.generateMipmap(v), G.unbindTexture();
+			W.pixelStorei(U.UNPACK_ROW_LENGTH, y), W.pixelStorei(U.UNPACK_IMAGE_HEIGHT, b), W.pixelStorei(U.UNPACK_SKIP_PIXELS, x), W.pixelStorei(U.UNPACK_SKIP_ROWS, S), W.pixelStorei(U.UNPACK_SKIP_IMAGES, C), a === 0 && t.generateMipmaps === !0 && t.mipmapsAutoUpdate === !0 && U.generateMipmap(v), W.unbindTexture();
 		}, this.initRenderTarget = function(e) {
-			q.get(e).__webglFramebuffer === void 0 && J.setupRenderTarget(e);
+			K.get(e).__webglFramebuffer === void 0 && q.setupRenderTarget(e);
 		}, this.initTexture = function(e) {
-			e.isCubeTexture ? J.setTextureCube(e, 0) : e.isData3DTexture ? J.setTexture3D(e, 0) : e.isDataArrayTexture || e.isCompressedArrayTexture ? J.setTexture2DArray(e, 0) : J.setTexture2D(e, 0), G.unbindTexture();
+			e.isCubeTexture ? q.setTextureCube(e, 0) : e.isData3DTexture ? q.setTexture3D(e, 0) : e.isDataArrayTexture || e.isCompressedArrayTexture ? q.setTexture2DArray(e, 0) : q.setTexture2D(e, 0), W.unbindTexture();
 		}, this.resetState = function() {
-			P = 0, ae = 0, F = null, G.reset(), di.reset();
+			ae = 0, P = 0, F = null, W.reset(), di.reset();
 		}, typeof __THREE_DEVTOOLS__ < "u" && __THREE_DEVTOOLS__.dispatchEvent(new CustomEvent("observe", { detail: this }));
 	}
 	get coordinateSystem() {
@@ -5818,7 +5818,7 @@ var l0 = class {
 		let t = this.getContext();
 		t.drawingBufferColorSpace = L._getDrawingBufferColorSpace(e), t.unpackColorSpace = L._getUnpackColorSpace();
 	}
-}, u0 = { type: "change" }, d0 = { type: "start" }, ev = { type: "end" }, tv = new ur(), nv = new nn(), rv = Math.cos(70 * un.DEG2RAD), iv = new K(), av = 2 * Math.PI, $ = {
+}, d0 = { type: "change" }, ev = { type: "start" }, tv = { type: "end" }, nv = new ur(), rv = new nn(), iv = Math.cos(70 * un.DEG2RAD), av = new G(), ov = 2 * Math.PI, $ = {
 	NONE: -1,
 	ROTATE: 0,
 	DOLLY: 1,
@@ -5827,9 +5827,9 @@ var l0 = class {
 	TOUCH_PAN: 4,
 	TOUCH_DOLLY_PAN: 5,
 	TOUCH_DOLLY_ROTATE: 6
-}, ov = 1e-6, sv = class extends or {
+}, sv = 1e-6, cv = class extends sr {
 	constructor(e, t = null) {
-		super(e, t), this.state = $.NONE, this.target = new K(), this.cursor = new K(), this.minDistance = 0, this.maxDistance = 1e400, this.minZoom = 0, this.maxZoom = 1e400, this.minTargetRadius = 0, this.maxTargetRadius = 1e400, this.minPolarAngle = 0, this.maxPolarAngle = Math.PI, this.minAzimuthAngle = -1e400, this.maxAzimuthAngle = 1e400, this.enableDamping = !1, this.dampingFactor = .05, this.enableZoom = !0, this.zoomSpeed = 1, this.enableRotate = !0, this.rotateSpeed = 1, this.keyRotateSpeed = 1, this.enablePan = !0, this.panSpeed = 1, this.screenSpacePanning = !0, this.keyPanSpeed = 7, this.zoomToCursor = !1, this.autoRotate = !1, this.autoRotateSpeed = 2, this.keys = {
+		super(e, t), this.state = $.NONE, this.target = new G(), this.cursor = new G(), this.minDistance = 0, this.maxDistance = 1e400, this.minZoom = 0, this.maxZoom = 1e400, this.minTargetRadius = 0, this.maxTargetRadius = 1e400, this.minPolarAngle = 0, this.maxPolarAngle = Math.PI, this.minAzimuthAngle = -1e400, this.maxAzimuthAngle = 1e400, this.enableDamping = !1, this.dampingFactor = .05, this.enableZoom = !0, this.zoomSpeed = 1, this.enableRotate = !0, this.rotateSpeed = 1, this.keyRotateSpeed = 1, this.enablePan = !0, this.panSpeed = 1, this.screenSpacePanning = !0, this.keyPanSpeed = 7, this.zoomToCursor = !1, this.autoRotate = !1, this.autoRotateSpeed = 2, this.keys = {
 			LEFT: "ArrowLeft",
 			UP: "ArrowUp",
 			RIGHT: "ArrowRight",
@@ -5841,7 +5841,7 @@ var l0 = class {
 		}, this.touches = {
 			ONE: _.ROTATE,
 			TWO: _.DOLLY_PAN
-		}, this.target0 = this.target.clone(), this.position0 = this.object.position.clone(), this.zoom0 = this.object.zoom, this._cursorStyle = "", this._domElementKeyEvents = null, this._lastPosition = new K(), this._lastQuaternion = new b(), this._lastTargetPosition = new K(), this._quat = new b().setFromUnitVectors(e.up, new K(0, 1, 0)), this._quatInverse = this._quat.clone().invert(), this._spherical = new P(), this._sphericalDelta = new P(), this._scale = 1, this._panOffset = new K(), this._rotateStart = new U(), this._rotateEnd = new U(), this._rotateDelta = new U(), this._panStart = new U(), this._panEnd = new U(), this._panDelta = new U(), this._dollyStart = new U(), this._dollyEnd = new U(), this._dollyDelta = new U(), this._dollyDirection = new K(), this._mouse = new U(), this._performCursorZoom = !1, this._pointers = [], this._pointerPositions = {}, this._controlActive = !1, this._onPointerMove = lv.bind(this), this._onPointerDown = cv.bind(this), this._onPointerUp = uv.bind(this), this._onContextMenu = ay.bind(this), this._onMouseWheel = ty.bind(this), this._onKeyDown = ny.bind(this), this._onTouchStart = ry.bind(this), this._onTouchMove = iy.bind(this), this._onMouseDown = dv.bind(this), this._onMouseMove = ey.bind(this), this._interceptControlDown = oy.bind(this), this._interceptControlUp = sy.bind(this), this.domElement !== null && this.connect(this.domElement), this.update();
+		}, this.target0 = this.target.clone(), this.position0 = this.object.position.clone(), this.zoom0 = this.object.zoom, this._cursorStyle = "", this._domElementKeyEvents = null, this._lastPosition = new G(), this._lastQuaternion = new b(), this._lastTargetPosition = new G(), this._quat = new b().setFromUnitVectors(e.up, new G(0, 1, 0)), this._quatInverse = this._quat.clone().invert(), this._spherical = new ae(), this._sphericalDelta = new ae(), this._scale = 1, this._panOffset = new G(), this._rotateStart = new U(), this._rotateEnd = new U(), this._rotateDelta = new U(), this._panStart = new U(), this._panEnd = new U(), this._panDelta = new U(), this._dollyStart = new U(), this._dollyEnd = new U(), this._dollyDelta = new U(), this._dollyDirection = new G(), this._mouse = new U(), this._performCursorZoom = !1, this._pointers = [], this._pointerPositions = {}, this._controlActive = !1, this._onPointerMove = uv.bind(this), this._onPointerDown = lv.bind(this), this._onPointerUp = dv.bind(this), this._onContextMenu = oy.bind(this), this._onMouseWheel = ny.bind(this), this._onKeyDown = ry.bind(this), this._onTouchStart = iy.bind(this), this._onTouchMove = ay.bind(this), this._onMouseDown = ey.bind(this), this._onMouseMove = ty.bind(this), this._interceptControlDown = sy.bind(this), this._interceptControlUp = cy.bind(this), this.domElement !== null && this.connect(this.domElement), this.update();
 	}
 	set cursorStyle(e) {
 		this._cursorStyle = e, e === "grab" ? this.domElement.style.cursor = "grab" : this.domElement.style.cursor = "";
@@ -5880,7 +5880,7 @@ var l0 = class {
 		this.target0.copy(this.target), this.position0.copy(this.object.position), this.zoom0 = this.object.zoom;
 	}
 	reset() {
-		this.target.copy(this.target0), this.object.position.copy(this.position0), this.object.zoom = this.zoom0, this._sphericalDelta.set(0, 0, 0), this._panOffset.set(0, 0, 0), this.object.updateProjectionMatrix(), this.dispatchEvent(u0), this.update(), this.state = $.NONE;
+		this.target.copy(this.target0), this.object.position.copy(this.position0), this.object.zoom = this.zoom0, this._sphericalDelta.set(0, 0, 0), this._panOffset.set(0, 0, 0), this.object.updateProjectionMatrix(), this.dispatchEvent(d0), this.update(), this.state = $.NONE;
 	}
 	pan(e, t) {
 		this._pan(e, t), this.update();
@@ -5899,39 +5899,39 @@ var l0 = class {
 	}
 	update(e = null) {
 		let t = this.object.position;
-		iv.copy(t).sub(this.target), iv.applyQuaternion(this._quat), this._spherical.setFromVector3(iv), this.autoRotate && this.state === $.NONE && this._rotateLeft(this._getAutoRotationAngle(e)), this.enableDamping ? (this._spherical.theta += this._sphericalDelta.theta * this.dampingFactor, this._spherical.phi += this._sphericalDelta.phi * this.dampingFactor) : (this._spherical.theta += this._sphericalDelta.theta, this._spherical.phi += this._sphericalDelta.phi);
+		av.copy(t).sub(this.target), av.applyQuaternion(this._quat), this._spherical.setFromVector3(av), this.autoRotate && this.state === $.NONE && this._rotateLeft(this._getAutoRotationAngle(e)), this.enableDamping ? (this._spherical.theta += this._sphericalDelta.theta * this.dampingFactor, this._spherical.phi += this._sphericalDelta.phi * this.dampingFactor) : (this._spherical.theta += this._sphericalDelta.theta, this._spherical.phi += this._sphericalDelta.phi);
 		let n = this.minAzimuthAngle, r = this.maxAzimuthAngle;
-		isFinite(n) && isFinite(r) && (n < -Math.PI ? n += av : n > Math.PI && (n -= av), r < -Math.PI ? r += av : r > Math.PI && (r -= av), n <= r ? this._spherical.theta = Math.max(n, Math.min(r, this._spherical.theta)) : this._spherical.theta = this._spherical.theta > (n + r) / 2 ? Math.max(n, this._spherical.theta) : Math.min(r, this._spherical.theta)), this._spherical.phi = Math.max(this.minPolarAngle, Math.min(this.maxPolarAngle, this._spherical.phi)), this._spherical.makeSafe(), this.enableDamping === !0 ? this.target.addScaledVector(this._panOffset, this.dampingFactor) : this.target.add(this._panOffset), this.target.sub(this.cursor), this.target.clampLength(this.minTargetRadius, this.maxTargetRadius), this.target.add(this.cursor);
+		isFinite(n) && isFinite(r) && (n < -Math.PI ? n += ov : n > Math.PI && (n -= ov), r < -Math.PI ? r += ov : r > Math.PI && (r -= ov), n <= r ? this._spherical.theta = Math.max(n, Math.min(r, this._spherical.theta)) : this._spherical.theta = this._spherical.theta > (n + r) / 2 ? Math.max(n, this._spherical.theta) : Math.min(r, this._spherical.theta)), this._spherical.phi = Math.max(this.minPolarAngle, Math.min(this.maxPolarAngle, this._spherical.phi)), this._spherical.makeSafe(), this.enableDamping === !0 ? this.target.addScaledVector(this._panOffset, this.dampingFactor) : this.target.add(this._panOffset), this.target.sub(this.cursor), this.target.clampLength(this.minTargetRadius, this.maxTargetRadius), this.target.add(this.cursor);
 		let i = !1;
 		if (this.zoomToCursor && this._performCursorZoom || this.object.isOrthographicCamera) this._spherical.radius = this._clampDistance(this._spherical.radius);
 		else {
 			let e = this._spherical.radius;
 			this._spherical.radius = this._clampDistance(this._spherical.radius * this._scale), i = e != this._spherical.radius;
 		}
-		if (iv.setFromSpherical(this._spherical), iv.applyQuaternion(this._quatInverse), t.copy(this.target).add(iv), this.object.lookAt(this.target), this.enableDamping === !0 ? (this._sphericalDelta.theta *= 1 - this.dampingFactor, this._sphericalDelta.phi *= 1 - this.dampingFactor, this._panOffset.multiplyScalar(1 - this.dampingFactor)) : (this._sphericalDelta.set(0, 0, 0), this._panOffset.set(0, 0, 0)), this.zoomToCursor && this._performCursorZoom) {
+		if (av.setFromSpherical(this._spherical), av.applyQuaternion(this._quatInverse), t.copy(this.target).add(av), this.object.lookAt(this.target), this.enableDamping === !0 ? (this._sphericalDelta.theta *= 1 - this.dampingFactor, this._sphericalDelta.phi *= 1 - this.dampingFactor, this._panOffset.multiplyScalar(1 - this.dampingFactor)) : (this._sphericalDelta.set(0, 0, 0), this._panOffset.set(0, 0, 0)), this.zoomToCursor && this._performCursorZoom) {
 			let e = null;
 			if (this.object.isPerspectiveCamera) {
-				let t = iv.length();
+				let t = av.length();
 				e = this._clampDistance(t * this._scale);
 				let n = t - e;
 				this.object.position.addScaledVector(this._dollyDirection, n), this.object.updateMatrixWorld(), i = !!n;
 			} else if (this.object.isOrthographicCamera) {
-				let t = new K(this._mouse.x, this._mouse.y, 0);
+				let t = new G(this._mouse.x, this._mouse.y, 0);
 				t.unproject(this.object);
 				let n = this.object.zoom;
 				this.object.zoom = Math.max(this.minZoom, Math.min(this.maxZoom, this.object.zoom / this._scale)), this.object.updateProjectionMatrix(), i = n !== this.object.zoom;
-				let r = new K(this._mouse.x, this._mouse.y, 0);
-				r.unproject(this.object), this.object.position.sub(r).add(t), this.object.updateMatrixWorld(), e = iv.length();
+				let r = new G(this._mouse.x, this._mouse.y, 0);
+				r.unproject(this.object), this.object.position.sub(r).add(t), this.object.updateMatrixWorld(), e = av.length();
 			} else console.warn("WARNING: OrbitControls.js encountered an unknown camera type - zoom to cursor disabled."), this.zoomToCursor = !1;
-			e !== null && (this.screenSpacePanning ? this.target.set(0, 0, -1).transformDirection(this.object.matrix).multiplyScalar(e).add(this.object.position) : (tv.origin.copy(this.object.position), tv.direction.set(0, 0, -1).transformDirection(this.object.matrix), Math.abs(this.object.up.dot(tv.direction)) < rv ? this.object.lookAt(this.target) : (nv.setFromNormalAndCoplanarPoint(this.object.up, this.target), tv.intersectPlane(nv, this.target))));
+			e !== null && (this.screenSpacePanning ? this.target.set(0, 0, -1).transformDirection(this.object.matrix).multiplyScalar(e).add(this.object.position) : (nv.origin.copy(this.object.position), nv.direction.set(0, 0, -1).transformDirection(this.object.matrix), Math.abs(this.object.up.dot(nv.direction)) < iv ? this.object.lookAt(this.target) : (rv.setFromNormalAndCoplanarPoint(this.object.up, this.target), nv.intersectPlane(rv, this.target))));
 		} else if (this.object.isOrthographicCamera) {
 			let e = this.object.zoom;
 			this.object.zoom = Math.max(this.minZoom, Math.min(this.maxZoom, this.object.zoom / this._scale)), e !== this.object.zoom && (this.object.updateProjectionMatrix(), i = !0);
 		}
-		return this._scale = 1, this._performCursorZoom = !1, i || this._lastPosition.distanceToSquared(this.object.position) > ov || 8 * (1 - this._lastQuaternion.dot(this.object.quaternion)) > ov || this._lastTargetPosition.distanceToSquared(this.target) > ov ? (this.dispatchEvent(u0), this._lastPosition.copy(this.object.position), this._lastQuaternion.copy(this.object.quaternion), this._lastTargetPosition.copy(this.target), !0) : !1;
+		return this._scale = 1, this._performCursorZoom = !1, i || this._lastPosition.distanceToSquared(this.object.position) > sv || 8 * (1 - this._lastQuaternion.dot(this.object.quaternion)) > sv || this._lastTargetPosition.distanceToSquared(this.target) > sv ? (this.dispatchEvent(d0), this._lastPosition.copy(this.object.position), this._lastQuaternion.copy(this.object.quaternion), this._lastTargetPosition.copy(this.target), !0) : !1;
 	}
 	_getAutoRotationAngle(e) {
-		return e === null ? av / 60 / 60 * this.autoRotateSpeed : av / 60 * this.autoRotateSpeed * e;
+		return e === null ? ov / 60 / 60 * this.autoRotateSpeed : ov / 60 * this.autoRotateSpeed * e;
 	}
 	_getZoomScale(e) {
 		let t = Math.abs(e * .01);
@@ -5944,17 +5944,17 @@ var l0 = class {
 		this._sphericalDelta.phi -= e;
 	}
 	_panLeft(e, t) {
-		iv.setFromMatrixColumn(t, 0), iv.multiplyScalar(-e), this._panOffset.add(iv);
+		av.setFromMatrixColumn(t, 0), av.multiplyScalar(-e), this._panOffset.add(av);
 	}
 	_panUp(e, t) {
-		this.screenSpacePanning === !0 ? iv.setFromMatrixColumn(t, 1) : (iv.setFromMatrixColumn(t, 0), iv.crossVectors(this.object.up, iv)), iv.multiplyScalar(e), this._panOffset.add(iv);
+		this.screenSpacePanning === !0 ? av.setFromMatrixColumn(t, 1) : (av.setFromMatrixColumn(t, 0), av.crossVectors(this.object.up, av)), av.multiplyScalar(e), this._panOffset.add(av);
 	}
 	_pan(e, t) {
 		let n = this.domElement;
 		if (this.object.isPerspectiveCamera) {
 			let r = this.object.position;
-			iv.copy(r).sub(this.target);
-			let i = iv.length();
+			av.copy(r).sub(this.target);
+			let i = av.length();
 			i *= Math.tan(this.object.fov / 2 * Math.PI / 180), this._panLeft(2 * e * i / n.clientHeight, this.object.matrix), this._panUp(2 * t * i / n.clientHeight, this.object.matrix);
 		} else this.object.isOrthographicCamera ? (this._panLeft(e * (this.object.right - this.object.left) / this.object.zoom / n.clientWidth, this.object.matrix), this._panUp(t * (this.object.top - this.object.bottom) / this.object.zoom / n.clientHeight, this.object.matrix)) : (console.warn("WARNING: OrbitControls.js encountered an unknown camera type - pan disabled."), this.enablePan = !1);
 	}
@@ -5985,7 +5985,7 @@ var l0 = class {
 	_handleMouseMoveRotate(e) {
 		this._rotateEnd.set(e.clientX, e.clientY), this._rotateDelta.subVectors(this._rotateEnd, this._rotateStart).multiplyScalar(this.rotateSpeed);
 		let t = this.domElement;
-		this._rotateLeft(av * this._rotateDelta.x / t.clientHeight), this._rotateUp(av * this._rotateDelta.y / t.clientHeight), this._rotateStart.copy(this._rotateEnd), this.update();
+		this._rotateLeft(ov * this._rotateDelta.x / t.clientHeight), this._rotateUp(ov * this._rotateDelta.y / t.clientHeight), this._rotateStart.copy(this._rotateEnd), this.update();
 	}
 	_handleMouseMoveDolly(e) {
 		this._dollyEnd.set(e.clientX, e.clientY), this._dollyDelta.subVectors(this._dollyEnd, this._dollyStart), this._dollyDelta.y > 0 ? this._dollyOut(this._getZoomScale(this._dollyDelta.y)) : this._dollyDelta.y < 0 && this._dollyIn(this._getZoomScale(this._dollyDelta.y)), this._dollyStart.copy(this._dollyEnd), this.zoomToCursor && (this._performCursorZoom = !0, this._dollyDirection.set(this._mouse.x, this._mouse.y, 1).unproject(this.object).sub(this.object.position).normalize()), this.update();
@@ -6000,15 +6000,15 @@ var l0 = class {
 		let t = !1;
 		switch (e.code) {
 			case this.keys.UP:
-				e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateUp(av * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(0, this.keyPanSpeed), t = !0;
+				e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateUp(ov * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(0, this.keyPanSpeed), t = !0;
 				break;
 			case this.keys.BOTTOM:
-				e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateUp(-av * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(0, -this.keyPanSpeed), t = !0;
+				e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateUp(-ov * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(0, -this.keyPanSpeed), t = !0;
 				break;
 			case this.keys.LEFT:
-				e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateLeft(av * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(this.keyPanSpeed, 0), t = !0;
+				e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateLeft(ov * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(this.keyPanSpeed, 0), t = !0;
 				break;
-			case this.keys.RIGHT: e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateLeft(-av * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(-this.keyPanSpeed, 0), t = !0;
+			case this.keys.RIGHT: e.ctrlKey || e.metaKey || e.shiftKey ? this.enableRotate && this._rotateLeft(-ov * this.keyRotateSpeed / this.domElement.clientHeight) : this.enablePan && this._pan(-this.keyPanSpeed, 0), t = !0;
 		}
 		t && (e.preventDefault(), this.update());
 	}
@@ -6044,7 +6044,7 @@ var l0 = class {
 		}
 		this._rotateDelta.subVectors(this._rotateEnd, this._rotateStart).multiplyScalar(this.rotateSpeed);
 		let t = this.domElement;
-		this._rotateLeft(av * this._rotateDelta.x / t.clientHeight), this._rotateUp(av * this._rotateDelta.y / t.clientHeight), this._rotateStart.copy(this._rotateEnd);
+		this._rotateLeft(ov * this._rotateDelta.x / t.clientHeight), this._rotateUp(ov * this._rotateDelta.y / t.clientHeight), this._rotateStart.copy(this._rotateEnd);
 	}
 	_handleTouchMovePan(e) {
 		if (this._pointers.length === 1) this._panEnd.set(e.pageX, e.pageY);
@@ -6103,16 +6103,16 @@ var l0 = class {
 		return e.ctrlKey && !this._controlActive && (n.deltaY *= 10), n;
 	}
 };
-function cv(e) {
+function lv(e) {
 	this.enabled !== !1 && (this._pointers.length === 0 && (this.domElement.setPointerCapture(e.pointerId), this.domElement.ownerDocument.addEventListener("pointermove", this._onPointerMove), this.domElement.ownerDocument.addEventListener("pointerup", this._onPointerUp)), this._isTrackingPointer(e) || (this._addPointer(e), e.pointerType === "touch" ? this._onTouchStart(e) : this._onMouseDown(e), this._cursorStyle === "grab" && (this.domElement.style.cursor = "grabbing")));
 }
-function lv(e) {
+function uv(e) {
 	this.enabled !== !1 && (e.pointerType === "touch" ? this._onTouchMove(e) : this._onMouseMove(e));
 }
-function uv(e) {
+function dv(e) {
 	switch (this._removePointer(e), this._pointers.length) {
 		case 0:
-			this.domElement.releasePointerCapture(e.pointerId), this.domElement.ownerDocument.removeEventListener("pointermove", this._onPointerMove), this.domElement.ownerDocument.removeEventListener("pointerup", this._onPointerUp), this.dispatchEvent(ev), this.state = $.NONE, this._cursorStyle === "grab" && (this.domElement.style.cursor = "grab");
+			this.domElement.releasePointerCapture(e.pointerId), this.domElement.ownerDocument.removeEventListener("pointermove", this._onPointerMove), this.domElement.ownerDocument.removeEventListener("pointerup", this._onPointerUp), this.dispatchEvent(tv), this.state = $.NONE, this._cursorStyle === "grab" && (this.domElement.style.cursor = "grab");
 			break;
 		case 1:
 			let t = this._pointers[0], n = this._pointerPositions[t];
@@ -6123,7 +6123,7 @@ function uv(e) {
 			});
 	}
 }
-function dv(e) {
+function ey(e) {
 	let t;
 	switch (e.button) {
 		case 0:
@@ -6162,9 +6162,9 @@ function dv(e) {
 			break;
 		default: this.state = $.NONE;
 	}
-	this.state !== $.NONE && this.dispatchEvent(d0);
+	this.state !== $.NONE && this.dispatchEvent(ev);
 }
-function ey(e) {
+function ty(e) {
 	switch (this.state) {
 		case $.ROTATE:
 			if (this.enableRotate === !1) return;
@@ -6179,13 +6179,13 @@ function ey(e) {
 			this._handleMouseMovePan(e);
 	}
 }
-function ty(e) {
-	this.enabled !== !1 && this.enableZoom !== !1 && this.state === $.NONE && (e.preventDefault(), this.dispatchEvent(d0), this._handleMouseWheel(this._customWheelEvent(e)), this.dispatchEvent(ev));
-}
 function ny(e) {
-	this.enabled !== !1 && this._handleKeyDown(e);
+	this.enabled !== !1 && this.enableZoom !== !1 && this.state === $.NONE && (e.preventDefault(), this.dispatchEvent(ev), this._handleMouseWheel(this._customWheelEvent(e)), this.dispatchEvent(tv));
 }
 function ry(e) {
+	this.enabled !== !1 && this._handleKeyDown(e);
+}
+function iy(e) {
 	switch (this._trackPointer(e), this._pointers.length) {
 		case 1:
 			switch (this.touches.ONE) {
@@ -6221,9 +6221,9 @@ function ry(e) {
 			break;
 		default: this.state = $.NONE;
 	}
-	this.state !== $.NONE && this.dispatchEvent(d0);
+	this.state !== $.NONE && this.dispatchEvent(ev);
 }
-function iy(e) {
+function ay(e) {
 	switch (this._trackPointer(e), this.state) {
 		case $.TOUCH_ROTATE:
 			if (this.enableRotate === !1) return;
@@ -6244,23 +6244,23 @@ function iy(e) {
 		default: this.state = $.NONE;
 	}
 }
-function ay(e) {
+function oy(e) {
 	this.enabled !== !1 && e.preventDefault();
 }
-function oy(e) {
+function sy(e) {
 	e.key === "Control" && (this._controlActive = !0, this.domElement.ownerDocument.addEventListener("keyup", this._interceptControlUp, {
 		passive: !0,
 		capture: !0
 	}));
 }
-function sy(e) {
+function cy(e) {
 	e.key === "Control" && (this._controlActive = !1, this.domElement.ownerDocument.removeEventListener("keyup", this._interceptControlUp, {
 		passive: !0,
 		capture: !0
 	}));
 }
 // node_modules/three/examples/jsm/postprocessing/Pass.js
-var cy = new on(-1, 1, 1, -1, 0, 1), ly = new class extends at {
+var ly = new on(-1, 1, 1, -1, 0, 1), uy = new class extends at {
 	constructor() {
 		super(), this.setAttribute("position", new m([
 			-1,
@@ -6281,15 +6281,15 @@ var cy = new on(-1, 1, 1, -1, 0, 1), ly = new class extends at {
 			0
 		], 2));
 	}
-}(), uy = class {
+}(), dy = class {
 	constructor(e) {
-		this._mesh = new z(ly, e);
+		this._mesh = new z(uy, e);
 	}
 	dispose() {
 		this._mesh.geometry.dispose();
 	}
 	render(e) {
-		e.render(this._mesh, cy);
+		e.render(this._mesh, ly);
 	}
 	get material() {
 		return this._mesh.material;
@@ -6297,7 +6297,7 @@ var cy = new on(-1, 1, 1, -1, 0, 1), ly = new class extends at {
 	set material(e) {
 		this._mesh.material = e;
 	}
-}, dy = [
+}, e2 = [
 	{
 		name: "Candy White",
 		color: [
@@ -6370,46 +6370,46 @@ var cy = new on(-1, 1, 1, -1, 0, 1), ly = new class extends at {
 		],
 		metal: .05
 	}
-], e2 = new K(6.15, 1.22, 5.5), t2 = 1.16, n2 = (e, t) => 2 * Math.atan(Math.tan(e * Math.PI / 360) * t / Math.min(t2, t)) * 180 / Math.PI, r2 = (e, t, n) => new K(e, t, n), i2 = .05, a2 = {
-	outside: { look: r2(0, .5, 0) },
+], t2 = new G(6.15, 1.22, 5.5), n2 = 1.16, r2 = (e, t) => 2 * Math.atan(Math.tan(e * Math.PI / 360) * t / Math.min(n2, t)) * 180 / Math.PI, i2 = (e, t, n) => new G(e, t, n), a2 = .05, o2 = {
+	outside: { look: i2(0, .5, 0) },
 	driver: {
-		eye: r2(-.29, 1.226, .365),
-		look: r2(1.1, .985, .272),
-		door: r2(-.1, 1.36, 2.55),
+		eye: i2(-.29, 1.226, .365),
+		look: i2(1.1, .985, .272),
+		door: i2(-.1, 1.36, 2.55),
 		via: "DoorFR",
 		inside: !0,
 		wide: 60
 	},
 	rear: {
-		eye: r2(-1.08, 1.17, .02),
-		look: r2(.62, .93, .02),
-		door: r2(-1.05, 1.36, 2.55),
+		eye: i2(-1.08, 1.17, .02),
+		look: i2(.62, .93, .02),
+		door: i2(-1.05, 1.36, 2.55),
 		via: "DoorRR",
 		inside: !0,
 		wide: 62
 	},
 	engine: {
-		eye: r2(3.06, 2.08, 1.06),
-		look: r2(1.36, .8, 0),
+		eye: i2(3.06, 2.08, 1.06),
+		look: i2(1.36, .8, 0),
 		keep: "Bonnet",
 		wide: 42
 	},
 	boot: {
-		eye: r2(-4.42, 1.72, 1.24),
-		look: r2(-1.86, .8, 0),
+		eye: i2(-4.42, 1.72, 1.24),
+		look: i2(-1.86, .8, 0),
 		keep: "Boot",
 		wide: 40
 	}
 };
-function o2(e, t, { calm: n, open: r, touched: i }) {
-	let a = null, o = "outside", s = null, c = a2.outside.look.clone(), l = r2(0, 0, 0), u = (e) => {
-		let t = e.clone().sub(a2.outside.look), n = t.length();
+function s2(e, t, { calm: n, open: r, touched: i }) {
+	let a = null, o = "outside", s = null, c = o2.outside.look.clone(), l = i2(0, 0, 0), u = (e) => {
+		let t = e.clone().sub(o2.outside.look), n = t.length();
 		return [
 			Math.atan2(t.x, t.z),
 			Math.asin(t.y / n),
 			n
 		];
-	}, d = ([e, t, n]) => r2(Math.sin(e) * Math.cos(t), Math.sin(t), Math.cos(e) * Math.cos(t)).multiplyScalar(n).add(a2.outside.look), f = (e, t) => {
+	}, d = ([e, t, n]) => i2(Math.sin(e) * Math.cos(t), Math.sin(t), Math.cos(e) * Math.cos(t)).multiplyScalar(n).add(o2.outside.look), f = (e, t) => {
 		let n = u(e), r = u(t);
 		for (; r[0] - n[0] > Math.PI;) r[0] -= 2 * Math.PI;
 		for (; n[0] - r[0] > Math.PI;) r[0] += 2 * Math.PI;
@@ -6421,14 +6421,14 @@ function o2(e, t, { calm: n, open: r, touched: i }) {
 				a
 			]);
 		});
-	}, p = () => Math.min(t2, Math.max(1, .92 / e.aspect)), m = (t) => {
+	}, p = () => Math.min(n2, Math.max(1, .92 / e.aspect)), m = (t) => {
 		let n = t.wide ?? 26;
-		return t.inside ? Math.min(84, n * Math.max(1, Math.min(1.42, 1.15 / e.aspect))) : n2(n, Math.max(1, (t.keep ? .92 : 1.16) / e.aspect));
+		return t.inside ? Math.min(84, n * Math.max(1, Math.min(1.42, 1.15 / e.aspect))) : r2(n, Math.max(1, (t.keep ? .92 : 1.16) / e.aspect));
 	}, h = (n) => {
-		if (t.enabled = !0, t.minDistance = 0, t.maxDistance = 99, n.inside) t.target.copy(e.position).add(l.copy(c).sub(e.position).setLength(i2)), Object.assign(t, {
+		if (t.enabled = !0, t.minDistance = 0, t.maxDistance = 99, n.inside) t.target.copy(e.position).add(l.copy(c).sub(e.position).setLength(a2)), Object.assign(t, {
 			rotateSpeed: -.34,
-			minDistance: i2,
-			maxDistance: i2,
+			minDistance: a2,
+			maxDistance: a2,
 			minPolarAngle: .95,
 			maxPolarAngle: 2.25
 		});
@@ -6453,21 +6453,21 @@ function o2(e, t, { calm: n, open: r, touched: i }) {
 			return !!a;
 		},
 		get inside() {
-			return !!a2[o].inside;
+			return !!o2[o].inside;
 		},
 		look: c,
 		lens: m,
 		go(l) {
 			if (l === o && !a) return;
-			let u = a2[o], d = a2[l], h = e.position.clone();
+			let u = o2[o], d = o2[l], h = e.position.clone();
 			o === "outside" && !a && (s = h.clone());
-			let g = l === "outside" ? s ?? e2.clone() : d.inside ? d.eye.clone() : d.eye.clone().sub(d.look).multiplyScalar(p()).add(d.look);
+			let g = l === "outside" ? s ?? t2.clone() : d.inside ? d.eye.clone() : d.eye.clone().sub(d.look).multiplyScalar(p()).add(d.look);
 			a || (u.inside ? c.copy(t.target).sub(h).setLength(1.4).add(h) : c.copy(t.target));
-			for (let e of ["engine", "boot"]) a2[e].keep && e !== l && e === o && r(a2[e].keep, !1);
+			for (let e of ["engine", "boot"]) o2[e].keep && e !== l && e === o && r(o2[e].keep, !1);
 			d.keep && r(d.keep, !0), d.via && r(d.via, !0), u.via && !d.inside && r(u.via, !0);
 			let _ = u.inside && d.inside ? [
 				h,
-				r2(-.62, 1.2, 0),
+				i2(-.62, 1.2, 0),
 				g
 			] : u.inside ? [
 				h,
@@ -6504,28 +6504,28 @@ function o2(e, t, { calm: n, open: r, touched: i }) {
 			return c.copy(i.look0).lerp(i.aim, f), e.fov = i.fov + (i.to - i.fov) * (i.b.inside ? un.smoothstep(o, .55, 1) : un.smoothstep(o, 0, .5)), e.lookAt(c), e.updateProjectionMatrix(), i.t === 1 && i.at.distanceTo(l) < .004 && (a = null, c.copy(i.aim), e.position.copy(l), e.fov = i.to, h(i.b), i.b.via && r(i.b.via, !1), i.a.via && r(i.a.via, !1)), !0;
 		},
 		jump(n) {
-			let r = a2[n];
+			let r = o2[n];
 			a = null, o === "outside" && (s = null), o = n, i(), r.inside ? (c.copy(r.look), e.position.copy(r.eye), e.fov = m(r), e.lookAt(c), h(r), t.update()) : (c.copy(r.look), e.near = .1, t.enabled = !0, e.updateProjectionMatrix());
 		},
 		refit() {
-			!a && o !== "outside" && (e.fov = m(a2[o]), e.updateProjectionMatrix());
+			!a && o !== "outside" && (e.fov = m(o2[o]), e.updateProjectionMatrix());
 		}
 	};
 }
 // site3d/place.js
-var s2 = () => new Promise((e) => requestAnimationFrame(e));
-async function c2(e) {
-	let t = await ta(e), n = await createImageBitmap(t, {
+var c2 = () => new Promise((e) => requestAnimationFrame(e));
+async function l2(e) {
+	let t = await X(e), n = await createImageBitmap(t, {
 		imageOrientation: "flipY",
 		colorSpaceConversion: "none"
-	}), r = new W(n);
+	}), r = new rr(n);
 	return r.flipY = !1, r.generateMipmaps = !0, r.minFilter = tr, r.magFilter = ce, r.wrapS = w, r.wrapT = ut, r.anisotropy = 4, r.needsUpdate = !0, r;
 }
-function l2(t, n, r, { base: i, lite: a }) {
+function u2(t, n, r, { base: i, lite: a }) {
 	let o = {}, s = new p();
 	s.visible = !1, n.add(s);
 	let c = 1.6, l = (e, t, n) => {
-		let r = new ie(1, 192, 144), i = r.attributes.position, a = new K();
+		let r = new ie(1, 192, 144), i = r.attributes.position, a = new G();
 		for (let r = 0; r < i.count; r++) {
 			a.fromBufferAttribute(i, r);
 			let o = Math.hypot(a.x, a.z) || 1e-6, s = Math.min(n ? 1e4 : 260, t / o);
@@ -6542,7 +6542,7 @@ function l2(t, n, r, { base: i, lite: a }) {
 			uDim: { value: 1 }
 		},
 		vertexShader: "varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
-		fragmentShader: `varying vec3 vW; uniform sampler2D uTar; uniform float uGrain, uDim; float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); } ${q}
+		fragmentShader: `varying vec3 vW; uniform sampler2D uTar; uniform float uGrain, uDim; float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); } ${K}
 void main() { vec3 d = normalize(vW - vec3(0., uSharpAt.z, 0.)); float fine = max(length(dFdx(d)), length(dFdy(d))) * uSharpAt.w * .159; vec3 c = pictureAt(d, clamp(log2(max(fine, 1e-3)), 0., 6.)); if (d.y > .01) { const vec3 K = vec3(.2126, .7152, .0722); vec3 q = pictureAt(d, 4.5); float a = dot(c, K), b = max(dot(q, K), 1e-4), o = abs(a / b - 1.); c = mix(q * mix(1., a / b, smoothstep(.008, .035, o)), c, max(smoothstep(.10, .30, o), 1. - smoothstep(.01, .06, d.y))); } // a calm sky: its colour from a soft copy, or the saved photo's colour steps would show
  if (vW.y < .02 && uGrain > 0.) { float r = length(vW.xz), k = uGrain * smoothstep(16., 3., r); vec3 t = texture2D(uTar, vW.xz * .42).rgb, m = textureLod(uTar, vW.xz * .42, 7.).rgb; c *= mix(vec3(1.), clamp(t / max(m, .02), .3, 2.6), k); }
   gl_FragColor = vec4(c * uDim, 1.);
@@ -6551,7 +6551,7 @@ void main() { vec3 d = normalize(vW - vec3(0., uSharpAt.z, 0.)); float fine = ma
   gl_FragColor.rgb += (hash(gl_FragCoord.xy * .731) - .5) / 255.; }`
 	}));
 	u.renderOrder = -10, u.frustumCulled = !1, s.add(u);
-	let d = new e("#fff", 0), f = new O({ opacity: .6 }), m = new z(new x(70, 70), f);
+	let d = new e("#fff", 0), f = new k({ opacity: .6 }), m = new z(new x(70, 70), f);
 	m.rotation.x = -Math.PI / 2, m.position.y = .003, m.receiveShadow = !0, m.renderOrder = 1, m.visible = !1, f.depthWrite = !1, s.add(m), n.add(d, d.target), d.layers.enable(2), d.layers.enable(9), d.castShadow = !0, d.shadow.mapSize.set(a ? 1024 : 2048, a ? 1024 : 2048), Object.assign(d.shadow.camera, {
 		left: -3.2,
 		right: 3.2,
@@ -6569,7 +6569,7 @@ void main() { vec3 d = normalize(vW - vec3(0., uSharpAt.z, 0.)); float fine = ma
 			magFilter: ce
 		});
 		r.texture.wrapS = w;
-		let i = new uy(new y({
+		let i = new dy(new y({
 			depthTest: !1,
 			depthWrite: !1,
 			toneMapped: !1,
@@ -6579,7 +6579,7 @@ void main() { vec3 d = normalize(vW - vec3(0., uSharpAt.z, 0.)); float fine = ma
 		})), a = t.getRenderTarget();
 		return t.setRenderTarget(r), i.render(t), t.setRenderTarget(a), i.material.dispose(), i.dispose(), r;
 	}, g = (e, n, r = 2048, i) => {
-		let a = new ca(r / 2, { type: N }), o = new ii(.1, 1200, a), s = t.toneMapping;
+		let a = new la(r / 2, { type: N }), o = new ii(.1, 1200, a), s = t.toneMapping;
 		o.position.copy(n), i !== void 0 && o.children.forEach((e) => e.layers.set(i)), o.updateMatrixWorld(!0), t.toneMapping = 0;
 		let c = t.getRenderTarget();
 		o.update(t, e), t.setRenderTarget(c), t.toneMapping = s;
@@ -6595,7 +6595,7 @@ void main() { vec3 d = normalize(vW - vec3(0., uSharpAt.z, 0.)); float fine = ma
 		async get(e, n) {
 			if (o[e]) return o[e];
 			if (n.studio) {
-				let t = n.studio(), i = g(t, new K(0, 1, 0), a ? 1024 : 2048);
+				let t = n.studio(), i = g(t, new G(0, 1, 0), a ? 1024 : 2048);
 				return o[e] = {
 					env: r.fromScene(t, .012).texture,
 					sharp: i.texture,
@@ -6604,13 +6604,13 @@ void main() { vec3 d = normalize(vW - vec3(0., uSharpAt.z, 0.)); float fine = ma
 				};
 			}
 			let [s, c, l] = await Promise.all([
-				X(new ci(), `${i}hdri/${n.file}-e.hdr?v=1`),
-				c2(`${i}hdri/${n.file}.webp?v=2`),
-				n.grain ? _ ??= c2(`${i}world/tar.webp?v=2`) : null
+				na(new ci(), `${i}hdri/${n.file}-e.hdr?v=1`),
+				l2(`${i}hdri/${n.file}.webp?v=2`),
+				n.grain ? _ ??= l2(`${i}world/tar.webp?v=2`) : null
 			]);
-			l && (l.wrapT = w, l.needsUpdate = !0, u.material.uniforms.uTar.value = l), s.mapping = 303, await s2();
+			l && (l.wrapT = w, l.needsUpdate = !0, u.material.uniforms.uTar.value = l), s.mapping = 303, await c2();
 			let d = r.fromEquirectangular(s).texture;
-			return s.dispose(), await s2(), t.initTexture(c), await s2(), o[e] = {
+			return s.dispose(), await c2(), t.initTexture(c), await c2(), o[e] = {
 				env: d,
 				sharp: c,
 				mode: 1,
@@ -6625,7 +6625,7 @@ void main() { vec3 d = normalize(vW - vec3(0., uSharpAt.z, 0.)); float fine = ma
 			}
 			let r = n.sun;
 			if (d.intensity = r ? r.k : 0, m.visible = !!r, r) {
-				let e = r.az * 2 * Math.PI - Math.PI - (n.turn ?? 0), t = r.el * Math.PI / 180, i = new K(Math.cos(e) * Math.cos(t), Math.sin(t), Math.sin(e) * Math.cos(t));
+				let e = r.az * 2 * Math.PI - Math.PI - (n.turn ?? 0), t = r.el * Math.PI / 180, i = new G(Math.cos(e) * Math.cos(t), Math.sin(t), Math.sin(e) * Math.cos(t));
 				d.color.set(r.color), d.position.copy(i).multiplyScalar(45), d.target.position.set(0, .5, 0), f.opacity = r.dark ?? .6;
 			}
 			t.shadowMap.needsUpdate = !0;
@@ -6635,7 +6635,7 @@ void main() { vec3 d = normalize(vW - vec3(0., uSharpAt.z, 0.)); float fine = ma
 		}
 	};
 }
-var u2 = () => {
+var d2 = () => {
 	let e = document.createElement("canvas");
 	e.width = e.height = 128;
 	let t = e.getContext("2d"), n = t.createImageData(128, 128);
@@ -6649,14 +6649,14 @@ var u2 = () => {
 		], (e * 128 + t) * 4);
 	}
 	return t.putImageData(n, 0, 0), new cn(e);
-}, d2 = {
+}, e4 = {
 	studio: {
 		name: "Studio",
 		studio: function() {
-			let e = new h(), t = new z(new J(24, 9, 18), new cr({
+			let e = new h(), t = new z(new q(24, 9, 18), new cr({
 				color: "#0b0c0f",
 				side: 1
-			})), n = u2();
+			})), n = d2();
 			t.position.y = 4.2, e.add(t);
 			let r = (t, r, i, a, o, s, c = "#ffffff", l = 0, u = 0) => {
 				let d = new z(new x(t, r), new cr({
@@ -6755,8 +6755,8 @@ var u2 = () => {
 		screens: .5,
 		lamp: .6
 	}
-}, e4 = .316, t4 = un.damp, n4 = di;
-function r4() {
+}, t4 = .316, n4 = un.damp, r4 = di;
+function i4() {
 	let e = document.createElement("canvas");
 	e.width = 1024, e.height = 512;
 	let t = e.getContext("2d");
@@ -6765,27 +6765,33 @@ function r4() {
 	let n = new cn(e);
 	return n.wrapS = w, n.colorSpace = E, n.anisotropy = 8, n;
 }
-function i4() {
+function a4() {
 	let e = document.createElement("canvas");
 	e.width = e.height = 256;
 	let t = e.getContext("2d"), n = t.createRadialGradient(128, 128, 20, 128, 128, 127);
 	return n.addColorStop(0, "#fff"), n.addColorStop(.45, "#bbb"), n.addColorStop(1, "#000"), t.fillStyle = n, t.fillRect(0, 0, 256, 256), new cn(e);
 }
 ui.useWorkers?.(2);
-var a4 = () => new Promise((e) => requestAnimationFrame(e));
-async function o4(e, { base: n = "", lite: r = !1, onProgress: i = () => {}, onLost: a = () => {} } = {}) {
-	let o = new l0({
+var o4 = () => new Promise((e) => requestAnimationFrame(e));
+async function s4(e, { base: n = "", lite: r = !1, onProgress: i = () => {}, onLost: a = () => {} } = {}) {
+	let o = !!window.FULL || !!window.RAW;
+	ea({
+		base: n,
+		onProgress: i,
+		whole: o
+	}).catch(() => {}), e.style.opacity = 0;
+	let s = new u0({
 		canvas: e,
 		antialias: !0,
 		preserveDrawingBuffer: !1,
 		powerPreference: "high-performance"
-	}), s = new h(), c = new t(30, 1, .1, 400);
-	o.toneMapping = 7, o.setPixelRatio(Math.min(devicePixelRatio, r ? 1.75 : 2));
-	let l = new tc(o), u = l2(o, s, l, {
+	}), c = new h(), l = new t(30, 1, .1, 400);
+	s.toneMapping = 7, s.setPixelRatio(Math.min(devicePixelRatio, r ? 1.75 : 2));
+	let u = new nc(s), d = u2(s, c, u, {
 		base: n,
 		lite: r
-	}), d = new sv(c, e);
-	Object.assign(d, {
+	}), f = new cv(l, e);
+	Object.assign(f, {
 		enableDamping: !0,
 		dampingFactor: .06,
 		enablePan: !1,
@@ -6796,48 +6802,48 @@ async function o4(e, { base: n = "", lite: r = !1, onProgress: i = () => {}, onL
 		rotateSpeed: .7,
 		zoomSpeed: .6,
 		enableZoom: !1
-	}), d.target.set(0, .5, 0), e.style.touchAction = "pan-y";
-	let f = new p(), m = new p();
-	f.add(m), s.add(f);
-	let _ = {
+	}), f.target.set(0, .5, 0), e.style.touchAction = "pan-y";
+	let m = new p(), _ = new p();
+	m.add(_), c.add(m);
+	let v = {
 		speed: 0,
 		lamps: 1
-	}, v = {
+	}, b = {
 		speed: 0,
 		lamps: 1,
 		gain: 1,
 		lamp: 0
-	}, b = "", S = 3, C = 0, w = [], T = {}, E = null, ee = 1, O = !0, k = !0, A = !1, j = 1, ne = new g(), re = new z(new x(6.4, 3.6), new cr({
-		map: await X(ne, n + "models/shadow.webp"),
+	}, S = "", C = 3, w = 0, T = [], E = {}, D = null, k = 1, A = !0, ee = !0, j = !1, ne = 1, re = new g(), ie = new z(new x(6.4, 3.6), new cr({
+		map: await na(re, n + "models/shadow.webp"),
 		transparent: !0,
 		depthWrite: !1,
 		toneMapped: !1
 	}));
-	re.rotation.x = -Math.PI / 2, re.position.y = .004, re.renderOrder = 2;
-	let ie = new z(new x(44, 44), new te({
+	ie.rotation.x = -Math.PI / 2, ie.position.y = .004, ie.renderOrder = 2;
+	let ae = new z(new x(44, 44), new te({
 		color: "#15171b",
 		roughness: .35,
-		alphaMap: i4(),
+		alphaMap: a4(),
 		transparent: !0,
 		depthWrite: !1
 	}));
-	ie.rotation.x = -Math.PI / 2, ie.renderOrder = 0;
+	ae.rotation.x = -Math.PI / 2, ae.renderOrder = 0;
 	let P = new z(new x(44, 7.4), new te({
-		map: r4(),
+		map: i4(),
 		transparent: !0,
 		opacity: 0,
 		roughness: .6,
 		depthWrite: !1,
 		alphaMap: null
 	}));
-	P.material.map.repeat.set(6, 1), P.rotation.x = -Math.PI / 2, P.position.y = .002, P.renderOrder = 1, P.visible = !1, s.add(ie, P, re);
-	let [ae, F] = await Promise.all([ea(n + "models/car.json" + n4), X(new li().setMeshoptDecoder(ui), n + `models/car${r ? "-lite" : ""}${window.RAW ?? ""}.glb${n4}`, i)]);
-	await a4();
-	let I = {
+	P.material.map.repeat.set(6, 1), P.rotation.x = -Math.PI / 2, P.position.y = .002, P.renderOrder = 1, P.visible = !1, c.add(ae, P, ie);
+	let [F, I] = await Promise.all([ta(n + "models/car.json" + r4), na(new li().setMeshoptDecoder(ui), n + `models/car${o ? "" : "-lite"}${window.RAW ?? ""}.glb${r4}`)]);
+	await o4();
+	let oe = {
 		uStrip: { value: null },
-		uStripBox: { value: new de(1, 1, -5, 5) },
-		uLampRow: { value: new de(8, 32, 0, 0) },
-		uLampTint: { value: new K() },
+		uStripBox: { value: new et(1, 1, -5, 5) },
+		uLampRow: { value: new et(8, 32, 0, 0) },
+		uLampTint: { value: new G() },
 		uPass: { value: 0 },
 		uGoS: { value: 0 },
 		uBack: { value: null },
@@ -6845,52 +6851,52 @@ async function o4(e, { base: n = "", lite: r = !1, onProgress: i = () => {}, onL
 		uBackOn: { value: 0 },
 		uStill: { value: 0 },
 		uOwn: { value: new V() }
-	}, oe = (e) => new V().setRGB(...e, et), L = (e, t) => {
+	}, L = (e) => new V().setRGB(...e, tt), R = (e, t) => {
 		let n = t === "Paint", r = t === "Mirror_Glass", i = e.blending === 5 ? "Pane" : /^(Paint|Tyre|Bright_Bar|Tail_Red|Tail_Grey|Reflector_Red|Turn_Lamp|Back_Lamp)$/.test(t) ? t : "";
 		return e.customProgramCacheKey = () => "shade" + r + i, e.onBeforeCompile = (t) => {
-			Object.assign(t.uniforms, I), t.vertexShader = t.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 color; varying float vHigh; varying vec3 vUp, vWorld; varying vec4 vShade;").replace("#include <project_vertex>", `#include <project_vertex>
+			Object.assign(t.uniforms, oe), t.vertexShader = t.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 color; varying float vHigh; varying vec3 vUp, vWorld; varying vec4 vShade;").replace("#include <project_vertex>", `#include <project_vertex>
 vWorld = (modelMatrix * vec4(transformed, 1.)).xyz; vHigh = vWorld.y; vUp = mat3(modelMatrix) * objectNormal; vShade = ${e.blending === 5 ? "vec4(0., 1., 0., 1.);" : ""} ${e.blending === 5 ? "//" : "vShade ="} dot(color.rgb, vec3(1.)) < .01 ? vec4(0., 0., 0., -1.) : vec4(mat3(modelMatrix) * (color.rgb * 2. - 1.), color.a * color.a);`), t.fragmentShader = t.fragmentShader.replace("#include <common>", `#include <common>
 varying float vHigh; varying vec3 vUp, vWorld; varying vec4 vShade;
-${aa}`).replace("#include <lights_fragment_end>", `${na}
+${oa}`).replace("#include <lights_fragment_end>", `${ra}
 #include <lights_fragment_end>`).replace("#include <aomap_fragment>", `#include <aomap_fragment>
 { float seen, open; if (vShade.w < 0.) { float u = normalize(vUp).y * .5 + .5; seen = mix(.10 + .7 * u * u, 1., smoothstep(.05, .5, vHigh)) * mix(1., .30, smoothstep(.40, .60, vHigh)); open = seen; } else { seen = min(1., vShade.w * 1.18); vec3 Vo = normalize(cameraPosition - vWorld), No = normalize((vec4(geometryNormal, 0.) * viewMatrix).xyz); float edge = sqrt(1. - min(1., seen * 1.1)), at = dot(reflect(-Vo, No), normalize(vShade.xyz)), w = .22 + .5 * material.roughness; open = mix(1., smoothstep(edge - w, edge + w, at) * smoothstep(.0, .22, seen), smoothstep(.62, .22, seen)); }
 ${n ? "if (!gl_FrontFacing) { seen *= .06; open *= .06; } " : ""}reflectedLight.indirectDiffuse *= seen; reflectedLight.indirectSpecular *= mix(seen, open, .7);
 #ifdef USE_CLEARCOAT
 clearcoatSpecularIndirect *= open;
 #endif
-}`), en(t, i), r && (t.fragmentShader = t.fragmentShader.replace("#include <common>", "#include <common>\n" + ia).replace("#include <opaque_fragment>", ra("vWorld", !1)));
+}`), en(t, i), r && (t.fragmentShader = t.fragmentShader.replace("#include <common>", "#include <common>\n" + aa).replace("#include <opaque_fragment>", ia("vWorld", !1)));
 		}, e;
-	}, R = (e) => T[e] ??= L((() => {
-		let t = ae.materials[e] ?? {};
-		if (e === "Windscreen_Clear" || e === "Window_Glass") return rr(new ri({
+	}, se = (e) => E[e] ??= R((() => {
+		let t = F.materials[e] ?? {};
+		if (e === "Windscreen_Clear" || e === "Window_Glass") return ir(new ri({
 			color: "#020303",
 			roughness: 0,
 			opacity: e === "Window_Glass" ? .82 : .66,
 			ior: e === "Window_Glass" ? 1.86 : 1.8
 		}));
-		if (e === "Clear") return rr(new ri({
+		if (e === "Clear") return ir(new ri({
 			color: "#050505",
 			roughness: 0,
 			opacity: .06,
 			ior: 1.66
 		}));
-		if (e === "Tail_Cover") return rr(new ri({
+		if (e === "Tail_Cover") return ir(new ri({
 			color: "#060202",
 			roughness: 0,
 			opacity: .52,
 			ior: 1.45
 		}));
 		let n = new (t.coat > .05 ? ri : te)({
-			color: t.color ? oe(t.color) : "#222",
+			color: t.color ? L(t.color) : "#222",
 			metalness: t.metallic ?? 0,
 			roughness: t.rough ?? .5,
 			side: /Paint|Mirror|Liner/.test(e) ? 2 : 0
 		});
-		return t.coat > .05 && (n.clearcoat = t.coat, n.clearcoatRoughness = t.coatRough), t.emit && /Light_Guide|Projector|Tail_Red|Bright_Bar/.test(e) && (n.emissive = oe(t.emit)), e === "Paint" && (n.clearcoatRoughness = 0, n.roughness = .3), e === "Chrome" && n.color.setRGB(.66, .67, .68), e === "Machined" && (n.roughness = .3, n.flatShading = !0), e === "Tail_Red" && (n.roughness = .22, n.color.setRGB(.2, .006, .006), n.emissive.setRGB(1, .012, .006)), e === "Bright_Bar" && (n.roughness = .24, n.metalness = 0, n.clearcoat = 0, n.color.setRGB(.62, .045, .018), n.emissive.setRGB(1, 0, 0)), /Tail_Grey|_Lamp$/.test(e) && (n.roughness = .24, n.metalness = .75, n.color.setRGB(.3, .3, .31)), e === "Tyre" && n.color.setRGB(.017, .017, .018), e === "Satin_Black" && n.color.setRGB(.013, .013, .014), /Satin_Black|Tyre/.test(e) && (n.envMapIntensity = .5), /Liner|Inner_Black|Gap|Cast/.test(e) && (n.envMapIntensity = .22), n;
-	})(), e), se = ae.pivots, ce = (e) => {
-		let [t, n, r] = se[e].at;
-		return new K(t + 1.3255, r, -n);
-	}, le = {};
+		return t.coat > .05 && (n.clearcoat = t.coat, n.clearcoatRoughness = t.coatRough), t.emit && /Light_Guide|Projector|Tail_Red|Bright_Bar/.test(e) && (n.emissive = L(t.emit)), e === "Paint" && (n.clearcoatRoughness = 0, n.roughness = .3), e === "Chrome" && n.color.setRGB(.66, .67, .68), e === "Machined" && (n.roughness = .3, n.flatShading = !0), e === "Tail_Red" && (n.roughness = .22, n.color.setRGB(.2, .006, .006), n.emissive.setRGB(1, .012, .006)), e === "Bright_Bar" && (n.roughness = .24, n.metalness = 0, n.clearcoat = 0, n.color.setRGB(.62, .045, .018), n.emissive.setRGB(1, 0, 0)), /Tail_Grey|_Lamp$/.test(e) && (n.roughness = .24, n.metalness = .75, n.color.setRGB(.3, .3, .31)), e === "Tyre" && n.color.setRGB(.017, .017, .018), e === "Satin_Black" && n.color.setRGB(.013, .013, .014), /Satin_Black|Tyre/.test(e) && (n.envMapIntensity = .5), /Liner|Inner_Black|Gap|Cast/.test(e) && (n.envMapIntensity = .22), n;
+	})(), e), ce = F.pivots, le = (e) => {
+		let [t, n, r] = ce[e].at;
+		return new G(t + 1.3255, r, -n);
+	}, ue = {};
 	for (let e of [
 		"FR",
 		"FL",
@@ -6898,33 +6904,33 @@ clearcoatSpecularIndirect *= open;
 		"RL"
 	]) {
 		let t = new p(), n = new p();
-		t.position.copy(ce(e)), t.add(n), m.parent.add(t), le[e] = [t, n], w.push(n);
+		t.position.copy(le(e)), t.add(n), _.parent.add(t), ue[e] = [t, n], T.push(n);
 	}
-	let ue = ([e, t, n]) => new K(e + 1.3255, n, -t), B = {}, tt = {
+	let de = ([e, t, n]) => new G(e + 1.3255, n, -t), B = {}, nt = {
 		Simple: new p(),
 		Simple2: new p()
 	};
-	m.add(tt.Simple, tt.Simple2);
-	let nt = (e, t) => {
+	_.add(nt.Simple, nt.Simple2);
+	let rt = (e, t) => {
 		let n = new p(), r = new p(), [i, a, o] = t.axis;
-		return n.position.copy(ue(t.at)), r.position.copy(n.position).negate(), n.add(r), m.add(n), B[e] = {
+		return n.position.copy(de(t.at)), r.position.copy(n.position).negate(), n.add(r), _.add(n), B[e] = {
 			node: n,
 			inner: r,
-			axis: new K(i, o, -a).normalize(),
+			axis: new G(i, o, -a).normalize(),
 			open: (t.open ?? 0) * Math.PI / 180,
 			now: 0,
 			want: 0
 		};
 	};
-	for (let [e, t] of Object.entries(ae.parts)) nt(e, t);
-	let rt = {
+	for (let [e, t] of Object.entries(F.parts)) rt(e, t);
+	let it = {
 		Old: [],
 		New: []
-	}, it = (e, t) => {
-		t && (rt[t].push(e), e.visible = t === (at ? "New" : "Old"));
-	}, at = !1, st, ct = (e, t) => {
-		e.position.x += 1.3255, (B[t]?.inner ?? tt[t] ?? m).add(e);
-	}, ut = (e, t) => {
+	}, at = (e, t) => {
+		t && (it[t].push(e), e.visible = t === (st ? "New" : "Old"));
+	}, st = !1, ct, ut = (e, t) => {
+		e.position.x += 1.3255, (B[t]?.inner ?? nt[t] ?? _).add(e);
+	}, dt = (e, t) => {
 		e.scene.updateMatrixWorld(!0);
 		let n = [];
 		for (let r of [...e.scene.children]) {
@@ -6938,41 +6944,43 @@ clearcoatSpecularIndirect *= open;
 			]);
 		}
 		return n;
-	}, dt = (e, t) => {
+	}, H = (e, t) => {
 		let n = [];
 		for (let [r, i] of e) {
 			let e = t ?? (r.userData.old ? "Old" : "");
-			if (!/^(Spin|Steer)_/.test(i)) ct(r, i), it(r, e), n.push(r);
+			if (!/^(Spin|Steer)_/.test(i)) ut(r, i), at(r, e), n.push(r);
 			else for (let t of i.endsWith("RR") ? ["RR", "FR"] : ["RL", "FL"]) {
 				let a = r.clone();
-				le[t][+!i.startsWith("Steer")].add(a), it(a, e), n.push(a);
+				ue[t][+!i.startsWith("Steer")].add(a), at(a, e), n.push(a);
 			}
 		}
 		return n;
 	};
-	await a4(), dt(ut(F, R)), await a4();
+	await o4();
+	let tn = H(dt(I, se)), nn = o || r ? Promise.resolve() : null, rn = null;
+	await o4();
 	for (let [e, t] of [[1.3255, .86], [-1.3255, .86]]) {
-		let n = new z(new J(t, .42, 1.16), new cr({ color: "#040405" }));
-		n.position.set(e, .56, 0), tt[e > 0 ? "Simple2" : "Simple"].add(n);
+		let n = new z(new q(t, .42, 1.16), new cr({ color: "#040405" }));
+		n.position.set(e, .56, 0), nt[e > 0 ? "Simple2" : "Simple"].add(n);
 	}
-	let H = {}, tn = {}, nn = !1, rn = (e) => {
+	let an = {}, on = {}, sn = !1, cn = (e) => {
 		let t = B[e];
 		t.node.quaternion.setFromAxisAngle(t.axis, t.now);
-	}, an = {}, on, sn, cn = (e) => an[e] ??= (async () => {
+	}, ln = {}, er, tr, nr = (e) => ln[e] ??= (async () => {
 		let [{ dress: t }, i, a] = await Promise.all([
 			import("./detail.js"),
-			sn ??= ea(n + "models/detail.json" + n4),
-			X(new li().setMeshoptDecoder(ui), n + `models/${e}${r ? "-lite" : ""}.glb${n4}`)
+			tr ??= ta(n + "models/detail.json" + r4),
+			na(new li().setMeshoptDecoder(ui), n + `models/${e}${r ? "-lite" : ""}.glb${r4}`)
 		]);
-		if (!O) return;
-		if (!on) {
-			on = t(i, I), on.dressed(at);
+		if (!A) return;
+		if (!er) {
+			er = t(i, oe), er.dressed(st);
 			for (let e of [
 				"Steer",
 				"Wiper1",
 				"Wiper2"
-			]) nt(e, i.pivots[e]);
-			nt("Prop", {
+			]) rt(e, i.pivots[e]);
+			rt("Prop", {
 				at: [
 					0,
 					0,
@@ -6983,26 +6991,26 @@ clearcoatSpecularIndirect *= open;
 					1,
 					0
 				]
-			}), nr(!0);
+			}), or(!0);
 		}
-		let l = ut(a, (e) => on.look(e, R("Paint")));
-		tn[e] = l.map((e) => e[2]), la[e] = !0;
-		for (let [e, t, n] of l) n.visible = !1, ct(e, t);
-		await o.compileAsync(s, c).catch(() => {});
-		for (let e = 0; e < l.length && O; e++) l[e][2].visible = !0, e % 4 == 3 && (S = 2, await a4());
-		tt[e === "cabin" ? "Simple" : "Simple2"].visible = !1;
-		for (let e in B) rn(e);
-		S = 3, H[e] = !0;
+		let o = dt(a, (e) => er.look(e, se("Paint")));
+		on[e] = o.map((e) => e[2]), no[e] = !0;
+		for (let [e, t, n] of o) n.visible = !1, ut(e, t);
+		await s.compileAsync(c, l).catch(() => {});
+		for (let e = 0; e < o.length && A; e++) o[e][2].visible = !0, e % 4 == 3 && (C = 2, await o4());
+		nt[e === "cabin" ? "Simple" : "Simple2"].visible = !1;
+		for (let e in B) cn(e);
+		C = 3, an[e] = !0;
 	})().catch((t) => {
-		throw delete an[e], t;
-	}), ln = () => st ??= (async () => {
-		let e = await X(new li().setMeshoptDecoder(ui), n + `models/face${r ? "-lite" : ""}.glb${n4}`);
-		if (O) for (let t of dt(ut(e, R), "New")) t.traverse((e) => {
-			e.isMesh && (e.layers.enable(2), da.outer.add(e));
+		throw delete ln[e], t;
+	}), rr = () => ct ??= (async () => {
+		let e = await na(new li().setMeshoptDecoder(ui), n + `models/face${r ? "-lite" : ""}.glb${r4}`);
+		if (A) for (let t of H(dt(e, se), "New")) t.traverse((e) => {
+			e.isMesh && (e.layers.enable(2), io.outer.add(e));
 		});
 	})().catch((e) => {
-		throw st = null, e;
-	}), er = {
+		throw ct = null, e;
+	}), ar = {
 		speed: 0,
 		rpm: 850,
 		gear: "P",
@@ -7016,39 +7024,39 @@ clearcoatSpecularIndirect *= open;
 		fan: 3,
 		lamps: !0,
 		belt: !0
-	}, tr = "", nr = (e) => {
-		if (!on) return;
+	}, W = "", or = (e) => {
+		if (!er) return;
 		let t = /* @__PURE__ */ new Date();
-		er.time = `${t.getHours()}:${String(t.getMinutes()).padStart(2, "0")}`, er.lamps = _.lamps > 0, er.modern = at;
+		ar.time = `${t.getHours()}:${String(t.getMinutes()).padStart(2, "0")}`, ar.lamps = v.lamps > 0, ar.modern = st;
 		let n = [
-			at,
-			Math.round(er.speed),
-			Math.round(er.rpm / 60),
-			er.gear,
-			er.trip.toFixed(2),
-			er.time,
-			er.where,
-			er.out,
-			er.lamps
+			st,
+			Math.round(ar.speed),
+			Math.round(ar.rpm / 60),
+			ar.gear,
+			ar.trip.toFixed(2),
+			ar.time,
+			ar.where,
+			ar.out,
+			ar.lamps
 		].join();
-		if (n !== tr || e) {
-			tr = n;
-			for (let t in on.screens) (e || t !== "Screen_Climate") && on.screens[t].draw(er);
-			S = Math.max(S, 1);
+		if (n !== W || e) {
+			W = n;
+			for (let t in er.screens) (e || t !== "Screen_Climate") && er.screens[t].draw(ar);
+			C = Math.max(C, 1);
 		}
-	}, W = (e, t) => {
+	}, K = (e, t) => {
 		let n = B[e];
-		if (n && (n.want = +!!t, S = 3, to.onOpen?.(e, t), t)) for (let t of e === "Bonnet" || e === "Boot" ? ["bay", "cabin"] : ["cabin", "bay"]) cn(t).catch(() => {});
-	}, ir = matchMedia("(prefers-reduced-motion: reduce)").matches, G = o2(c, d, {
-		calm: ir,
-		open: W,
+		if (n && (n.want = +!!t, C = 3, oo.onOpen?.(e, t), t)) for (let t of e === "Bonnet" || e === "Boot" ? ["bay", "cabin"] : ["cabin", "bay"]) nr(t).catch(() => {});
+	}, sr = matchMedia("(prefers-reduced-motion: reduce)").matches, J = s2(l, f, {
+		calm: sr,
+		open: K,
 		touched: () => {
-			A = !0;
+			j = !0;
 		}
-	}), ar = o.extensions.has("EXT_color_buffer_float") || o.extensions.has("EXT_color_buffer_half_float"), q = new ot(1, 1, {
+	}), lr = s.extensions.has("EXT_color_buffer_float") || s.extensions.has("EXT_color_buffer_half_float"), ur = new ot(1, 1, {
 		type: N,
 		depthBuffer: !1
-	}), or = new uy(new y({
+	}), Y = new dy(new y({
 		uniforms: {
 			t: { value: null },
 			a: { value: 1 }
@@ -7059,146 +7067,203 @@ clearcoatSpecularIndirect *= open;
 		toneMapped: !1,
 		vertexShader: "varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0., 1.); }",
 		fragmentShader: "uniform sampler2D t; uniform float a; varying vec2 v; void main() { gl_FragColor = vec4(texture2D(t, v).rgb, a); }"
-	})), sr = new U(), lr, ur = 0, Y = r ? 12 : 24, ei = (e, t) => {
+	})), ei = new U(), ti, ni = 0, ii = r ? 12 : 24, ai = (e, t) => {
 		let n = 1, r = 0;
 		for (; e;) n /= t, r += e % t * n, e = Math.floor(e / t);
 		return r;
-	}, ti = (e, t) => {
-		or.material.uniforms.t.value = e, or.material.uniforms.a.value = t, or.render(o);
-	}, ni = 0, ii = 0, ai = new U(), oi = (e = 0, t = 0) => {
-		let { x: n, y: r } = o.getDrawingBufferSize(ai);
-		if (e || t || ni) {
-			let i = c.aspect;
-			c.setViewOffset(n, r, e, t + ni * r, n, r), c.aspect = i;
-		} else c.view?.enabled && c.clearViewOffset();
-		c.updateProjectionMatrix();
-	}, si = () => {
-		let { x: e, y: t } = o.getDrawingBufferSize(sr);
-		(lr?.image.width !== e || lr.image.height !== t) && (lr?.dispose(), lr = new D(e, t), lr.minFilter = lr.magFilter = dr, q.setSize(e, t), ur = 0), ur++;
-		let n = c.aspect;
-		oi(ei(ur, 2) - .5, ei(ur, 3) - .5), o.render(s, c), oi(), c.aspect = n, o.copyFramebufferToTexture(lr), o.autoClear = !1, o.setRenderTarget(q), ti(lr, 1 / ur), o.setRenderTarget(null), ti(q.texture, 1), o.autoClear = !0;
-	}, ci = (e) => {
+	}, oi = (e, t) => {
+		Y.material.uniforms.t.value = e, Y.material.uniforms.a.value = t, Y.render(s);
+	}, si = 0, ci = 0, di = new U(), X = (e = 0, t = 0) => {
+		let { x: n, y: r } = s.getDrawingBufferSize(di);
+		if (e || t || si) {
+			let i = l.aspect;
+			l.setViewOffset(n, r, e, t + si * r, n, r), l.aspect = i;
+		} else l.view?.enabled && l.clearViewOffset();
+		l.updateProjectionMatrix();
+	}, sa = () => {
+		let { x: e, y: t } = s.getDrawingBufferSize(ei);
+		(ti?.image.width !== e || ti.image.height !== t) && (ti?.dispose(), ti = new O(e, t), ti.minFilter = ti.magFilter = dr, ur.setSize(e, t), ni = 0), ni++;
+		let n = l.aspect;
+		X(ai(ni, 2) - .5, ai(ni, 3) - .5), s.render(c, l), X(), l.aspect = n, s.copyFramebufferToTexture(ti), s.autoClear = !1, s.setRenderTarget(ur), oi(ti, 1 / ni), s.setRenderTarget(null), oi(ur.texture, 1), s.autoClear = !0;
+	}, ca = (e) => {
 		for (; e; e = e.parent) if (!e.visible) return !1;
 		return !0;
-	}, di = [], ta = (e) => new Promise((t, n) => {
-		di.push(() => {
+	}, Z = [], la = (e) => new Promise((t, n) => {
+		Z.push(() => {
 			try {
 				t(e());
 			} catch (e) {
 				n(e);
 			}
-		}), document.hidden && setTimeout(oa);
-	}), oa = () => {
-		for (; document.hidden && di.length;) di.shift()();
+		}), document.hidden && setTimeout(ua);
+	}), ua = () => {
+		for (; document.hidden && Z.length;) Z.shift()();
 	};
-	document.addEventListener("visibilitychange", oa);
-	let sa, Z = (e) => ({
+	document.addEventListener("visibilitychange", ua);
+	let da, eo = (e) => ({
 		traverse: (t) => t(e),
 		traverseVisible() {}
-	}), ca = (e, n) => sa ??= (async () => {
-		let r = new t(60, 1, .1, 60), i = [...new Map([...da.outer].map((e) => [e.material, e])).values()], a = (t) => {
-			let r = s.environment;
-			s.environment = e, o.setRenderTarget(n);
+	}), to = (e, n) => da ??= (async () => {
+		let r = new t(60, 1, .1, 60), i = [...new Map([...io.outer].map((e) => [e.material, e])).values()], a = (t) => {
+			let r = c.environment;
+			c.environment = e, s.setRenderTarget(n);
 			try {
 				return t();
 			} finally {
-				o.setRenderTarget(null), s.environment = r;
+				s.setRenderTarget(null), c.environment = r;
 			}
 		};
 		r.position.set(6, 2, 5), r.lookAt(0, .6, 0), r.updateMatrixWorld(!0), r.layers.set(2);
-		let c = await Promise.all(i.map((e) => ta(() => a(() => ({ p: o.compileAsync(Z(e), r, s) })))));
-		await Promise.race([Promise.all(c.map((e) => e.p)).catch(() => {}), new Promise((e) => setTimeout(e, 4e3))]), await Promise.all(i.map((e) => ta(() => a(() => {
-			r.layers.set(9), e.layers.enable(9), o.render(s, r), e.layers.disable(9);
+		let o = await Promise.all(i.map((e) => la(() => a(() => ({ p: s.compileAsync(eo(e), r, c) })))));
+		await Promise.race([Promise.all(o.map((e) => e.p)).catch(() => {}), new Promise((e) => setTimeout(e, 4e3))]), await Promise.all(i.map((e) => la(() => a(() => {
+			r.layers.set(9), e.layers.enable(9), s.render(c, r), e.layers.disable(9);
 		}))));
 	})().catch((e) => {
-		throw sa = null, e;
-	}), la = {}, ua = (e, t) => {
-		if (tn[e] && H[e] && la[e] !== t) {
-			la[e] = t;
-			for (let n of tn[e]) t ? n.layers.enable(0) : n.layers.disable(0);
-			tt[e === "cabin" ? "Simple" : "Simple2"].visible = !t;
+		throw da = null, e;
+	}), no = {}, ro = (e, t) => {
+		if (on[e] && an[e] && no[e] !== t) {
+			no[e] = t;
+			for (let n of on[e]) t ? n.layers.enable(0) : n.layers.disable(0);
+			nt[e === "cabin" ? "Simple" : "Simple2"].visible = !t;
 		}
-	}, da = {
-		chore: ta,
-		wetReady: ca,
-		gl: o,
-		scene: s,
-		cam: c,
-		ctl: d,
-		eye: G,
-		body: m,
-		parts: le,
+	}, io = {
+		chore: la,
+		wetReady: to,
+		gl: s,
+		scene: c,
+		cam: l,
+		ctl: f,
+		eye: J,
+		body: _,
+		parts: ue,
 		hinges: B,
-		wheels: w,
-		PASS: I,
+		wheels: T,
+		PASS: oe,
 		lite: r,
 		base: n,
-		pm: l,
-		floor: ie,
+		pm: u,
+		floor: ae,
 		road: P,
-		shadow: re,
-		want: _,
-		now: v,
-		turn: rn,
-		kit: () => on,
-		dash: er,
-		look: R,
-		fetchKit: cn,
-		calm: ir,
+		shadow: ie,
+		want: v,
+		now: b,
+		turn: cn,
+		kit: () => er,
+		dash: ar,
+		look: se,
+		fetchKit: nr,
+		calm: sr,
 		set share(e) {
-			ee = e, to.size();
+			k = e, oo.size();
 		},
 		get share() {
-			return ee;
+			return k;
 		},
 		outer: /* @__PURE__ */ new Set(),
 		homeAgain() {
-			Object.assign(d, {
+			Object.assign(f, {
 				minDistance: 3.2,
-				maxDistance: 9.5 * j,
+				maxDistance: 9.5 * ne,
 				minPolarAngle: .35,
 				maxPolarAngle: 1.53,
 				rotateSpeed: .7,
 				enabled: !0
-			}), c.near = .1, c.fov = n2(26, Math.max(1, 1.16 / c.aspect)), d.target.set(0, .5, 0), c.position.copy(e2).sub(d.target).multiplyScalar(j).add(d.target), c.updateProjectionMatrix(), A = !0, S = 3;
+			}), l.near = .1, l.fov = r2(26, Math.max(1, 1.16 / l.aspect)), f.target.set(0, .5, 0), l.position.copy(t2).sub(f.target).multiplyScalar(ne).add(f.target), l.updateProjectionMatrix(), j = !0, C = 3;
 		}
-	}, eo = (e) => {
+	}, ao = (e) => {
 		if (!e.isMesh) return;
 		e.material?.name;
 		let t = e.material?.transparent;
 		e.castShadow = !t, e.receiveShadow = !t;
 	};
-	f.traverse(eo), da.throws = eo, da.site = u, m.traverse((e) => {
-		e.isMesh && (e.layers.enable(2), da.outer.add(e));
+	m.traverse(ao), io.throws = ao, io.site = d, _.traverse((e) => {
+		e.isMesh && (e.layers.enable(2), io.outer.add(e));
 	});
-	for (let e in le) le[e][0].traverse((e) => {
-		e.isMesh && (e.layers.enable(2), da.outer.add(e));
+	for (let e in ue) ue[e][0].traverse((e) => {
+		e.isMesh && (e.layers.enable(2), io.outer.add(e));
 	});
-	let to = {
-		gl: o,
-		scene: s,
-		cam: c,
-		host: da,
+	let oo = {
+		gl: s,
+		scene: c,
+		cam: l,
+		host: io,
+		sharpen: (e) => nn ??= (async () => {
+			let r = [];
+			try {
+				let i = await na(new li().setMeshoptDecoder(ui), n + `models/car.glb${r4}`, (e) => {
+					oo.sharpAt = e;
+				}, e, "low");
+				if (!A) return;
+				await la(() => {
+					r = H(dt(i, se));
+					for (let e in it) it[e] = it[e].filter((t) => !r.includes(t) || !(t.userData.age = e));
+					for (let e of r) e.visible = !1, e.traverse(ao);
+				});
+				let a = new t(60, 1, .1, 60);
+				a.position.set(6, 2, 5), a.lookAt(0, .6, 0), a.updateMatrixWorld(!0), a.layers.set(9);
+				for (let e of r) await la(() => {
+					let t = [];
+					e.traverse((e) => {
+						e.isMesh && (t.push([e, e.layers.mask]), e.layers.set(9), e.frustumCulled = !1);
+					});
+					let n = s.shadowMap.needsUpdate;
+					s.shadowMap.needsUpdate = !1, e.visible = !0;
+					try {
+						s.render(c, a);
+					} finally {
+						e.visible = !1, s.shadowMap.needsUpdate = n;
+						for (let [e, n] of t) e.layers.mask = n, e.frustumCulled = !0;
+						C = 3;
+					}
+				});
+				if (await new Promise((e) => {
+					rn = e;
+				}), !A) return;
+				let o = [...io.outer][0].layers.mask, l = (e, t) => {
+					for (let n of e) n.traverse((e) => {
+						e.isMesh && t(e);
+					});
+				}, u = {};
+				l(r, (e) => {
+					e.layers.mask = o, io.outer.add(e), u[e.name] ??= e;
+				}), l(tn, (e) => {
+					for (let t of [...e.children]) t.material?.uniforms?.uWipe && u[e.name]?.add(t);
+					io.outer.delete(e), e.geometry.dispose();
+				});
+				for (let e of tn) {
+					e.removeFromParent();
+					for (let t in it) it[t] = it[t].filter((t) => t !== e);
+				}
+				for (let e of r) e.visible = !0, at(e, e.userData.age);
+				tn = r, oo.sharp = !0, s.shadowMap.needsUpdate = !0, C = 3;
+			} catch (e) {
+				nn = null;
+				for (let e of r) e.removeFromParent();
+				throw e;
+			}
+		})(),
+		sharp: o,
+		sharpAt: 0,
 		get world() {
-			return E;
+			return D;
 		},
 		async road(e, { still: t, signal: i, onProgress: a } = {}) {
 			let o = () => {
-				if (E) {
-					let e = E;
-					E = null, e.stop(), u.room.visible = !1;
+				if (D) {
+					let e = D;
+					D = null, e.stop(), d.room.visible = !1;
 				}
 			}, s = async () => {
-				let e = b;
-				b = "", await to.place(e);
+				let e = S;
+				S = "", await oo.place(e);
 			};
 			if (!e) {
-				if (E) {
-					nn = !0;
+				if (D) {
+					sn = !0;
 					try {
 						o(), await s();
 					} finally {
-						nn = !1, S = 3;
+						sn = !1, C = 3;
 					}
 				}
 				return null;
@@ -7209,20 +7274,20 @@ clearcoatSpecularIndirect *= open;
 				onProgress: a,
 				signal: i
 			});
-			if (!O) return null;
+			if (!A) return null;
 			i?.throwIfAborted();
-			let d = await c.build(da, e, l, i);
-			if (!O) return null;
-			t?.(), nn = !0;
+			let u = await c.build(io, e, l, i);
+			if (!A) return null;
+			t?.(), sn = !0;
 			try {
-				for (let e in B) B[e].open && W(e, !1);
-				o(), u.leave();
-				let e = await c.start(da, d);
-				return O ? (E = e, er.where = e.place.where, er.road = e.place.name, er.out = e.place.out, A = !0, e) : null;
+				for (let e in B) B[e].open && K(e, !1);
+				o(), d.leave();
+				let e = await c.start(io, u);
+				return A ? (D = e, ar.where = e.place.where, ar.road = e.place.name, ar.out = e.place.out, j = !0, e) : null;
 			} catch (e) {
-				throw d.close(), await s(), e;
+				throw u.close(), await s(), e;
 			} finally {
-				nn = !1;
+				sn = !1;
 			}
 		},
 		async ahead(e, t) {
@@ -7234,243 +7299,247 @@ clearcoatSpecularIndirect *= open;
 		},
 		warm: () => {
 			let e = new ot(8, 8, { type: N });
-			return ca(s.environment, e).finally(() => e.dispose());
+			return to(c.environment, e).finally(() => e.dispose());
 		},
 		get furnished() {
-			return !!H.cabin && !!H.bay;
+			return !!an.cabin && !!an.bay;
 		},
-		furnish: () => Promise.all([cn("cabin"), cn("bay")]),
+		furnish: () => Promise.all([nr("cabin"), nr("bay")]),
 		snap(t) {
-			o.setRenderTarget(null), o.render(s, c), t.drawImage(e, 0, 0, t.canvas.width, t.canvas.height), S = 3;
+			s.setRenderTarget(null), s.render(c, l), t.drawImage(e, 0, 0, t.canvas.width, t.canvas.height), C = 3;
 		},
 		async yard(e) {
 			let t = await import("./yard.js");
-			if (!O || E) return null;
-			for (let e in B) B[e].open && W(e, !1);
-			return u.leave(), E = t.start(da, e, d2.street), A = !0, E;
+			if (!A || D) return null;
+			for (let e in B) B[e].open && K(e, !1);
+			return d.leave(), D = t.start(io, e, e4.street), j = !0, D;
 		},
 		get shots() {
-			return ur;
+			return ni;
 		},
 		hinges: B,
-		eye: G,
+		eye: J,
 		get kit() {
-			return on;
+			return er;
 		},
-		fetchKit: cn,
+		fetchKit: nr,
 		get modern() {
-			return at;
+			return st;
 		},
 		async face(e) {
-			if (e && await ln(), O) {
-				at = da.modern = !!e;
-				for (let e in rt) for (let t of rt[e]) t.visible = e === (at ? "New" : "Old");
-				on?.dressed(at), S = 3;
+			if (e && await rr(), A) {
+				st = io.modern = !!e;
+				for (let e in it) for (let t of it[e]) t.visible = e === (st ? "New" : "Old");
+				er?.dressed(st), C = 3;
 			}
 		},
-		open: W,
+		open: K,
 		isOpen: (e) => B[e]?.want === 1,
 		get openness() {
 			return Object.fromEntries(Object.entries(B).filter(([, e]) => e.open).map(([e, t]) => [e, +t.now.toFixed(2)]));
 		},
 		async go(e) {
-			a2[e] && (e !== "outside" && await Promise.all([cn("cabin"), cn("bay")]), O && (G.go(e), S = 3));
+			o2[e] && (e !== "outside" && await Promise.all([nr("cabin"), nr("bay")]), A && (J.go(e), C = 3));
 		},
 		ray(t, n) {
 			let r = e.getBoundingClientRect(), i = new M();
-			return i.setFromCamera(new U((t - r.left) / r.width * 2 - 1, 1 - (n - r.top) / r.height * 2), c), i.intersectObject(m, !0).filter((e) => ci(e.object)).slice(0, 3).map((e) => [e.object.name || e.object.parent.name, e.point.toArray().map((e) => +e.toFixed(3)).join(" ")]);
+			return i.setFromCamera(new U((t - r.left) / r.width * 2 - 1, 1 - (n - r.top) / r.height * 2), l), i.intersectObject(_, !0).filter((e) => ca(e.object)).slice(0, 3).map((e) => [e.object.name || e.object.parent.name, e.point.toArray().map((e) => +e.toFixed(3)).join(" ")]);
 		},
 		tap(t, n) {
-			if (E) return;
+			if (D) return;
 			let r = e.getBoundingClientRect(), i = new M();
-			i.setFromCamera(new U((t - r.left) / r.width * 2 - 1, 1 - (n - r.top) / r.height * 2), c);
-			let a = i.intersectObject(m, !0).find((e) => ci(e.object) && e.object.material.opacity > .2 || /Glass|Windscreen/.test(e.object.name))?.object.userData.part;
-			if (B[a]?.open) return W(a, !to.isOpen(a)), a;
+			i.setFromCamera(new U((t - r.left) / r.width * 2 - 1, 1 - (n - r.top) / r.height * 2), l);
+			let a = i.intersectObject(_, !0).find((e) => ca(e.object) && e.object.material.opacity > .2 || /Glass|Windscreen/.test(e.object.name))?.object.userData.part;
+			if (B[a]?.open) return K(a, !oo.isOpen(a)), a;
 		},
 		paint(e, t = .5) {
-			let n = R("Paint");
-			n.color.copy(Array.isArray(e) ? oe(e) : new V(e)), n.metalness = t;
-			let r = on?.mats.Paint;
-			r && (r.color.copy(n.color), r.metalness = t), S = 3;
+			let n = se("Paint");
+			n.color.copy(Array.isArray(e) ? L(e) : new V(e)), n.metalness = t;
+			let r = er?.mats.Paint;
+			r && (r.color.copy(n.color), r.metalness = t), C = 3;
 		},
 		async place(e) {
-			if (e === b) return;
-			let t = d2[e];
+			if (e === S) return;
+			let t = e4[e];
 			if (!t) return;
-			let n = b, r;
-			b = e;
+			let n = S, r;
+			S = e;
 			try {
-				r = await u.get(e, t);
+				r = await d.get(e, t);
 			} catch (t) {
-				throw b === e && (b = n), t;
+				throw S === e && (S = n), t;
 			}
-			b === e && (s.environment = r.env, s.background = new V("#0c0e12"), s.environmentRotation.set(0, t.turn ?? 0, 0), o.toneMappingExposure = t.exposure, u.use(r, t), ie.visible = !u.room.visible, t.ground && (ie.material.color.set(t.ground), ie.material.roughness = P.material.roughness = t.rough), s.environmentIntensity = t.gain ?? 1, await o.compileAsync(s, c).catch(() => {}), S = 3);
+			S === e && (c.environment = r.env, c.background = new V("#0c0e12"), c.environmentRotation.set(0, t.turn ?? 0, 0), s.toneMappingExposure = t.exposure, d.use(r, t), ae.visible = !d.room.visible, t.ground && (ae.material.color.set(t.ground), ae.material.roughness = P.material.roughness = t.rough), c.environmentIntensity = t.gain ?? 1, await s.compileAsync(c, l).catch(() => {}), C = 3);
 		},
 		lift(e, t) {
-			ii = e, t && (ni = e, oi()), S = Math.max(S, 2);
+			ci = e, t && (si = e, X()), C = Math.max(C, 2);
 		},
 		lamps(e) {
-			_.lamps = +!!e, S = 3;
+			v.lamps = +!!e, C = 3;
 		},
 		drive(e) {
-			_.speed = e ? 16 : 0, S = 3;
+			v.speed = e ? 16 : 0, C = 3;
 		},
 		lens(e) {
 			let t = 2 * Math.atan(12 / e) * 180 / Math.PI;
-			if (G.inside) {
-				c.fov = t, c.updateProjectionMatrix(), S = 3;
+			if (J.inside) {
+				l.fov = t, l.updateProjectionMatrix(), C = 3;
 				return;
 			}
-			let n = c.position.distanceTo(d.target), r = Math.tan(c.fov * Math.PI / 360) / Math.tan(t * Math.PI / 360);
-			c.fov = t, d.minDistance = 1, d.maxDistance = 40, c.position.sub(d.target).setLength(n * r).add(d.target), d.minDistance = n * r * .5, d.maxDistance = n * r * 1.9, c.updateProjectionMatrix(), S = 3;
+			let n = l.position.distanceTo(f.target), r = Math.tan(l.fov * Math.PI / 360) / Math.tan(t * Math.PI / 360);
+			l.fov = t, f.minDistance = 1, f.maxDistance = 40, l.position.sub(f.target).setLength(n * r).add(f.target), f.minDistance = n * r * .5, f.maxDistance = n * r * 1.9, l.updateProjectionMatrix(), C = 3;
 		},
 		zoom(e) {
-			c.position.sub(d.target).setLength(un.clamp(c.position.distanceTo(d.target) * e, d.minDistance, d.maxDistance)).add(d.target), S = 3;
+			l.position.sub(f.target).setLength(un.clamp(l.position.distanceTo(f.target) * e, f.minDistance, f.maxDistance)).add(f.target), C = 3;
 		},
 		view(e, t, n) {
-			A = !0, c.position.set(Math.sin(e) * Math.cos(t), Math.sin(t), Math.cos(e) * Math.cos(t)).multiplyScalar(n * j).add(d.target), S = 3;
+			j = !0, l.position.set(Math.sin(e) * Math.cos(t), Math.sin(t), Math.cos(e) * Math.cos(t)).multiplyScalar(n * ne).add(f.target), C = 3;
 		},
 		size() {
-			if (!O) return;
+			if (!A) return;
 			let t = e.clientWidth, n = e.clientHeight;
 			if (!t || !n) return;
-			let i = t / n, a = Math.min(t2, Math.max(1, 1.16 / i));
-			i !== c.aspect && !E && G.name === "outside" && (c.fov = n2(26, Math.max(1, 1.16 / i))), A || c.position.sub(d.target).multiplyScalar(a / j).add(d.target), j = a, E || (d.maxDistance = 9.5 * a), c.aspect = i, c.updateProjectionMatrix(), G.refit(), o.setPixelRatio(Math.min(devicePixelRatio, r ? 1.75 : 2, Math.sqrt((r ? 22e5 : 37e5) / (t * n))) * ee), o.setSize(t, n, !1), S = 3;
+			let i = t / n, a = Math.min(n2, Math.max(1, 1.16 / i));
+			i !== l.aspect && !D && J.name === "outside" && (l.fov = r2(26, Math.max(1, 1.16 / i))), j || l.position.sub(f.target).multiplyScalar(a / ne).add(f.target), ne = a, D || (f.maxDistance = 9.5 * a), l.aspect = i, l.updateProjectionMatrix(), J.refit(), s.setPixelRatio(Math.min(devicePixelRatio, r ? 1.75 : 2, Math.sqrt((r ? 22e5 : 37e5) / (t * n))) * k), s.setSize(t, n, !1), C = 3;
 		},
 		async photo(t, n, r, i) {
-			A = !0;
-			let a = ni;
-			ni = 0, oi();
-			let l = o.getPixelRatio(), u = c.aspect, d = c.fov, f = e.clientWidth, p = e.clientHeight, m = r[0] / r[1], h = Math.min(1, u / m);
-			if (c.fov = 2 * Math.atan(Math.tan(d * Math.PI / 360) * h) * 180 / Math.PI, c.aspect = m, c.updateProjectionMatrix(), o.setPixelRatio(1), o.setSize(t, n, !1), ur = 0, ar) for (let e = 0; e < Y; e++) si();
-			else o.render(s, c);
+			j = !0;
+			let a = si;
+			si = 0, X();
+			let o = s.getPixelRatio(), u = l.aspect, d = l.fov, f = e.clientWidth, p = e.clientHeight, m = r[0] / r[1], h = Math.min(1, u / m);
+			if (l.fov = 2 * Math.atan(Math.tan(d * Math.PI / 360) * h) * 180 / Math.PI, l.aspect = m, l.updateProjectionMatrix(), s.setPixelRatio(1), s.setSize(t, n, !1), ni = 0, lr) for (let e = 0; e < ii; e++) sa();
+			else s.render(c, l);
 			let g = document.createElement("canvas");
 			g.width = t, g.height = n;
 			let _ = g.getContext("2d");
 			_.drawImage(e, 0, 0, t, n);
 			let v = Math.round(Math.min(t, n) / 46);
-			return _.font = `600 ${v}px Hanken, sans-serif`, _.fillStyle = "rgba(255,255,255,.82)", _.shadowColor = "rgba(0,0,0,.6)", _.shadowBlur = v * .5, _.fillText(i, v * 1.4, n - v * 1.3), c.aspect = u, c.fov = d, c.updateProjectionMatrix(), o.setPixelRatio(l), o.setSize(f, p, !1), ni = a, oi(), S = 3, new Promise((e) => g.toBlob(e, "image/png"));
+			return _.font = `600 ${v}px Hanken, sans-serif`, _.fillStyle = "rgba(255,255,255,.82)", _.shadowColor = "rgba(0,0,0,.6)", _.shadowBlur = v * .5, _.fillText(i, v * 1.4, n - v * 1.3), l.aspect = u, l.fov = d, l.updateProjectionMatrix(), s.setPixelRatio(o), s.setSize(f, p, !1), si = a, X(), C = 3, new Promise((e) => g.toBlob(e, "image/png"));
 		},
 		turn(e, t) {
-			if (A = !0, G.busy) return;
-			if (G.inside) {
-				let n = d.target.clone().sub(c.position), r = n.length(), i = un.clamp(Math.asin(n.y / r) - t, -.7, .6), a = Math.atan2(n.x, n.z) + e;
-				d.target.set(Math.sin(a) * Math.cos(i), Math.sin(i), Math.cos(a) * Math.cos(i)).multiplyScalar(r).add(c.position), S = 3;
+			if (j = !0, J.busy) return;
+			if (J.inside) {
+				let n = f.target.clone().sub(l.position), r = n.length(), i = un.clamp(Math.asin(n.y / r) - t, -.7, .6), a = Math.atan2(n.x, n.z) + e;
+				f.target.set(Math.sin(a) * Math.cos(i), Math.sin(i), Math.cos(a) * Math.cos(i)).multiplyScalar(r).add(l.position), C = 3;
 				return;
 			}
-			let n = c.position.clone().sub(d.target), r = n.length(), i = un.clamp(Math.asin(n.y / r) + t, .05, 1.2), a = Math.atan2(n.x, n.z) + e;
-			to.view(a, i, r / j);
+			let n = l.position.clone().sub(f.target), r = n.length(), i = un.clamp(Math.asin(n.y / r) + t, .05, 1.2), a = Math.atan2(n.x, n.z) + e;
+			oo.view(a, i, r / ne);
 		},
 		zooming(e) {
-			d.enableZoom = e;
+			f.enableZoom = e;
 		},
 		fit(e) {
-			if (G.name !== "outside") return;
-			let t = 8.2 * Math.max(1, 1.16 / e) * Math.tan(13 * Math.PI / 180) / Math.tan(c.fov * Math.PI / 360);
-			A = !0, d.minDistance = t * .35, d.maxDistance = t * 1.9, c.position.sub(d.target).setLength(t).add(d.target), S = 3;
+			if (J.name !== "outside") return;
+			let t = 8.2 * Math.max(1, 1.16 / e) * Math.tan(13 * Math.PI / 180) / Math.tan(l.fov * Math.PI / 360);
+			j = !0, f.minDistance = t * .35, f.maxDistance = t * 1.9, l.position.sub(f.target).setLength(t).add(f.target), C = 3;
 		},
 		show(e) {
-			k = e, e && (S = 3);
+			ee = e, e && (C = 3);
 		},
 		get info() {
 			return {
-				...o.info.render,
-				place: b,
-				speed: v.speed,
-				wheel: w[0].rotation.z,
-				pos: c.position.toArray(),
-				fov: c.fov
+				...s.info.render,
+				place: S,
+				speed: b.speed,
+				wheel: T[0].rotation.z,
+				pos: l.position.toArray(),
+				fov: l.fov
 			};
 		},
 		close() {
-			O = !1, lr?.dispose(), q.dispose(), o.dispose();
+			A = !1, ti?.dispose(), ur.dispose(), s.dispose();
 		}
 	};
 	e.addEventListener("webglcontextlost", (e) => {
-		e.preventDefault(), O && (O = !1, a());
+		e.preventDefault(), A && (A = !1, a());
 	});
-	let no = null;
+	let so = null;
 	e.addEventListener("pointerdown", (e) => {
-		no = [
+		so = [
 			e.clientX,
 			e.clientY,
 			performance.now()
 		];
 	}), e.addEventListener("pointerup", (e) => {
-		no && Math.hypot(e.clientX - no[0], e.clientY - no[1]) < 7 && performance.now() - no[2] < 350 && !G.busy && to.tap(e.clientX, e.clientY), no = null;
-	}), c.fov = 26, c.position.copy(e2), d.addEventListener("start", () => {
-		A = !0;
+		so && Math.hypot(e.clientX - so[0], e.clientY - so[1]) < 7 && performance.now() - so[2] < 350 && !J.busy && oo.tap(e.clientX, e.clientY), so = null;
+	}), l.fov = 26, l.position.copy(t2), f.addEventListener("start", () => {
+		j = !0;
 	});
-	let ro = c.position.clone(), io = d.target.clone();
-	d.addEventListener("change", () => {
-		ro.distanceToSquared(c.position) + io.distanceToSquared(d.target) > 1e-9 && (ro.copy(c.position), io.copy(d.target), S = Math.max(S, 2));
-	}), addEventListener("resize", to.size), to.size(), to.paint(dy[5].color, dy[5].metal), await a4(), await to.place("track"), await a4(), e.style.opacity = 0, await o.compileAsync(s, c).catch(() => {});
-	let ao = [];
-	s.traverse((e) => {
-		e.isMesh && e.visible && (e.visible = !1, ao.push(e));
+	let Q = l.position.clone(), co = f.target.clone();
+	f.addEventListener("change", () => {
+		Q.distanceToSquared(l.position) + co.distanceToSquared(f.target) > 1e-9 && (Q.copy(l.position), co.copy(f.target), C = Math.max(C, 2));
+	}), addEventListener("resize", oo.size), oo.size(), oo.paint(e2[5].color, e2[5].metal), await o4(), await oo.place("track"), await o4(), await s.compileAsync(c, l).catch(() => {});
+	let lo = [];
+	c.traverse((e) => {
+		e.isMesh && e.visible && (e.visible = !1, lo.push(e));
 	});
-	for (let e = 0; e < ao.length && O; e++) ao[e].visible = !0, (e % 3 == 2 || e === ao.length - 1) && (await a4(), o.render(s, c));
+	for (let e = 0; e < lo.length && A; e++) lo[e].visible = !0, (e % 3 == 2 || e === lo.length - 1) && (await o4(), s.render(c, l));
 	e.style.transition = "opacity .6s", e.style.opacity = 1;
-	let oo = performance.now(), Q = 0, so = (e) => {
-		let t = Math.min(.05, (e - oo) / 1e3);
-		if (oo = e, !k) return;
-		v.speed = E ? v.speed + un.clamp((_.speed - v.speed) * .9, -3.4 * t / Math.max(t, 1e-4), 2.3) * t : t4(v.speed, _.speed, .9, t), v.lamps = t4(v.lamps, _.lamps, 7, t), Math.abs(v.speed - _.speed) < .02 && (v.speed = _.speed);
-		let n = Math.abs(v.speed) > .01, r = !A && !ir, i = G.step(t);
-		r && c.position.sub(d.target).applyAxisAngle(new K(0, 1, 0), t * .1).add(d.target), i || d.update();
+	let uo = performance.now(), es = 0, ts = (e) => {
+		let t = Math.min(.05, (e - uo) / 1e3);
+		if (uo = e, !ee) return;
+		b.speed = D ? b.speed + un.clamp((v.speed - b.speed) * .9, -3.4 * t / Math.max(t, 1e-4), 2.3) * t : n4(b.speed, v.speed, .9, t), b.lamps = n4(b.lamps, v.lamps, 7, t), Math.abs(b.speed - v.speed) < .02 && (b.speed = v.speed);
+		let n = Math.abs(b.speed) > .01, r = !j && !sr, i = J.step(t);
+		r && l.position.sub(f.target).applyAxisAngle(new G(0, 1, 0), t * .1).add(f.target), i || f.update();
 		let a = i;
 		{
-			let e = E ? 0 : ii;
-			Math.abs(e - ni) > 1e-4 && (ni = ir ? e : t4(ni, e, 5, t), Math.abs(e - ni) < 2e-4 && (ni = e), oi(), a = !0);
+			let e = D ? 0 : ci;
+			Math.abs(e - si) > 1e-4 && (si = sr ? e : n4(si, e, 5, t), Math.abs(e - si) < 2e-4 && (si = e), X(), a = !0);
 		}
 		for (let e in B) {
 			let n = B[e];
 			if (!n.open || Math.abs(n.want - n.now / n.open) < 1e-4) continue;
-			let r = t4(n.now / n.open, n.want, ir ? 60 : e === "Bonnet" || e === "Boot" ? 3.4 : 4.2, t);
-			n.now = (Math.abs(r - n.want) < .0015 ? n.want : r) * n.open, rn(e), a = !0;
+			let r = n4(n.now / n.open, n.want, sr ? 60 : e === "Bonnet" || e === "Boot" ? 3.4 : 4.2, t);
+			n.now = (Math.abs(r - n.want) < .0015 ? n.want : r) * n.open, cn(e), a = !0;
 		}
-		if (on) {
-			let e = on.U, n = E?.place ?? d2[b] ?? d2.studio, r = Math.max(...[
+		if (er) {
+			let e = er.U, n = D?.place ?? e4[S] ?? e4.studio, r = Math.max(...[
 				"DoorFR",
 				"DoorFL",
 				"DoorRR",
 				"DoorRL"
-			].map((e) => B[e].now / B[e].open)), i = G.inside ? (n.inside ?? 2) * (G.name === "rear" && (n.screens ?? 0) > .7 ? 2.6 : 1.35) : G.name === "outside" ? 1 : G.name === "boot" ? 1.7 : 1.25;
-			v.gain = t4(v.gain, i, 3, t), v.lamp = t4(v.lamp, +(r > .1), 3, t), (Math.abs(v.gain - i) > .01 || Math.abs(v.lamp - +(r > .1)) > .01) && (a = !0), e.uGain.value = v.gain, e.uOpen.value = r * .7, e.uSeal.value = G.inside ? 1 - un.smoothstep(r, .02, .3) : 0, I.uStill.value = G.inside && !E && dn.uSharpOn.value > 0 ? 1 : 0, I.uOwn.value.copy(T.Paint.color), e.uLamp.value = Math.max(v.lamp * (n.lamp ?? .3), G.name === "rear" && (n.screens ?? 0) > .7 ? .1 : 0), e.uScreens.value = n.screens ?? .25, e.uBoot.value = B.Boot.now / B.Boot.open * (.35 + (n.lamp ?? .3) * .6), on.look("Roof_Lens").emissiveIntensity = v.lamp * 2.2, on.look("Switch_Ink").emissiveIntensity = (n.screens ?? 0) * .55, B.Prop.node.visible = B.Bonnet.now / B.Bonnet.open > .93, er.speed = v.speed * 3.6, er.gear = v.speed < -.05 ? "R" : v.speed < .1 ? E ? "D1" : "P" : `D${E?.gear ?? 1 + Math.min(5, Math.floor(v.speed / 5))}`, er.rpm = E?.rpm ?? (v.speed < .1 ? 850 : 1300 + v.speed % 5 * 260), er.trip += v.speed * t / 1e3, nr();
+			].map((e) => B[e].now / B[e].open)), i = J.inside ? (n.inside ?? 2) * (J.name === "rear" && (n.screens ?? 0) > .7 ? 2.6 : 1.35) : J.name === "outside" ? 1 : J.name === "boot" ? 1.7 : 1.25;
+			b.gain = n4(b.gain, i, 3, t), b.lamp = n4(b.lamp, +(r > .1), 3, t), (Math.abs(b.gain - i) > .01 || Math.abs(b.lamp - +(r > .1)) > .01) && (a = !0), e.uGain.value = b.gain, e.uOpen.value = r * .7, e.uSeal.value = J.inside ? 1 - un.smoothstep(r, .02, .3) : 0, oe.uStill.value = J.inside && !D && dn.uSharpOn.value > 0 ? 1 : 0, oe.uOwn.value.copy(E.Paint.color), e.uLamp.value = Math.max(b.lamp * (n.lamp ?? .3), J.name === "rear" && (n.screens ?? 0) > .7 ? .1 : 0), e.uScreens.value = n.screens ?? .25, e.uBoot.value = B.Boot.now / B.Boot.open * (.35 + (n.lamp ?? .3) * .6), er.look("Roof_Lens").emissiveIntensity = b.lamp * 2.2, er.look("Switch_Ink").emissiveIntensity = (n.screens ?? 0) * .55, B.Prop.node.visible = B.Bonnet.now / B.Bonnet.open > .93, ar.speed = b.speed * 3.6, ar.gear = b.speed < -.05 ? "R" : b.speed < .1 ? D ? "D1" : "P" : `D${D?.gear ?? 1 + Math.min(5, Math.floor(b.speed / 5))}`, ar.rpm = D?.rpm ?? (b.speed < .1 ? 850 : 1300 + b.speed % 5 * 260), ar.trip += b.speed * t / 1e3, or();
 		}
-		let l = G.name === "outside", f = (e) => !B[e]?.now;
-		if (ua("bay", !(f("Bonnet") && f("Boot") && (l || G.inside))), ua("cabin", !(E && E.name !== "yard" && l && !G.busy && [
+		let o = J.name === "outside", u = (e) => !B[e]?.now;
+		if (ro("bay", !(u("Bonnet") && u("Boot") && (o || J.inside))), ro("cabin", !(D && D.name !== "yard" && o && !J.busy && [
 			"DoorFR",
 			"DoorFL",
 			"DoorRR",
 			"DoorRL",
 			"Boot"
-		].every(f))), n) {
-			C -= v.speed / e4 * t;
-			for (let e of w) e.rotation.z = C;
-			P.material.map.offset.x = (P.material.map.offset.x + v.speed * t / (44 / 6)) % 1, m.position.y = Math.sin(e / 143) * .0016 * Math.min(1, v.speed / 8) + Math.sin(e / 59) * 8e-4;
+		].every(u))), n) {
+			w -= b.speed / t4 * t;
+			for (let e of T) e.rotation.z = w;
+			P.material.map.offset.x = (P.material.map.offset.x + b.speed * t / (44 / 6)) % 1, _.position.y = Math.sin(e / 143) * .0016 * Math.min(1, b.speed / 8) + Math.sin(e / 59) * 8e-4;
 		}
-		P.material.opacity = Math.min(1, Math.abs(v.speed) / 5), P.visible = n && !E, E && E.step(t);
-		let p = v.lamps;
-		R("Light_Guide").emissiveIntensity = .05 + 3.2 * p, R("Projector_Lens").emissiveIntensity = .05 + 1.6 * p;
-		let h = da.signal, g = h?.stop ?? 0;
-		dn.uSignal.value.set(h?.left ?? 0, h?.right ?? 0, h?.back ?? 0), R("Tail_Red").emissiveIntensity = Math.max(.16 * p, g * .9), R("Bright_Bar").emissiveIntensity = Math.max(1.5 * p, g * 4.2), (E || a) && dn.uBodyInv.value.copy(m.matrixWorld).invert(), u.sun.intensity && (a || S > 1) && (o.shadowMap.needsUpdate = !0), n || r || a || E || S > 0 || Math.abs(v.lamps - _.lamps) > .004 ? (o.render(s, c), S--, ur = 0) : ar && ur < Y && si();
+		P.material.opacity = Math.min(1, Math.abs(b.speed) / 5), P.visible = n && !D, D && D.step(t);
+		let p = b.lamps;
+		se("Light_Guide").emissiveIntensity = .05 + 3.2 * p, se("Projector_Lens").emissiveIntensity = .05 + 1.6 * p;
+		let m = io.signal, h = m?.stop ?? 0;
+		dn.uSignal.value.set(m?.left ?? 0, m?.right ?? 0, m?.back ?? 0), se("Tail_Red").emissiveIntensity = Math.max(.16 * p, h * .9), se("Bright_Bar").emissiveIntensity = Math.max(1.5 * p, h * 4.2), (D || a) && dn.uBodyInv.value.copy(_.matrixWorld).invert(), d.sun.intensity && (a || C > 1) && (s.shadowMap.needsUpdate = !0), n || r || a || D || C > 0 || Math.abs(b.lamps - v.lamps) > .004 ? (s.render(c, l), C--, ni = 0) : lr && ni < ii && sa();
 	};
 	return (function e(t) {
-		if (O) {
-			if (requestAnimationFrame(e), di.length) {
+		if (A) {
+			if (requestAnimationFrame(e), Z.length) {
 				let e = performance.now();
 				do
-					di.shift()();
-				while (di.length && performance.now() - e < 6);
-				S = Math.max(S, 1), ur = 0;
+					Z.shift()();
+				while (Z.length && performance.now() - e < 6);
+				C = Math.max(C, 1), ni = 0;
 			}
-			if (nn) oo = t;
+			if (rn && !sn) {
+				let e = rn;
+				rn = null, e();
+			}
+			if (sn) uo = t;
 			else try {
-				so(t), Q = 0;
+				ts(t), es = 0;
 			} catch (e) {
-				Q++ || console.error(e), Q === 20 && to.onFault?.(e);
+				es++ || console.error(e), es === 20 && oo.onFault?.(e);
 			}
 		}
-	})(oo), to;
+	})(uo), oo;
 }
-export { dy as PAINTS, o4 as open };
+export { e2 as PAINTS, s4 as open };

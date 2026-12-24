@@ -13,7 +13,7 @@ if any(f.startswith('.env') for f in os.listdir(O)): raise SystemExit('a private
 import hashlib, glob
 code = sorted(f for f in glob.glob(O + '/*.js') + glob.glob(O + '/studio/*.js') + [O + '/style.css', O + '/index.html']); mark = hashlib.sha256(b''.join(open(f, 'rb').read() for f in code)).hexdigest()[:8]
 for f in code:
-    t = open(f, encoding='utf-8').read(); t = re.sub(r"""((?:from ?|import\(?|src=|href=)(["'`]))((?:\./)?(?:studio/)?[\w.-]+\.(?:js|css))\2""", lambda m: f'{m[1]}{m[3]}?r={mark}{m[2]}', t); open(f, 'w', encoding='utf-8').write(t)
+    t = open(f, encoding='utf-8').read(); t = re.sub(r"""((?:from ?|import\(?|src=|href=)(["'`]))((?:\./)?(?:studio/)?[\w.-]+\.(?:js|css))\2""", lambda m: f'{m[1]}{m[3]}?r={mark}{m[2]}', t); t = re.sub(r"""(['"])(\./studio/[\w.-]+\.js)\1""", lambda m: f'{m[1]}{m[2]}?r={mark}{m[1]}', t); open(f, 'w', encoding='utf-8').write(t)
 bad, size, n = [], 0, 0
 for d, _, F in os.walk(O):
     if '.vercel' in d: continue

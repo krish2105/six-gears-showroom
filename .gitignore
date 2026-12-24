@@ -29,3 +29,10 @@ __pycache__/
 
 # the first film player, kept only on the computer that made it
 /old-page/
+
+# the film "Some alarms are worth it": its pictures, sound, screens and videos are made again by the scripts; notes for posting stay at home
+/ad/frames/
+/ad/out/
+/ad/screens/
+/ad/POST.md
+/reel/key/

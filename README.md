@@ -14,6 +14,12 @@ A car showroom you can scroll: six colours, a light tunnel, an evening road and 
 
 The 42-second reel, with sound, is in the [latest release](../../releases/latest).
 
+## The film: "Some alarms are worth it"
+
+![Sixteen moments from the film](docs/film.jpg)
+
+A 30-second fan film about an early morning drive, made by Krishna Mathur. Upright, 1080 x 1920, 900 pictures at 30 a second, every one rendered in Blender Cycles: a dark studio, a mountain bend before the sun, then an open road at sunrise. The sound and the music are made by a script too. The story, shot by shot, is in [ad/STORY.md](ad/STORY.md). Unofficial fan film, not linked to Volkswagen.
+
 ## Run the page
 
 You need [Node.js](https://nodejs.org) 22 or newer.
@@ -50,6 +56,7 @@ In Chrome at phone size on a slowed connection, the live page went from about 4 
 - The cabin, the engine bay, the new face and each road load only when they are needed.
 - If pictures start to come late, the page lowers its sharpness a little, and raises it again when there is time to spare.
 - The next road is put together out of sight, a few milliseconds of work before each picture, while the old one keeps moving. Then they change places in one moment, so there is no loading screen between roads. While you drive, the other roads are fetched quietly.
+- The 3D car never leaves an empty stage. A ready-made picture of the first view (60 KB, made by `site3d/still.mjs` with the site's own engine) stands there at once, the light car (3 MB) takes over, and on computers the fine car changes places with it between two pictures. `site3d/swap.mjs` checks that nothing but the detail changes, and `site3d/arrive.mjs` shows second by second what a visitor sees.
 - A page that stayed open while a new version was published notices it and loads the new one, but never while you are driving.
 
 On a MacBook Pro with an M4 Pro, all thirteen roads, seen from behind, from the side and from the driver's seat, measured 62 to 63 pictures a second, in a 1440 x 860 window drawn at 2489 x 1486 and with the phone version at phone size. `node site3d/pace.mjs 1440 860 jln ladakh coast` measures it again for the roads you name.
@@ -71,6 +78,7 @@ Photo: [Dairokkan9, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2
 | `site3d/` | Takes the car out of Blender for the live 3D view and the phone view |
 | `site3d/world/` | Builds the thirteen roads and works out their light |
 | `site3d/drive/` | Drives the car along them: road, rain, mirrors, traffic and sound |
+| `ad/` | The film "Some alarms are worth it": story, shots, sound, titles and cut |
 | `compare/` | Real photo beside our model |
 
 ## Make it again
@@ -139,6 +147,16 @@ cd reel && ./all.sh desk && ./edit.sh
 
 ```bash
 cd reel && node clip.mjs all && ./lap.sh && node sound.mjs reel && node cut.mjs reel && ./join.sh reel
+```
+
+9. Make the film. It needs the car from step 1, the page running (`npm start`) for the car's displays, and the Poly Haven files named in [CREDITS.md](CREDITS.md), with the two places as 8K HDR files in `renders/polyhaven/places/`. Each shot runs in a Blender of its own, pictures that exist are kept, and all sixteen shots take a few hours. `ad/check.py` looks for missing, flat and doubled pictures, and `finish.sh` adds sound and titles and writes the videos and the cover to `ad/out/`:
+
+```bash
+node ad/screens.mjs && python3 ad/ground.py && python3 ad/ground.py pink_sunrise_8k && $BLENDER -b --factory-startup -P ad/half.py
+```
+
+```bash
+OUT=full PCT=100 SPP=48 ad/all.sh 1 S1 S2 S3 S4 S5 S6 D1 D2 M1 M2 M3 M4 M5 P1 H E && python3 ad/check.py full 1 && ad/finish.sh python3
 ```
 
 To press every button and check many window sizes, start the page with `npm start`, then:

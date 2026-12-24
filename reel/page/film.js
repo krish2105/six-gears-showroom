@@ -46,7 +46,7 @@ export async function openFilm(base = 'film/') {
     const near = (t, from, to) => { for (let k = from; k <= to; k += 8) { const i = at + k * dir; if (i < 0 || i >= N) break; const s = Math.floor(i / t.t.seg); if (!asked.has(t.name + s)) return [t, s] } }
     const rest = (t) => { const L = Math.ceil(N / t.t.seg), h = Math.floor(at / t.t.seg); for (let k = 0; k < L; k++) for (const s of dir > 0 ? [h + k, h - k] : [h - k, h + k]) if (s >= 0 && s < L && !asked.has(t.name + s)) return [t, s] }
     // a moving picture beats a sharp one: while the tiny film is not all here, the sharp one gets one lane, and only when the visitor is slow enough to see it
-    const l = near(lo, 0, 280) ?? (fast < 1.2 && sharp < 1 ? near(hd, 0, 24) : null) ?? rest(lo); if (l) return l; if (lo.seg.size < Math.ceil(N / lo.t.seg)) return null; return near(hd, 0, 160) ?? rest(hd)
+    const l = near(lo, 0, 280) ?? (fast < 1.2 && sharp < 1 ? near(hd, 0, 24) : null) ?? rest(lo); if (l) return l; if (lo.seg.size < Math.ceil(N / lo.t.seg)) return null; return near(hd, 0, 64) ?? (window.carEarly?.(), near(hd, 0, 160)) ?? (window.carEarly?.() ? null : rest(hd))
   }
   const load = ([t, s], tries = 0) => { asked.add(t.name + s); jobs++; if (t === hd) sharp++; fetch(`${base}${ix.v}/${t.name}${String(s).padStart(2, '0')}.bin`).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer() }).then((b) => { t.seg.set(s, b); film.news = true }).catch(() => setTimeout(() => asked.delete(t.name + s), 1200)).finally(() => { jobs--; if (t === hd) sharp--; feed() }) }
   const feed = () => { if (window.carFirst?.()) return setTimeout(feed, 250); while (jobs < 4) { const p = pick(); if (!p) return; load(p) } }
