@@ -1,7 +1,7 @@
 """24 to 32 s: out of the tunnel at dusk, along the sea, camera climbs to straight above, the car stops between two rows under a lit sign."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stage import *
-N = 240; ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []; STOP = 118.; HDR = os.path.join(HERE, 'page', 'hdri', 'golden-hour.hdr')
+N = 240; ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []; STOP = 118.; HDR = os.path.join(HERE, '..', 'renders', 'polyhaven', 'golden-hour.hdr')
 
 
 def sky(turn, k=1., tint=(.62, .74, 1.)):
@@ -54,7 +54,7 @@ def build():
         l = bpy.data.lights.new('Beam', 'SPOT'); l.energy = 5200; l.color = (.88, .94, 1.); l.spot_size = math.radians(46); l.spot_blend = .85; l.shadow_soft_size = .05; o = bpy.data.objects.new('Beam', l); bpy.context.scene.collection.objects.link(o); o.parent = root; o.location = (2.28, y, .70); o.rotation_euler = (Vector((13, y * .9, -.72))).to_track_quat('-Z', 'Y').to_euler()
     g = bpy.data.lights.new('Tail_Glow', 'AREA'); g.shape = 'RECTANGLE'; g.size, g.size_y = 1.4, .15; g.energy = 26; g.color = (1, .02, .012); o = bpy.data.objects.new('Tail_Glow', g); bpy.context.scene.collection.objects.link(o); o.parent = root; o.visible_glossy = False; o.location = (-2.36, 0, .80); o.rotation_euler = Vector((-1, 0, -.75)).to_track_quat('-Z', 'Y').to_euler()
     # ---- road, kerbs, rail, sea on the left, planted slope on the right
-    asp = asphalt(); white = S.mat('Road_White', (.74, .74, .70), .55); conc = S.mat('Concrete', (.24, .24, .245), .72); dark = S.mat('Hall_Dark', (.020, .021, .024), .38); steel = S.mat('Rail', (.42, .44, .46), .32, .9); x0 = STOP + 13.5
+    asp = asphalt(); white = S.mat('Road_White', (.74, .74, .70), .55); conc = S.mat('Concrete', (.24, .24, .245), .72); from finish import cast; cast(conc, True); dark = S.mat('Hall_Dark', (.020, .021, .024), .38); steel = S.mat('Rail', (.42, .44, .46), .32, .9); x0 = STOP + 13.5
     obj('Sea', [(-900, 5.6, -5.2), (3000, 5.6, -5.2), (3000, 4000, -5.2), (-900, 4000, -5.2)], [(0, 1, 2, 3)], sea()); obj('Sea_2', [(-900, -4000, -5.2), (3000, -4000, -5.2), (3000, -5.6, -5.2), (-900, -5.6, -5.2)], [(0, 1, 2, 3)], bpy.data.materials['Sea'])
     A = STOP - 26; obj('Road', [(-130, -5.2, 0), (A, -5.2, 0), (A, 5.2, 0), (-130, 5.2, 0)], [(0, 1, 2, 3)], asp); obj('Court', [(A, -27, 0), (x0 + 30, -27, 0), (x0 + 30, 27, 0), (A, 27, 0)], [(0, 1, 2, 3)], asp)
     for s in (-1, 1):

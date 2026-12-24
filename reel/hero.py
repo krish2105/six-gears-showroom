@@ -1,6 +1,7 @@
 """0 to 8 s: six gears, six colours. blender -b -P hero.py -- [first last step]   (frame = gear * LEN + n)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stage import *
+from finish import cast
 LEN = 40; ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 YAW = math.radians(-24); DIR = np.array([math.cos(YAW), math.sin(YAW), 0]); MID = np.array([.15, -.35, 0]); D0 = 15.
 
@@ -13,14 +14,29 @@ def path(t):
 def leave(t): return 11. * np.clip(np.asarray(t, float) / .55, 0, 1.6) ** 2.1
 
 
-def ribbed_wall(m):
-    """Upright half-round slats on a gentle curve behind the letters."""
-    n, R, V, F = 230, 26., [], []; k = 7
+def curved_wall(m):
+    """A tall cast wall on a gentle curve: big slabs with open joints and tie holes."""
+    R, n, seams = 26., 15, []; H1, H2 = 2.55, 5.6
     for i in range(n):
-        a = (i / (n - 1) - .5) * 1.25; c = np.array([R * math.sin(a), 5.6 - R + R * math.cos(a), 0]); t = np.array([math.cos(a), -math.sin(a), 0]); nn = np.array([-math.sin(a), -math.cos(a), 0]); w = R * 1.25 / n / 2 * .92; b = len(V)
-        for z in (0., 5.2): V += [c + t * w * -math.cos(math.pi * j / (k - 1)) + nn * w * .85 * math.sin(math.pi * j / (k - 1)) + [0, 0, z] for j in range(k)]
-        F += [(b + j, b + j + 1, b + k + j + 1, b + k + j) for j in range(k - 1)]
-    o = obj('Slats', V, F, m, True); obj('Wall_Back', [(-22, 5.75, 0), (22, 5.75, 0), (22, 5.75, 6), (-22, 5.75, 6)], [(0, 1, 2, 3)], m); return o
+        for z0, z1 in ((0., H1 - .012), (H1 + .012, H2)):
+            a0, a1 = (i / n - .5) * 1.25 + .0005, ((i + 1) / n - .5) * 1.25 - .0005
+            V = []; k = 9
+            for z in (z0, z1): V += [(R * math.sin(a), 5.6 - R + R * math.cos(a), z) for a in np.linspace(a0, a1, k)]
+            o = obj('Slab', V, [(q, q + 1, k + q + 1, k + q) for q in range(k - 1)], m, True); y = o.modifiers.new('Thick', 'SOLIDIFY'); y.thickness = .06; y.offset = 1.
+            for h in (z0 + .42, z1 - .42):
+                for a in (a0 + .012, a1 - .012): c = np.array([R * math.sin(a), 5.6 - R + R * math.cos(a)]); hole = cube('Tie_Hole', (.045, .02, .045), (c[0], c[1] - .003, h), S.mat('Hole', (.004, .004, .004), .9), .02); hole.rotation_euler = (0, 0, -a)
+    obj('Wall_Back', [(-22, 5.85, 0), (22, 5.85, 0), (22, 5.85, 6), (-22, 5.85, 6)], [(0, 1, 2, 3)], S.mat('Hole', (.004, .004, .004), .9))
+
+
+def hall_floor():
+    """Polished concrete, a little damp: clear reflections in the wet patches, soft ones where it has dried."""
+    from finish import Net
+    m = bpy.data.materials.new('Hall_Floor'); m.use_nodes = True; N = Net(m.node_tree); b = m.node_tree.nodes['Principled BSDF']; pos = N.node('TexCoord').outputs['Object']
+    def noise(sc, det, rough=.55): t = N.node('TexNoise'); N.put(t.inputs['Vector'], pos); t.inputs['Scale'].default_value = sc; t.inputs['Detail'].default_value = det; t.inputs['Roughness'].default_value = rough; return t.outputs[0]
+    big, fine, speck = noise(.42, 6), noise(5.5, 9, .65), noise(130, 3); wet = N.range(N.math('ADD', big, N.math('MULTIPLY', N.math('SUBTRACT', fine, .5), .22)), .44, .60, 0., 1.)
+    c = N.mix(N.range(fine, .3, .7, 0., 1.), (.030, .030, .031, 1), (.056, .055, .054, 1)); c = N.mix(N.math('MULTIPLY', wet, .55), c, (.010, .010, .011, 1)); N.put(b.inputs['Base Color'], c); N.put(b.inputs['Roughness'], N.mix(wet, (.24, .24, .24, 1), (.10, .10, .10, 1)))
+    b.inputs['Coat Weight'].default_value = 1.; b.inputs['Coat IOR'].default_value = 1.5; N.put(b.inputs['Coat Roughness'], N.math('ADD', .018, N.math('MULTIPLY', N.math('SUBTRACT', 1., wet), N.range(fine, .3, .7, .06, .15))))
+    bp = N.node('Bump'); bp.inputs['Strength'].default_value = .25; bp.inputs['Distance'].default_value = .0012; N.put(bp.inputs['Height'], N.math('ADD', N.math('MULTIPLY', speck, .5), fine)); N.put(b.inputs['Normal'], bp.outputs[0]); s = 40.; return obj('Floor', [(-s, -s, 0), (s, -s, 0), (s, s, 0), (-s, s, 0)], [(0, 1, 2, 3)], m)
 
 
 def two_colour(name, rough, metal=0.):
@@ -31,7 +47,7 @@ def two_colour(name, rough, metal=0.):
 
 def build(g):
     clean(); M, car, piv = load_car(); fr = np.arange(-1, LEN + 2); t = fr / FPS; world(); f0 = g * LEN; F = fr + f0; old = GEARS[g - 1] if g else None
-    mirror_floor(40, (.16, .165, .175), .045); wall = two_colour('Wall', .62); ribbed_wall(wall); let = two_colour('Letters', .34)
+    hall_floor(); wall = cast(two_colour('Wall', .72)); curved_wall(wall); let = cast(two_colour('Letters', .34, .92))
     a, b = path(t), leave(t); root, shape = put_car(car, g, yaw=YAW)
     pitch = .020 * np.exp(-((t - .74) / .13) ** 2) - .007 * np.exp(-((t - .98) / .10) ** 2)
     for i, f in enumerate(F): root.location = MID + DIR * a[i]; root.keyframe_insert('location', frame=int(f)); shape.rotation_euler = (0, pitch[i], 0); shape.keyframe_insert('rotation_euler', frame=int(f))
@@ -39,17 +55,18 @@ def build(g):
     if g:
         r2, s2 = put_car(car, g - 1, yaw=YAW, lamps=1., tail=.2, name='Before')
         for i, f in enumerate(F): r2.location = MID + DIR * b[i]; r2.keyframe_insert('location', frame=int(f))
-    for k in piv: st, sp = piv[k]; key(sp, 'rotation_euler', F, (a / R_TYRE) % (2 * math.pi) if False else a / R_TYRE, 1)
+    dv = np.clip(np.diff(a) / R_TYRE, -.62, .62); turn = np.concatenate([[0.], np.cumsum(dv)]); turn += a[-1] / R_TYRE - turn[-1]  # never faster than the eye can follow: otherwise the spokes smear into a white disc
+    for k in piv: st, sp = piv[k]; key(sp, 'rotation_euler', F, turn, 1)
     for k in ('FR', 'FL'): piv[k][0].rotation_euler[2] = math.radians(-7)
     # ---- the room's colour follows the car in
     front = -11 + 25 * ease(.0, .66, t)
-    for m, c1, c0 in ((wall, tuple(v * .62 for v in GEARS[g][4]), tuple(v * .62 for v in old[4]) if g else (.012, .013, .015)), (let, tuple(min(1., v * 1.25 + .04) for v in GEARS[g][4]), tuple(min(1., v * 1.25 + .04) for v in (old[4] if g else (.02, .02, .02))))):
+    for m, c1, c0 in ((wall, tuple(v * .34 for v in GEARS[g][4]), tuple(v * .34 for v in old[4]) if g else (.012, .013, .015)), (let, tuple(v * .92 + .02 for v in GEARS[g][4]), tuple(v * .92 + .02 for v in (old[4] if g else (.02, .02, .02))))):
         nt = m.node_tree; mx = nt.nodes[m['mix']]; mx.inputs['A'].default_value = (*c0, 1); mx.inputs['B'].default_value = (*c1, 1); v = nt.nodes['Front'].outputs[0]
         for i, f in enumerate(F): v.default_value = float(front[i]); v.keyframe_insert('default_value', frame=int(f))
     # ---- letters: the old word sinks, the new one rises out of the floor
-    H = 3.05
+    H = 2.75
     for word, up in ((GEARS[g][1], True),) + (((old[1], False),) if g else ()):
-        L, w = text(word, let, H, .46, .024); y = 2.75; k_ = min(1., 10.2 / w)
+        L, w = text(word, let, H, .34, .010); y = 3.05; k_ = min(1., 9.3 / w)
         for j, (o, x) in enumerate(L):
             z = -H * 1.25 + (H * 1.25) * back(.46 + .045 * j, 1.02 + .045 * j, t, 1.1) if up else -H * 1.25 * ease(.0 + .02 * j, .26 + .02 * j, t); x0 = o.location.x * k_; o.scale = [q * k_ for q in o.scale]
             for i, f in enumerate(F): o.location = (x0 - .42, y, float(z[i])); o.keyframe_insert('location', frame=int(f))
@@ -58,9 +75,10 @@ def build(g):
     for j, (h, y, ln) in enumerate(((.42, -.90, 6.5), (.73, -.915, 9.), (1.02, -.86, 5.2))):
         q = cube(f'Streak_{j}', (1, .012, .020), (0, 0, 0), st); q.rotation_euler = (0, 0, YAW); s = 1 - ease(.40 + .08 * j, .80 + .08 * j, t); side = np.array([-DIR[1], DIR[0], 0])
         for i, f in enumerate(F): L_ = max(1e-3, ln * s[i]); q.scale = (L_, 1, 1 if s[i] > .002 else .001); q.location = MID + DIR * (a[i] - 2.25 - L_ / 2) + side * y * .92 + np.array([0, 0, h if s[i] > .002 else -2]); q.keyframe_insert('location', frame=int(f)); q.keyframe_insert('scale', frame=int(f))
-    # ---- light: a long tube overhead you can see, a wash on the wall, a low strip for the body side
-    tube = cube('Tube', (9.5, .07, .07), (.2, 1.6, 3.95), emit('Tube', (1., .97, .92), 9.)); area('Over', (.1, .2, 3.9), (.1, -.1, 0), (8., 1.3), 330, (1, .975, .94)); area('Wash', (0, 3.4, 4.9), (0, 5.8, 1.6), (15, .3), 430, (1, .98, .95)); area('Side', (2.6, -6.6, 2.1), (0, 0, .6), (6.5, .5), 170, (.96, .98, 1)); area('Low', (-6.6, -4.4, .95), (0, -.7, .55), (4.6, 1.5), 210, (1, .99, .97)); area('Nose', (7.5, -3.2, 2.6), (1.8, -.6, .6), (.7, 3.), 150, (.95, .975, 1)); area('Letter', (0, -2.2, 5.2), (0, 2.8, 1.2), (9, .5), 230)
-    dr = (F - F.min()) / FPS; cam = camera(F, np.stack([1.95 - .16 * t, -10.6 + .30 * t, .86 + 0 * t], -1), np.stack([.05 + 0 * t, 0 * t, 1.12 + 0 * t], -1), 42., np.full(len(F), 9.9), 5.6)
+    # ---- light: it all falls from above. A slot of light along the top of the wall, one big soft light over the car, thin strips to draw its edges
+    cube('Slot', (30., .10, .05), (0, 4.75, 5.35), emit('Slot', (1., .97, .92), 5.)); area('Wash', (0, 4.35, 5.5), (0, 5.45, .6), (17, .22), 520, (1, .965, .92)); area('Letter', (0, 1.55, 5.6), (0, 3.0, .9), (11, .35), 330, (1, .97, .93))
+    area('Over', (-.1, -.25, 4.5), (.1, -.25, 0), (6.4, 2.1), 280, (1, .985, .965)); area('Side', (.4, -7.8, 1.05), (0, 0, .75), (9.5, .75), 150, (.93, .965, 1)); area('Line', (-.2, -5.6, 3.3), (0, -.4, .8), (8.5, .30), 170, (1, .98, .95)); area('Tail_Edge', (-6.4, 1.2, 2.6), (-1.6, -.3, .8), (.5, 3.2), 190, (1, .95, .88)); area('Nose', (7.4, -2.6, 2.5), (1.8, -.6, .6), (.6, 3.2), 135, (.95, .975, 1)); area('Low', (-7.4, -5.0, 1.05), (0, -.7, .45), (4.4, 1.3), 120, (1, .985, .96)); area('Letters_Up', (0, 2.05, .05), (0, 3.05, 1.6), (10.5, .10), 24, (1, .93, .84))
+    cam = camera(F, np.stack([2.35 - .16 * t, -9.9 + .30 * t, .80 + 0 * t], -1), np.stack([.05 + 0 * t, 0 * t, 1.06 + 0 * t], -1), 45., np.full(len(F), 9.3), 4.)
     engine(int(os.environ.get('SPP', 24)), blur=.4, look='AgX - High Contrast', exposure=0.); return F[1:-2]
 
 

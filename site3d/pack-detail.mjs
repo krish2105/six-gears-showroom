@@ -3,6 +3,13 @@ import { createRequire } from 'node:module'; import { readFileSync, mkdirSync, s
 const need = createRequire(import.meta.url), { Document } = need('@gltf-transform/core'); const { MeshoptSimplifier } = await meshopt()
 const SRC = process.argv[2] ?? 'detail', J = JSON.parse(readFileSync(`build/${SRC}.json`)), Z = npz(readFileSync(`build/${SRC}.npz`)), out = '../reel/page/models'; mkdirSync(out, { recursive: true })
 const UV = /Seat_|Screen_|Speaker_Mesh/, SHINY = /Piano|Chrome|Satin_Silver|Decor|Screen|Mirror|Paint/, HIDDEN = /Carpet|Felt|Seat_Metal|Vent_Dark|Rubber_Mat|Engine|Alloy|Liner|Headliner/
+// the measured light still carries a little noise: every point takes the average of its neighbours that face the same way, some rounds over
+const calm = (A, I, rounds) => { const n = A.length / 11, id = new Int32Array(n), M = new Map(); let c = 0; for (let i = 0; i < n; i++) { const o = i * 11, k = `${Math.round(A[o] * 5e3)},${Math.round(A[o + 1] * 5e3)},${Math.round(A[o + 2] * 5e3)},${Math.round(A[o + 3] * 3)},${Math.round(A[o + 4] * 3)},${Math.round(A[o + 5] * 3)}`; let j = M.get(k); if (j === undefined) M.set(k, j = c++); id[i] = j }
+  const L = new Float32Array(c * 3), N = new Float32Array(c * 3), P = new Float32Array(c * 3), q = new Uint16Array(c); for (let i = 0; i < n; i++) { const j = id[i], o = i * 11; q[j]++; for (let k = 0; k < 3; k++) { L[j * 3 + k] += Math.sqrt(Math.max(0, A[o + 6 + k])); N[j * 3 + k] += A[o + 3 + k]; P[j * 3 + k] = A[o + k] } } for (let j = 0; j < c; j++) { const l = Math.hypot(N[j * 3], N[j * 3 + 1], N[j * 3 + 2]) || 1; for (let k = 0; k < 3; k++) { L[j * 3 + k] /= q[j]; N[j * 3 + k] /= l } }
+  const E = []; for (let t = 0; t < I.length; t += 3) for (let e = 0; e < 3; e++) { const a = id[I[t + e]], b = id[I[t + (e + 1) % 3]]; if (a === b) continue; const d = N[a * 3] * N[b * 3] + N[a * 3 + 1] * N[b * 3 + 1] + N[a * 3 + 2] * N[b * 3 + 2]; if (d > .8) E.push(a, b, ((d - .8) * 5) ** 2 / (1 + (Math.hypot(P[a * 3] - P[b * 3], P[a * 3 + 1] - P[b * 3 + 1], P[a * 3 + 2] - P[b * 3 + 2]) / .02) ** 2)) }
+  const e = Float32Array.from(E), S = new Float32Array(c * 3), W = new Float32Array(c); for (let g = 0; g < rounds; g++) { S.fill(0); W.fill(0); for (let t = 0; t < e.length; t += 3) { const a = e[t], b = e[t + 1], w = e[t + 2]; W[a] += w; W[b] += w; for (let k = 0; k < 3; k++) { S[a * 3 + k] += L[b * 3 + k] * w; S[b * 3 + k] += L[a * 3 + k] * w } } for (let j = 0; j < c; j++) if (W[j] > 0) for (let k = 0; k < 3; k++) L[j * 3 + k] = L[j * 3 + k] * .4 + S[j * 3 + k] / W[j] * .6 }
+  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) A[i * 11 + 6 + k] = L[id[i] * 3 + k] ** 2 }
+for (const key of J.meshes) if (!/Screen/.test(key)) calm(Z[key + '|V'], Z[key + '|I'], 24)
 async function make(file, name, err, bend, glow) {
   const doc = new Document(), buf = doc.createBuffer(), scene = doc.createScene(name), mats = {}; let before = 0, after = 0
   for (const key of J.meshes) {
@@ -22,5 +29,5 @@ async function make(file, name, err, bend, glow) {
   }
   await save(doc, `${out}/${name}.glb`, 10); console.log(name.padEnd(12), Math.round(before), '->', Math.round(after), 'triangles', (statSync(`${out}/${name}.glb`).size / 1e6).toFixed(2), 'MB')
 }
-await Promise.all([make('cabin', 'cabin', .0003, .022, .010), make('cabin', 'cabin-lite', .0011, .012, .008), make('bay', 'bay', .0004, .024, .008), make('bay', 'bay-lite', .0014, .014, .006)])
+await Promise.all([make('cabin', 'cabin', .00022, .10, .03), make('cabin', 'cabin-lite', .0009, .03, .012), make('bay', 'bay', .0004, .024, .008), make('bay', 'bay-lite', .0014, .014, .006)])
 writeFileSync(`${out}/detail.json`, JSON.stringify({ materials: J.materials, pivots: J.pivots }))

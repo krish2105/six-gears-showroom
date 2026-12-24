@@ -1,5 +1,5 @@
 import { c as e, n as t } from "./glsl.js";
-import { Cn as n, _t as r, b as i, et as a, f as o, gt as s, kn as c, nr as l, rt as u, tr as d, tt as f, u as p, zt as m } from "./three.core.js";
+import { An as n, Bt as r, _t as i, b as a, f as o, ir as s, it as c, nt as l, rr as u, tt as d, u as f, vt as p, wn as m } from "./three.core.js";
 // site3d/screens.js
 var h = "Hanken, system-ui, sans-serif", g = "Anybody, Hanken, sans-serif", _ = "#eef3f8", v = "#8f9ba8", y = "#4fb3ff", b = "#ff9a3d", x = (e, t, n, r, i, a = _, o = "left", s = h, c = 600) => {
 	e.font = `${c} ${i}px ${s}`, e.fillStyle = a, e.textAlign = o, e.textBaseline = "alphabetic", e.fillText(t, n, r);
@@ -144,14 +144,14 @@ function A(e) {
 			][e];
 		}
 	}
-	let r = new Uint8Array(k * k * 4), a = (e, n) => t[(n + k) % k * k + (e + k) % k], o = (e) => Math.max(0, Math.min(255, Math.round(e)));
-	for (let e = 0; e < k; e++) for (let t = 0; t < k; t++) r.set([
-		o(127.5 + (a(t + 1, e) - a(t - 1, e)) * 190),
-		o(127.5 + (a(t, e + 1) - a(t, e - 1)) * 190),
-		o(a(t, e) * 255),
+	let i = new Uint8Array(k * k * 4), o = (e, n) => t[(n + k) % k * k + (e + k) % k], s = (e) => Math.max(0, Math.min(255, Math.round(e)));
+	for (let e = 0; e < k; e++) for (let t = 0; t < k; t++) i.set([
+		s(127.5 + (o(t + 1, e) - o(t - 1, e)) * 190),
+		s(127.5 + (o(t, e + 1) - o(t, e - 1)) * 190),
+		s(o(t, e) * 255),
 		255
 	], (e * k + t) * 4);
-	return M(new i(r, k, k, m));
+	return M(new a(i, k, k, r));
 }
 function j(e) {
 	let t = document.createElement("canvas");
@@ -159,44 +159,44 @@ function j(e) {
 	let n = t.getContext("2d");
 	n.fillStyle = "#fff", n.fillRect(0, 0, 64, 64), n.fillStyle = "#000";
 	for (let [t, r] of [[16, 16], [48, 48]]) n.beginPath(), n.arc(t, r, e, 0, 7), n.fill();
-	return M(new p(t));
+	return M(new f(t));
 }
-var M = (e) => (e.wrapS = e.wrapT = n, e.minFilter = f, e.magFilter = a, e.generateMipmaps = !0, e.anisotropy = 8, e.needsUpdate = !0, e), N = {
+var M = (e) => (e.wrapS = e.wrapT = m, e.minFilter = l, e.magFilter = d, e.generateMipmaps = !0, e.anisotropy = 8, e.needsUpdate = !0, e), N = {
 	Seat_Outer: [
 		"pebble",
-		.04,
-		.34,
-		.25
+		.03,
+		.46,
+		.34
 	],
 	Seat_Centre: [
 		"pebble",
-		.04,
-		.26,
-		.1
+		.03,
+		.38,
+		.22
 	],
 	Seat_Side: [
 		"pebble",
-		.04,
-		.3,
-		.14
+		.03,
+		.42,
+		.26
 	],
 	Soft_Black: [
 		"pebble",
-		.026,
-		.34,
-		.25
+		.021,
+		.46,
+		.34
 	],
 	Soft_Cream: [
 		"pebble",
-		.026,
-		.26,
-		.1
+		.019,
+		.34,
+		.18
 	],
 	Dash_Grey: [
 		"pebble",
-		.018,
-		.14,
-		0
+		.02,
+		.26,
+		.1
 	],
 	Wheel_Leather: [
 		"pebble",
@@ -242,9 +242,9 @@ var M = (e) => (e.wrapS = e.wrapT = n, e.minFilter = f, e.magFilter = a, e.gener
 	],
 	Headliner: [
 		"fuzz",
-		.03,
-		.3,
-		.12
+		.022,
+		.55,
+		.35
 	],
 	Rubber_Mat: [
 		"fuzz",
@@ -271,42 +271,42 @@ var M = (e) => (e.wrapS = e.wrapT = n, e.minFilter = f, e.magFilter = a, e.gener
 		.3
 	]
 }, P = /Screen|Piano|Chrome|Satin|Paint|Mirror/;
-function F(n, i) {
-	let a = {
+function F(r, a) {
+	let l = {
 		uGain: { value: 1 },
 		uLift: { value: .8 },
 		uOpen: { value: 0 },
-		uUp: { value: new d(0, 1, 0) },
+		uUp: { value: new u(0, 1, 0) },
 		uScreens: { value: 0 },
 		uLamp: { value: 0 },
 		uBoot: { value: 0 },
-		uSweep: { value: new l(0, 0, 0, 0) },
+		uSweep: { value: new s(0, 0, 0, 0) },
 		uSweepColor: { value: new o(1, .72, .4) },
 		pebble: { value: null },
 		fuzz: { value: null },
 		perf: { value: null },
 		mesh: { value: null }
 	};
-	a.pebble.value = A("pebble"), a.fuzz.value = A("fuzz"), a.perf.value = j(9), a.mesh.value = j(14);
-	let f = (e, t, n) => {
-		let r = document.createElement("canvas");
-		r.width = e, r.height = t;
-		let i = new p(r);
-		return i.colorSpace = c, i.anisotropy = 8, {
-			c: r,
-			t: i,
-			draw: (a) => {
-				n(r.getContext("2d"), e, t, a), i.needsUpdate = !0;
+	l.pebble.value = A("pebble"), l.fuzz.value = A("fuzz"), l.perf.value = j(9), l.mesh.value = j(14);
+	let d = (e, t, r) => {
+		let i = document.createElement("canvas");
+		i.width = e, i.height = t;
+		let a = new f(i);
+		return a.colorSpace = n, a.anisotropy = 8, {
+			c: i,
+			t: a,
+			draw: (n) => {
+				r(i.getContext("2d"), e, t, n), a.needsUpdate = !0;
 			}
 		};
 	}, m = {
-		Screen_Main: f(1024, 612, w),
-		Screen_Cluster: f(1280, 500, E),
-		Screen_Climate: f(640, 210, O)
+		Screen_Main: d(1024, 612, w),
+		Screen_Cluster: d(1280, 500, E),
+		Screen_Climate: d(640, 210, O)
 	}, h = {};
 	function g(n, r) {
 		n.vertexColors = !0, n.polygonOffset = !0, n.polygonOffsetFactor = 1.5, n.polygonOffsetUnits = 6;
-		let o = N[r], s = r === "Seat_Centre" ? [
+		let i = N[r], o = r === "Seat_Centre" ? [
 			"perf",
 			2 / .0085,
 			.52
@@ -314,31 +314,31 @@ function F(n, i) {
 			"mesh",
 			2 / .0052,
 			.75
-		] : null, c = r === "Cabin_Mirror";
+		] : null, s = r === "Cabin_Mirror";
 		return n.defines = {
 			...n.defines,
-			...s ? { USE_UV: "" } : {}
-		}, n.customProgramCacheKey = () => "lit-" + (o ? o.join() : "") + (s ? s.join() : "") + c, n.onBeforeCompile = (n) => {
-			Object.assign(n.uniforms, a), c && (Object.assign(n.uniforms, {
-				uBack: i.uBack,
-				uBackM: i.uBackM,
-				uBackOn: i.uBackOn
-			}), n.fragmentShader = n.fragmentShader.replace("#include <common>", "#include <common>\n" + t).replace("#include <opaque_fragment>", e("vAt", !0))), n.vertexShader = n.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vAt, vDir;").replace("#include <project_vertex>", "#include <project_vertex>\nvAt = (modelMatrix * vec4(transformed, 1.)).xyz; vDir = objectNormal;"), n.fragmentShader = n.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vAt, vDir; uniform float uGain, uLift, uOpen, uScreens, uLamp, uBoot; uniform vec3 uUp, uSweepColor; uniform vec4 uSweep; uniform sampler2D pebble, fuzz, perf, mesh; vec3 skin; float crease = 1.;").replace("#include <color_fragment>", s ? `{ float d = texture2D(${s[0]}, vUv * ${s[1].toFixed(3)}).r; diffuseColor.rgb *= mix(${(1 - s[2]).toFixed(2)}, 1., d); }` : "").replace("#include <normal_fragment_maps>", o ? `{ vec3 o = normalize(vDir), a = abs(o); bool X = a.x > a.y && a.x > a.z, Y = !X && a.y > a.z; vec2 q = (X ? vAt.zy : Y ? vAt.xz : vAt.xy) * ${(1 / o[1]).toFixed(3)}; vec3 t = texture2D(${o[0]}, q).rgb; vec2 e = (t.rg - .5) * ${(o[2] * 2).toFixed(3)}; vec3 b = X ? vec3(0., e.y, e.x) : Y ? vec3(e.x, 0., e.y) : vec3(e, 0.); normal = normalize(normal - mat3(viewMatrix) * b); crease = mix(1., .35 + .65 * t.b, ${o[3].toFixed(2)}); }` : "").replace("#include <aomap_fragment>", c ? "" : "#include <aomap_fragment>\n{ vec3 L = vColor.rgb * 1.275; L *= L; L = pow(L, vec3(uLift)) * crease * uGain * (1. + uOpen);\n  vec3 grey = vec3(.2126, .7152, .0722), sky = getIBLIrradiance((viewMatrix * vec4(0., 1., 0., 0.)).xyz), amb = mix(irradiance, sky, .55); amb = mix(vec3(dot(amb, grey)), amb, .38); // half from where the part faces, half from the sky; colours mix on the way in\n  reflectedLight.indirectDiffuse = amb * L * BRDF_Lambert(material.diffuseContribution);\n  reflectedLight.indirectSpecular = mix(vec3(dot(reflectedLight.indirectSpecular, grey)), reflectedLight.indirectSpecular, .45);\n  float o = clamp(dot(L, vec3(.30)), 0., 1.); reflectedLight.indirectSpecular *= o;\n#ifdef USE_CLEARCOAT\n  clearcoatSpecularIndirect *= o;\n#endif\n  vec3 n = normalize((vec4(normal, 0.) * viewMatrix).xyz), glow = vec3(0.);\n  if (uScreens > 0.) { vec3 a = vec3(.585, .905, 0.) - vAt, b = vec3(.62, .92, .354) - vAt; glow += uScreens * vec3(.50, .68, 1.) * (.020 * max(0., dot(n, normalize(a)) + .15) * smoothstep(.1, -.3, vAt.x - .585) / (dot(a, a) + .03) + .012 * max(0., dot(n, normalize(b)) + .15) * smoothstep(.1, -.3, vAt.x - .62) / (dot(b, b) + .03)); }\n  if (uLamp > 0.) { vec3 a = vec3(.30, 1.37, 0.) - vAt; glow += uLamp * vec3(1., .80, .56) * .16 * max(0., dot(n, normalize(a)) + .12) / (dot(a, a) + .05); }\n  if (uBoot > 0.) { vec3 a = vec3(-1.66, .92, .50) - vAt, b = vec3(-1.66, .92, -.50) - vAt; glow += uBoot * vec3(1., .88, .70) * step(vAt.x, -1.30) * (.10 * max(0., dot(n, normalize(a)) + .15) / (dot(a, a) + .05) + .05 * max(0., dot(n, normalize(b)) + .15) / (dot(b, b) + .05)); }\n  if (uSweep.w > 0.) { float r = (vAt.x - uSweep.x) * uSweep.y; glow += uSweepColor * uSweep.w * exp(-r * r) * sqrt(L) * (.35 + .65 * max(0., dot(n, normalize(vec3(.35, .8, uSweep.z))))); } // a street lamp passing by\n  reflectedLight.indirectDiffuse += glow * material.diffuseContribution * crease; reflectedLight.indirectSpecular += glow * .03 * (1. - roughnessFactor); }");
+			...o ? { USE_UV: "" } : {}
+		}, n.customProgramCacheKey = () => "lit-" + (i ? i.join() : "") + (o ? o.join() : "") + s, n.onBeforeCompile = (n) => {
+			Object.assign(n.uniforms, l), s && (Object.assign(n.uniforms, {
+				uBack: a.uBack,
+				uBackM: a.uBackM,
+				uBackOn: a.uBackOn
+			}), n.fragmentShader = n.fragmentShader.replace("#include <common>", "#include <common>\n" + t).replace("#include <opaque_fragment>", e("vAt", !0))), n.vertexShader = n.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vAt, vDir;").replace("#include <project_vertex>", "#include <project_vertex>\nvAt = (modelMatrix * vec4(transformed, 1.)).xyz; vDir = objectNormal;"), n.fragmentShader = n.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vAt, vDir; uniform float uGain, uLift, uOpen, uScreens, uLamp, uBoot; uniform vec3 uUp, uSweepColor; uniform vec4 uSweep; uniform sampler2D pebble, fuzz, perf, mesh; vec3 skin; float crease = 1.;").replace("#include <color_fragment>", o ? `{ float d = texture2D(${o[0]}, vUv * ${o[1].toFixed(3)}).r; diffuseColor.rgb *= mix(${(1 - o[2]).toFixed(2)}, 1., d); }` : "").replace("#include <normal_fragment_maps>", i ? `{ vec3 o = normalize(vDir), a = abs(o); bool X = a.x > a.y && a.x > a.z, Y = !X && a.y > a.z; vec2 q = (X ? vAt.zy : Y ? vAt.xz : vAt.xy) * ${(1 / i[1]).toFixed(3)}; vec3 t = texture2D(${i[0]}, q).rgb; vec2 e = (t.rg - .5) * ${(i[2] * 2).toFixed(3)}; vec3 b = X ? vec3(0., e.y, e.x) : Y ? vec3(e.x, 0., e.y) : vec3(e, 0.); normal = normalize(normal - mat3(viewMatrix) * b); crease = mix(1., .35 + .65 * t.b, ${i[3].toFixed(2)}); }` : "").replace("#include <aomap_fragment>", s ? "" : "#include <aomap_fragment>\n{ vec3 L = vColor.rgb * 1.275; L *= L; L = pow(L, vec3(uLift)); L = mix(L, vec3(dot(L, vec3(.3333))) * vec3(1.06, 1., .92) + .012, .22) * crease * uGain * (1. + uOpen); // a cream cabin throws light back into its own corners\n  vec3 grey = vec3(.2126, .7152, .0722), sky = getIBLIrradiance((viewMatrix * vec4(0., 1., 0., 0.)).xyz), amb = mix(irradiance, sky, .55); amb = mix(vec3(dot(amb, grey)), amb, .38); // half from where the part faces, half from the sky; colours mix on the way in\n  reflectedLight.indirectDiffuse = amb * L * BRDF_Lambert(material.diffuseContribution);\n  reflectedLight.indirectSpecular = mix(vec3(dot(reflectedLight.indirectSpecular, grey)), reflectedLight.indirectSpecular, .45);\n  float o = clamp(pow(max(dot(L, vec3(.3333)), 0.), .62), 0., 1.); reflectedLight.indirectSpecular *= o;\n#ifdef USE_CLEARCOAT\n  clearcoatSpecularIndirect *= o;\n#endif\n  vec3 n = normalize((vec4(normal, 0.) * viewMatrix).xyz), glow = vec3(0.);\n  if (uScreens > 0.) { vec3 a = vec3(.585, .905, 0.) - vAt, b = vec3(.62, .92, .354) - vAt; glow += uScreens * vec3(.50, .68, 1.) * (.020 * max(0., dot(n, normalize(a)) + .15) * smoothstep(.1, -.3, vAt.x - .585) / (dot(a, a) + .03) + .012 * max(0., dot(n, normalize(b)) + .15) * smoothstep(.1, -.3, vAt.x - .62) / (dot(b, b) + .03)); }\n  if (uLamp > 0.) { vec3 a = vec3(.30, 1.37, 0.) - vAt; glow += uLamp * vec3(1., .80, .56) * .16 * max(0., dot(n, normalize(a)) + .12) / (dot(a, a) + .05); }\n  if (uBoot > 0.) { vec3 a = vec3(-1.66, .92, .50) - vAt, b = vec3(-1.66, .92, -.50) - vAt; glow += uBoot * vec3(1., .88, .70) * step(vAt.x, -1.30) * (.10 * max(0., dot(n, normalize(a)) + .15) / (dot(a, a) + .05) + .05 * max(0., dot(n, normalize(b)) + .15) / (dot(b, b) + .05)); }\n  if (uSweep.w > 0.) { float r = (vAt.x - uSweep.x) * uSweep.y; glow += uSweepColor * uSweep.w * exp(-r * r) * sqrt(L) * (.35 + .65 * max(0., dot(n, normalize(vec3(.35, .8, uSweep.z))))); } // a street lamp passing by\n  reflectedLight.indirectDiffuse += glow * material.diffuseContribution * crease; reflectedLight.indirectSpecular += glow * .03 * (1. - roughnessFactor); }");
 		}, n;
 	}
 	let _ = (e, t) => h[e] ??= (() => {
-		let i = n.materials[e] ?? {}, a = (e) => new o().setRGB(...e, u);
+		let n = r.materials[e] ?? {}, a = (e) => new o().setRGB(...e, c);
 		if (e === "Paint") {
 			let n = t.clone();
 			return n.onBeforeCompile = () => {}, n.clearcoat = .35, n.clearcoatRoughness = .32, n.roughness = .55, g(n, e);
 		}
-		let c = i.color && Math.max(...i.color) < .05 && i.metallic < .1 && !/Piano|Screen|Vent/.test(e) ? 1.7 : 1, l = new (i.coat > .05 ? s : r)({
-			color: i.color ? a(i.color.map((e) => e * c)) : "#222",
-			metalness: i.metallic ?? 0,
-			roughness: i.rough ?? .5,
+		let s = n.color && Math.max(...n.color) < .05 && n.metallic < .1 && !/Piano|Screen|Vent/.test(e) ? 1.7 : 1, l = new (n.coat > .05 ? i : p)({
+			color: n.color ? a(n.color.map((e) => e * s)) : "#222",
+			metalness: n.metallic ?? 0,
+			roughness: n.rough ?? .5,
 			side: 2
 		});
-		return i.coat > .05 && (l.clearcoat = i.coat, l.clearcoatRoughness = .04), m[e] ? (l.color.set("#020203"), l.roughness = .22, l.clearcoat = .6, l.emissive = new o("#ffffff"), l.emissiveMap = m[e].t, l.emissiveIntensity = 1.05) : e === "Roof_Lens" ? (l.emissive = a([
+		return n.coat > .05 && (l.clearcoat = n.coat, l.clearcoatRoughness = .04), m[e] ? (l.color.set("#020203"), l.roughness = .22, l.clearcoat = .6, l.emissive = new o("#ffffff"), l.emissiveMap = m[e].t, l.emissiveIntensity = 1.05) : e === "Roof_Lens" ? (l.emissive = a([
 			1,
 			.82,
 			.6
@@ -349,7 +349,7 @@ function F(n, i) {
 		]), l.emissiveIntensity = 0) : e === "Cabin_Mirror" && (l.envMapIntensity = .8), g(l, e);
 	})(), v = {};
 	return {
-		U: a,
+		U: l,
 		look: _,
 		mats: h,
 		screens: m,
@@ -364,7 +364,7 @@ function F(n, i) {
 				.31
 			]]]) {
 				let r = _(t);
-				v[t] ??= r.color.clone(), e ? r.color.setRGB(...n, u) : r.color.copy(v[t]);
+				v[t] ??= r.color.clone(), e ? r.color.setRGB(...n, c) : r.color.copy(v[t]);
 			}
 		},
 		glossy: (e) => P.test(e)

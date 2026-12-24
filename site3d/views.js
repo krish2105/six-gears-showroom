@@ -1,5 +1,6 @@
 // Where the eye can go: around the car, into both rows of seats, over the engine, into the boot. The way there is flown, not cut.
 import { MathUtils, Vector3 } from 'three'
+export const NEARER = 1.16, upright = (w, t) => 2 * Math.atan(Math.tan(w * Math.PI / 360) * t / Math.min(NEARER, t)) * 180 / Math.PI   // a phone held upright: hardly further away, a wider lens instead, so the eye stays inside the room
 const V = (x, y, z) => new Vector3(x, y, z), NEAR = .05                                    // inside, the eye turns on the spot: the point looked at is 5 cm away
 export const VIEWS = { // eye, point looked at, where to stand before getting in, which part must be open
   outside: { look: V(0, .50, 0) },
@@ -12,7 +13,7 @@ export function pilot(cam, ctl, { calm, open, touched }) {
   let trip = null, name = 'outside', back = null; const look = VIEWS.outside.look.clone(), tmp = V(0, 0, 0)
   const polar = (p) => { const o = p.clone().sub(VIEWS.outside.look), d = o.length(); return [Math.atan2(o.x, o.z), Math.asin(o.y / d), d] }, from = ([a, e, d]) => V(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)).multiplyScalar(d).add(VIEWS.outside.look)
   const round = (a, b) => { const A = polar(a), B = polar(b); while (B[0] - A[0] > Math.PI) B[0] -= 2 * Math.PI; while (A[0] - B[0] > Math.PI) B[0] += 2 * Math.PI; const n = 24; return Array.from({ length: n + 1 }, (_, i) => { const k = i / n, d = A[2] + (B[2] - A[2]) * k; return from([A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k, d]) }) } // around the car, never through it
-  const tall = () => Math.max(1, .92 / cam.aspect), lens = (v) => { const w = v.wide ?? 26; return v.inside ? Math.min(84, w * Math.max(1, Math.min(1.42, 1.15 / cam.aspect))) : w }
+  const tall = () => Math.min(NEARER, Math.max(1, .92 / cam.aspect)), lens = (v) => { const w = v.wide ?? 26; return v.inside ? Math.min(84, w * Math.max(1, Math.min(1.42, 1.15 / cam.aspect))) : upright(w, Math.max(1, (v.keep ? .92 : 1.16) / cam.aspect)) }
   const settle = (v) => { // hand the eye back to the finger or mouse
     ctl.enabled = true; ctl.minDistance = 0; ctl.maxDistance = 99; if (v.inside) { ctl.target.copy(cam.position).add(tmp.copy(look).sub(cam.position).setLength(NEAR)); Object.assign(ctl, { rotateSpeed: -.34, minDistance: NEAR, maxDistance: NEAR, minPolarAngle: .95, maxPolarAngle: 2.25 }) }
     else { ctl.target.copy(look); const d = cam.position.distanceTo(look); Object.assign(ctl, { rotateSpeed: .7, minPolarAngle: .35, maxPolarAngle: v.keep ? 1.35 : 1.53, minDistance: v.keep ? Math.min(d, 1.5) : Math.min(d, 3.2), maxDistance: v.keep ? Math.max(d, 4.2) : Math.max(d, 9.5) }) }

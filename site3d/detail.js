@@ -25,7 +25,7 @@ function holes(r) { const c = document.createElement('canvas'); c.width = c.heig
 const finish = (t) => { t.wrapS = t.wrapT = RepeatWrapping; t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t }
 
 // material: [pattern, size of one tile in metres, strength, deepening of the creases]
-const GRAIN = { Seat_Outer: ['pebble', .040, .34, .25], Seat_Centre: ['pebble', .040, .26, .10], Seat_Side: ['pebble', .040, .30, .14], Soft_Black: ['pebble', .026, .34, .25], Soft_Cream: ['pebble', .026, .26, .10], Dash_Grey: ['pebble', .018, .14, 0], Wheel_Leather: ['pebble', .024, .30, .25], Plastic_Black: ['pebble', .016, .16, .1], Plastic_Grey: ['pebble', .016, .16, .1], Engine_Black: ['fuzz', .05, .20, .1], Alloy_Cast: ['fuzz', .045, .42, .25], Carpet: ['fuzz', .030, .9, .7], Felt: ['fuzz', .040, .6, .5], Headliner: ['fuzz', .030, .30, .12], Rubber_Mat: ['fuzz', .02, .25, .2], Decor: ['fuzz', .012, .05, 0], Seal_Rubber: ['fuzz', .02, .12, .1], Belt: ['fuzz', .010, .3, .3] }
+const GRAIN = { Seat_Outer: ['pebble', .030, .46, .34], Seat_Centre: ['pebble', .030, .38, .22], Seat_Side: ['pebble', .030, .42, .26], Soft_Black: ['pebble', .021, .46, .34], Soft_Cream: ['pebble', .019, .34, .18], Dash_Grey: ['pebble', .020, .26, .1], Wheel_Leather: ['pebble', .024, .30, .25], Plastic_Black: ['pebble', .016, .16, .1], Plastic_Grey: ['pebble', .016, .16, .1], Engine_Black: ['fuzz', .05, .20, .1], Alloy_Cast: ['fuzz', .045, .42, .25], Carpet: ['fuzz', .030, .9, .7], Felt: ['fuzz', .040, .6, .5], Headliner: ['fuzz', .022, .55, .35], Rubber_Mat: ['fuzz', .02, .25, .2], Decor: ['fuzz', .012, .05, 0], Seal_Rubber: ['fuzz', .02, .12, .1], Belt: ['fuzz', .010, .3, .3] }
 const GLOSSY = /Screen|Piano|Chrome|Satin|Paint|Mirror/
 
 export function dress(J, PASS) {
@@ -46,11 +46,11 @@ export function dress(J, PASS) {
         .replace('#include <color_fragment>', dots ? `{ float d = texture2D(${dots[0]}, vUv * ${dots[1].toFixed(3)}).r; diffuseColor.rgb *= mix(${(1 - dots[2]).toFixed(2)}, 1., d); }` : '')
         .replace('#include <normal_fragment_maps>', g ? `{ vec3 o = normalize(vDir), a = abs(o); bool X = a.x > a.y && a.x > a.z, Y = !X && a.y > a.z; vec2 q = (X ? vAt.zy : Y ? vAt.xz : vAt.xy) * ${(1 / g[1]).toFixed(3)}; vec3 t = texture2D(${g[0]}, q).rgb; vec2 e = (t.rg - .5) * ${(g[2] * 2).toFixed(3)}; vec3 b = X ? vec3(0., e.y, e.x) : Y ? vec3(e.x, 0., e.y) : vec3(e, 0.); normal = normalize(normal - mat3(viewMatrix) * b); crease = mix(1., .35 + .65 * t.b, ${g[3].toFixed(2)}); }` : '')
         .replace('#include <aomap_fragment>', mirror ? '' : `#include <aomap_fragment>
-{ vec3 L = vColor.rgb * 1.275; L *= L; L = pow(L, vec3(uLift)) * crease * uGain * (1. + uOpen);
+{ vec3 L = vColor.rgb * 1.275; L *= L; L = pow(L, vec3(uLift)); L = mix(L, vec3(dot(L, vec3(.3333))) * vec3(1.06, 1., .92) + .012, .22) * crease * uGain * (1. + uOpen); // a cream cabin throws light back into its own corners
   vec3 grey = vec3(.2126, .7152, .0722), sky = getIBLIrradiance((viewMatrix * vec4(0., 1., 0., 0.)).xyz), amb = mix(irradiance, sky, .55); amb = mix(vec3(dot(amb, grey)), amb, .38); // half from where the part faces, half from the sky; colours mix on the way in
   reflectedLight.indirectDiffuse = amb * L * BRDF_Lambert(material.diffuseContribution);
   reflectedLight.indirectSpecular = mix(vec3(dot(reflectedLight.indirectSpecular, grey)), reflectedLight.indirectSpecular, .45);
-  float o = clamp(dot(L, vec3(.30)), 0., 1.); reflectedLight.indirectSpecular *= o;
+  float o = clamp(pow(max(dot(L, vec3(.3333)), 0.), .62), 0., 1.); reflectedLight.indirectSpecular *= o;
 #ifdef USE_CLEARCOAT
   clearcoatSpecularIndirect *= o;
 #endif

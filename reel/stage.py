@@ -6,8 +6,8 @@ import scene as S
 FPS = 30; R_TYRE = .316; HUB_F, HUB_R = None, None
 lin = lambda h: tuple(((c / 12.92) if c <= .04045 else ((c + .055) / 1.055) ** 2.4) for c in (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)))
 # name on the page, letters behind the car, paint, how metallic, room colour
-GEARS = [('Candy White', 'VIRTUS', (.78, .785, .785), .0, lin('#D08A1E')), ('Reflex Silver', 'SILVER', (.46, .465, .475), .85, lin('#4F6F8C')), ('Carbon Steel Grey', 'CARBON', (.115, .118, .122), .80, lin('#A2442A')),
-         ('Deep Black Pearl', 'BLACK', (.0045, .0045, .0055), .25, lin('#1F5C4C')), ('Wild Cherry Red', 'CHERRY', (.235, .012, .030), .62, lin('#7A1E33')), ('Lava Blue', 'LAVA', (.010, .062, .135), .66, lin('#1B5277'))]
+GEARS = [('Candy White', 'VIRTUS', (.66, .665, .66), .0, lin('#D08A1E')), ('Reflex Silver', 'SILVER', (.52, .53, .545), 1., lin('#4F6F8C')), ('Carbon Steel Grey', 'CARBON', (.125, .130, .138), 1., lin('#A2442A')),
+         ('Deep Black Pearl', 'BLACK', (.012, .012, .015), .55, lin('#1F5C4C')), ('Wild Cherry Red', 'CHERRY', (.300, .010, .026), .92, lin('#7A1E33')), ('Lava Blue', 'LAVA', (.012, .085, .210), .95, lin('#1B5277'))]
 ease = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 out3 = lambda a, b, x: 1 - (1 - np.clip((np.asarray(x, float) - a) / (b - a), 0, 1)) ** 3
 def back(a, b, x, k=1.5): t = np.clip((np.asarray(x, float) - a) / (b - a), 0, 1) - 1; return 1 + (k + 1) * t ** 3 + k * t ** 2
@@ -53,9 +53,9 @@ def load_car(face=False):
             for end in 'FR': q = bpy.data.objects.new(o.name + end + side, m); q.parent = piv[end + side][0 if still else 1]; car.objects.link(q)
         bpy.data.objects.remove(o)
     # ---- paint and lamps read their settings from the instance
-    nt = bpy.data.materials['Paint'].node_tree; b = nt.nodes['Principled BSDF']; a = attr(nt, 'paint'); nt.links.new(a.outputs['Color'], b.inputs['Base Color']); m = attr(nt, 'metal'); nt.links.new(m.outputs['Fac'], b.inputs['Metallic']); b.inputs['Roughness'].default_value = .36; b.inputs['Coat Roughness'].default_value = .015; b.inputs['Specular IOR Level'].default_value = .4
-    for name, sw, col, k in (('Light_Guide', 'lamps', (.90, .95, 1.), 14.), ('Projector_Lens', 'lamps', (.92, .96, 1.), 5.), ('Tail_Red', 'tail', (1., .012, .010), 3.2), ('Bright_Bar', 'tail', (1., .016, .012), 7.)):
-        nt = bpy.data.materials[name].node_tree; b = nt.nodes['Principled BSDF']; b.inputs['Emission Color'].default_value = (*col, 1); a = attr(nt, sw); nt.links.new(math_(nt, 'MULTIPLY_ADD', a.outputs['Fac'], k, .02 if sw == 'lamps' else 0.), b.inputs['Emission Strength'])
+    import finish
+    def read(N, name): n = attr(N.nt, name); return n.outputs['Color' if name == 'paint' else 'Fac']
+    finish.dress(read)
     # ---- show plates: black letters on both number plates
     ink = S.mat('Plate_Ink', (.012, .012, .014), .5); f = bpy.data.fonts.load(os.path.join(HERE, 'fonts', 'letters.ttf'), check_existing=True); bpy.data.materials['Plate'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.80, .80, .79, 1) if 'Plate' in bpy.data.materials else None
     for n, sg in (('Plate', 1), ('Rear_Plate', -1)):
@@ -134,7 +134,7 @@ def text(word, m, height=1., depth=.30, bevel=.022, font='letters.ttf', gap=.055
     return [(o, c - w / 2) for o, c in L], w
 
 
-def engine(samples=24, w=1280, h=720, blur=.45, look='AgX - Medium High Contrast', exposure=0.):
+def engine(samples=24, w=int(os.environ.get("W", 1920)), h=int(os.environ.get("H", 1080)), blur=.45, look='AgX - Medium High Contrast', exposure=0.):
     sc = bpy.context.scene; S.engine(samples); r = sc.render; r.resolution_x, r.resolution_y, r.resolution_percentage = w, h, int(os.environ.get('PCT', 100)); r.use_persistent_data = True; r.fps = FPS; r.use_motion_blur = blur > 0; r.motion_blur_shutter = blur or .1; sc.view_settings.look = look; sc.view_settings.exposure = exposure
     sc.cycles.max_bounces = 7; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 5; sc.cycles.transparent_max_bounces = 10; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False; sc.cycles.adaptive_threshold = .03; sc.cycles.sample_clamp_indirect = 4.; sc.cycles.use_light_tree = True
 

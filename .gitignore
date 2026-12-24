@@ -13,6 +13,7 @@ __pycache__/
 /reel/frames/
 /reel/site/
 /site3d/build/*.npz
+/site3d/build/*.bin
 /site3d/build/trees/
 /site3d/build/.repaired
 /site3d/build/shadow-view.png
@@ -21,6 +22,7 @@ __pycache__/
 # the finished reels and their sound are in the GitHub release
 *.mp4
 *.wav
+!/reel/page/world/horn.wav
 
 # the first film player, kept only on the computer that made it
 /old-page/

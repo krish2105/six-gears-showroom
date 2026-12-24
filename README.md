@@ -29,9 +29,10 @@ Then open http://localhost:5320. Everything the page needs is in `reel/page/`, s
 - Turn the car in 3D, change its paint, switch on the lamps, and take a photo.
 - Switch between the 2022 face and the one shown in December 2026.
 - Tap a door to open it. Sit in the driver's seat or the back seat, and look under the bonnet and in the boot.
-- Drive four roads: a city in the rain, monsoon hills, a coast at sunset, and Dubai. There are four cameras, a slower and a faster button, and sound if you want it.
+- Stand the car in six places: a race track, a sea road, a morning street, a roof at night, a garage and a studio.
+- Drive four roads yourself: a city in the rain, monsoon hills, a coast at sunset, and Dubai. Steer, accelerate and brake with the keys (`W` `A` `S` `D`, space for the handbrake, `H` for the horn) or with the wheel and pedals on a phone. There are ten cameras, indicators, high beam, other traffic, and a recorded horn.
 - Compare the Topline with the other versions.
-- On a phone, place the car in your driveway (Quick Look on iPhone, Scene Viewer on Android).
+- On a phone, place the car in your driveway at real size, in any paint (Quick Look on iPhone, Scene Viewer on Android). Where neither opens, such as inside Instagram, the page shows the car over your own camera.
 
 ## How the film scrolls smoothly
 
@@ -100,10 +101,10 @@ DRAFT=1.6 ./go.sh wheel
 ```
 
 ```bash
-cd site3d && ../reel/run.sh ../site3d/export && python3 repair.py && node pack.mjs && node ar.mjs && node ar.mjs new
+cd site3d && ../reel/run.sh ../site3d/export && python3 repair.py && node ao.mjs 512 && node pack.mjs && node ar.mjs && node ar.mjs new && ../reel/run.sh ../site3d/ar_usd
 ```
 
-5. Build the cabin and engine bay for the live view, then the roads (`city`, `hills`, `coast`, `dubai`). The roads need the Poly Haven files named in [CREDITS.md](CREDITS.md) in `renders/polyhaven/`. `site3d/world/trees.py` makes the pictures of the trees first, and `site3d/world/traffic.py` with `site3d/pack-traffic.mjs` makes the other traffic; each file says at the top how to run it:
+5. Build the cabin and engine bay for the live view, then the roads (`city`, `hills`, `coast`, `dubai`). The roads need the Poly Haven files named in [CREDITS.md](CREDITS.md) in `renders/polyhaven/`. `site3d/world/trees.py` makes the pictures of the trees first, `site3d/world/heavy.py` with `site3d/pack-traffic.mjs` makes the other traffic, `site3d/places.py` prepares the photographed places, and `site3d/horn.py` cuts the horn. Each file says at the top how to run it:
 
 ```bash
 $BLENDER -b --factory-startup -P site3d/detail.py && (cd site3d && node pack-detail.mjs)
@@ -129,11 +130,19 @@ cd reel && node shoot.mjs 0 1260 && node caption.mjs && python3 sound.py sound.w
 cd reel && ./all.sh desk && ./edit.sh
 ```
 
+8. Make the 30-second reel and the 15-second story for Instagram. `clip.mjs` films the live page picture by picture (serve it first with `node reel/page/serve.mjs`), `lap.sh` films it on the laptop, `sound.mjs` plays the page's own engine and horn, and `cut.mjs` adds the cuts and captions:
+
+```bash
+cd reel && node clip.mjs all && ./lap.sh && node sound.mjs reel && node cut.mjs reel && ./join.sh reel
+```
+
 To press every button and check many window sizes, start the page with `npm start`, then:
 
 ```bash
 cd site3d && node page.mjs /tmp/page 1440 860 && node page.mjs /tmp/phone 390 760 && node sizes.mjs /tmp/size
 ```
+
+`site3d/lost.mjs` checks what a visitor sees when the car file is lost on the way (once, every time, or with 3D switched off). `site3d/ar-check.mjs` asks for every driveway car in every colour and looks inside each file, and `site3d/pace.mjs` times the driving pictures. `site3d/taps.mjs 390 664` puts a finger on every control at phone size: is it there, is it big enough, does anything lie over it, and does something happen? Add `early` to tap before the car has loaded, or `webkit` for Safari's engine (needs `WEBKIT=` with the path to Playwright's WebKit).
 
 Render one set at a time. Two Blender renders at once can use up the graphics memory.
 
@@ -142,7 +151,7 @@ Render one set at a time. Two Blender renders at once can use up the graphics me
 - The film and the reel show the 2022 face. The live 3D has both.
 - It has not been tested on real phones yet, only at phone sizes in Chrome and in Safari's engine on a Mac.
 - Driving is a relaxed cruise, not a simulator: you choose the road, the camera and the speed, and the car steers itself.
-- On Android, "See it in your driveway" shows the new face in Sapphire Blue only. iPhones show any paint.
+- The driveway files are made by one small server function, `reel/page/api/ar.mjs`, which puts the chosen paint into a ready car. `npm start` runs it too. The camera view does not know where your ground is, so it guesses that you hold the phone 1.5 metres up.
 - The prices of the December 2026 car were not out when this was made.
 
 Prices are ex-showroom figures seen in December 2026 and are only examples.

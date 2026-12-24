@@ -1,8 +1,9 @@
 // Small shader pieces every part of the outside world shares.
 export const MOVE = /* glsl */`
-uniform vec2 uBend; varying vec3 vP; varying float vFar;
+uniform vec2 uBend; uniform vec3 uMove; varying vec3 vP; varying float vFar;
 float arc(float x) { float a = abs(x), q = min(a, 260.); return q * (2. * a - q); }
-vec3 bent(vec3 p) { return p + vec3(0., uBend.y, uBend.x) * arc(p.x); }               // the road curves away from the car, which itself always drives straight ahead
+vec3 turned(vec3 p) { return vec3(p.x * uMove.y - p.z * uMove.z, p.y, p.x * uMove.z + p.z * uMove.y); }
+vec3 bent(vec3 p) { p += vec3(0., uBend.y, uBend.x) * arc(p.x); p.z += uMove.x; return turned(p); }   // the road curves away from the car; steering slides and turns the whole world the other way
 `
 export const AIR = /* glsl */`
 uniform vec3 uFogA, uFogB; uniform vec4 uFog; uniform sampler2D uSky; uniform float uSkyTurn, uSkyPower; varying vec3 vP; varying float vFar;

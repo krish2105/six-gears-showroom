@@ -1,7 +1,7 @@
 """8 to 24 s: the Lava Blue car rolls through a tunnel of eight-sided lights, one detail per chapter."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from stage import *
-N = 480; ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []; GAP = 3.6
+N = 480; ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []; GAP = 7.2
 # seconds, angle round the car (0 = straight ahead of it, 90 = its right side), distance from the point looked at, camera height, point looked at, lens
 STOPS = [(0.0, 34, 7.6, 1.15, (.45, -.10, .66), 38), (2.0, 30, 6.9, .98, (.55, -.10, .66), 38),
          (2.6, 2, 6.0, .72, (1.6, 0, .66), 40), (3.9, -2, 5.6, .72, (1.6, 0, .66), 40),
@@ -26,7 +26,8 @@ def build():
     for i, f in enumerate(F): root.location = (go[i], 0, 0); root.keyframe_insert('location', frame=int(f)); shape.rotation_euler = (0, -.012 * float(ease(14.1, 14.5, t[i])) * (1 - .6 * float(ease(15, 16, t[i]))), 0); shape.keyframe_insert('rotation_euler', frame=int(f))
     for k in piv: key(piv[k][1], 'rotation_euler', F, roll / R_TYRE, 1)
     # ---- light frames: the floor mirrors the lower half, so half a shape makes the whole
-    W, w1, h1, h2 = 6.9, 4.1, 2.35, 4.6; pts = [(-W, 0), (-W, h1), (-w1, h2), (w1, h2), (W, h1), (W, 0)]; hold = bpy.data.objects.new('Frames', None); bpy.context.scene.collection.objects.link(hold); lm = emit('Frame_Light', (.93, .965, 1.), 7.5); dk = S.mat('Frame_Case', (.012, .012, .014), .35); am = emit('Amber', (1., .30, .045), 7.)
+    W, w1, h1, h2 = 6.9, 4.1, 2.35, 4.6; pts = [(-W, 0), (-W, h1), (-w1, h2), (w1, h2), (W, h1), (W, 0)]; hold = bpy.data.objects.new('Frames', None); bpy.context.scene.collection.objects.link(hold); lm = emit('Frame_Light', (.93, .965, 1.), 6.); from finish import Net as Net_; q_ = Net_(lm.node_tree); lp = q_.node('LightPath'); q_.put(lm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], q_.math('ADD', q_.math('MULTIPLY', lp.outputs['Is Camera Ray'], 4.4), 1.6));  # full brightness to the eye, calmer in the paint
+    dk = S.mat('Frame_Case', (.012, .012, .014), .35); am = emit('Amber', (1., .30, .045), 7.)
     def ring(d, th, x0, x1):
         V, Fc = [], []; P = np.array(pts, float); inn = []
         for i, p in enumerate(P):
@@ -34,14 +35,18 @@ def build():
         for p, q in inn: V += [(x0, *p), (x0, *q), (x1, *q), (x1, *p)]
         for i in range(len(P) - 1): b = 4 * i; Fc += [(b + j, b + (j + 1) % 4, b + 4 + (j + 1) % 4, b + 4 + j) for j in range(4)]
         return V, Fc
-    V, Fc = ring(.0, .085, -.05, .05); a = obj('Frame', V, Fc, lm); V, Fc = ring(-.16, .15, -.13, .13); c = obj('Case', V, Fc, dk); a.parent = c.parent = hold; a.hide_render = c.hide_render = False
-    for i in range(-11, 54):
-        for o in (a, c): q = o if i == -11 else bpy.data.objects.new(o.name + f'_{i}', o.data); q.location.x = i * GAP; q.parent = hold; (q is o) or bpy.context.scene.collection.objects.link(q)
+    V, Fc = ring(.0, .11, -.09, .09); a = obj('Frame', V, Fc, lm); V, Fc = ring(-.16, .15, -.13, .13); c = obj('Case', V, Fc, dk); a.parent = c.parent = hold; a.hide_render = c.hide_render = False
+    for i in range(-6, 28):
+        for o in (a, c): q = o if i == -6 else bpy.data.objects.new(o.name + f'_{i}', o.data); q.location.x = i * GAP; q.parent = hold; (q is o) or bpy.context.scene.collection.objects.link(q)
     key(hold, 'location', F, -4.6 * t, 0)
     # ---- dark shell between the frames, with an amber line along every edge
     V, Fc = ring(-.34, .02, -70, 230); obj('Shell', V, Fc, S.mat('Shell', (.020, .021, .024), .42))
     for y, z in ((-W - .14, .035), (W + .14, .035), (-W - .1, h1 + .02), (W + .1, h1 + .02)): cube('Line', (300, .022, .022), (80, y, z), am)
-    soft = emit('Soft_Line', (.86, .92, 1.), 2.6); [cube('Ceiling', (300, .30, .03), (80, y, h2 + .02), soft) for y in (-2.1, 2.1)]; [cube('Wall_Glow', (300, .03, .16), (80, y, 1.62), emit('Glow', (.80, .88, 1.), .55)) for y in (-W - .16, W + .16)]
+    # ---- long soft lights: bright along the middle, fading out to the sides, as a stretched cloth over lamps does. They draw calm bands on the paint
+    def cloth(name, col, k, half, axis):
+        m = emit(name, col, k); from_ = Net(m.node_tree); q = from_.node('SeparateXYZ'); from_.put(q.inputs[0], from_.node('TexCoord').outputs['Object']); d = from_.math('DIVIDE', from_.math('ABSOLUTE', q.outputs[axis]), half); from_.put(m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'], from_.math('MULTIPLY', from_.range(d, 1., .15, 0., 1.), k)); return m
+    from finish import Net
+    cube('Ceiling', (300, 3.0, .03), (80, 0, h2 + .06), cloth('Cloth_Top', (.90, .945, 1.), 1.9, 1.5, 1)); wall = cloth('Cloth_Side', (.84, .90, 1.), .62, .62, 2); [cube('Wall_Glow', (300, .03, 1.24), (80, y, 1.45), wall) for y in (-W - .16, W + .16)]
     area('Key', (2.8, -4.8, 3.6), (.6, 0, .5), (4.5, .7), 230, (.95, .97, 1)); area('Back', (-5.2, -2.6, 2.7), (-1.8, 0, .7), (2.2, .6), 60, (1, .93, .86)); area('Tip', (4.6, 0, 2.9), (1.8, 0, .6), (2.6, .5), 45)
     for n in ('Key', 'Back', 'Tip'): l = bpy.data.objects[n]; l.parent = root; l.visible_glossy = False
     P, T, L, d = track(t); chase = go * .30; P = P + np.outer(chase, [1, 0, 0]); T = T + np.outer(go * .92, [1, 0, 0]); camera(F, P, T, L, np.linalg.norm(T - P, axis=1), 4.5); engine(int(os.environ.get('SPP', 24)), blur=.35, look='AgX - High Contrast', exposure=.3)

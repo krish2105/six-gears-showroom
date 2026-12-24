@@ -1,0 +1,11 @@
+// The horn: a real recording (CC0, "Car Horn", Wikimedia Commons). Press and hold: attack, then its steady part for as long as you hold, then its own ending.
+import MARK from './build/horn.json'; import { grab } from './grab.js'
+let ac, buf, out, echo
+const wake = () => { if (!ac) { ac = new (window.AudioContext ?? window.webkitAudioContext)(); out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.connect(ac.destination); const n = ac.sampleRate * 1.1, b = ac.createBuffer(2, n, ac.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / ac.sampleRate * 5.2) * Math.min(1, i / 900) } echo = ac.createConvolver(); echo.buffer = b; echo.connect(out) } ac.resume(); return ac }
+export async function hornBuffer(base = '') { return buf ??= grab(base + 'world/horn.wav?v=2').then((r) => r.arrayBuffer()).then((b) => wake().decodeAudioData(b)).catch((e) => { buf = null; throw e }) }
+export function horn(base = '', { room = .12, inside = false } = {}) { // sounds until the returned function is called
+  const c = wake(); let gone = false, stop = () => { gone = true }
+  hornBuffer(base).then((b) => { if (gone && performance.now() - at > 600) return; const g = c.createGain(), f = c.createBiquadFilter(), w = c.createGain(), s = c.createBufferSource(), t0 = c.currentTime; f.type = 'lowpass'; f.frequency.value = inside ? 1700 : 9000; w.gain.value = room; s.buffer = b; s.loop = true; s.loopStart = MARK.from_; s.loopEnd = MARK.to; g.gain.value = inside ? .55 : .85; s.connect(f).connect(g).connect(out); g.connect(w).connect(echo); s.start(t0)
+    stop = () => { const t = Math.max(c.currentTime, t0 + .09), e = c.createBufferSource(), k = c.createGain(); e.buffer = b; k.gain.setValueAtTime(0, t); k.gain.linearRampToValueAtTime(g.gain.value, t + .02); e.connect(k).connect(f); f.connect(k.context.createGain()); k.disconnect(); k.connect(out); k.connect(w); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .025); e.start(t, MARK.tail); s.stop(t + .04) }; if (gone) stop() }).catch(() => {})
+  const at = performance.now(); return () => { if (!gone) { gone = true; stop() } }
+}

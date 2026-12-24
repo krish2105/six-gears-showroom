@@ -44,6 +44,7 @@ door12 = cut('door12'); door2 = cut('door2'); arch2 = cut('arch2', smooth=1.2); 
 fd = skin.C3['door']; door1 = sm(K.uv(fd[np.argsort(-fd[:, 2])]), 1.5)            # front door, front edge
 i = np.argmin(((win_low - door12[0]) ** 2).sum(1)); top12 = win_low[i]; j = np.argmin(((win_low - door2[0]) ** 2).sum(1)); top2 = win_low[j]
 door12 = join_(top12[None], door12[1:]); door2 = join_(top2[None], door2[1:])
+_t = (door12[:, 1] - door12[0, 1]) / (door12[-1, 1] - door12[0, 1]); _c = np.linalg.lstsq(np.stack([_t, _t ** 2, _t ** 3], -1), door12[:, 0] - door12[0, 0], rcond=None)[0]; door12[:, 0] = door12[0, 0] + np.stack([_t, _t ** 2, _t ** 3], -1) @ _c   # one calm curve: hand tracing left it wavy
 # foot of the doors runs from the front edge to the rear one, with rounded corners
 def corner(a, b, r=.02):
     """a runs into b: replace the corner with a small arc."""

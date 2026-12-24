@@ -2,10 +2,10 @@
 Two sizes: "lo" (tiny, whole film in seconds) and "hd". A key picture every 8, no pictures that depend on later ones, cut into parts of 16 (hd) and 40 (lo)."""
 import os, re, json, subprocess, base64, hashlib, shutil; from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); SETS = (('hero', 240), ('tunnel', 480), ('road', 240), ('show', 300)); GOP = 8; TMP = os.environ.get('TMPDIR', '/tmp') + '/film'; os.makedirs(TMP, exist_ok=True)
-KIND = {'hd': (1280, 720, 25, 16, 'lanczos'), 'lo': (640, 360, 29, 40, 'area')}
+KIND = {'hd': (1600, 900, 26, 16, 'lanczos'), 'lo': (640, 360, 29, 40, 'area')}
 def enc(a):
     k, s = a; w, h, crf, _, fl = KIND[k]; o = f'{TMP}/{k}-{s}.h264'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', f'{H}/frames/{s}/%04d.png', '-vf', f'scale={w}:{h}:flags={fl}:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-level', '3.1', '-bf', '0', '-refs', '2', '-g', str(GOP), '-keyint_min', str(GOP), '-sc_threshold', '0', '-crf', str(crf), '-aq-mode', '3', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'iec61966-2-1', '-color_range', 'tv', '-threads', '3', o], check=True); return o
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', f'{H}/frames/{s}/%04d.png', '-vf', f'scale={w}:{h}:flags={fl}:out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-level', '4.0' if w > 1280 else '3.1', '-bf', '0', '-refs', '2', '-g', str(GOP), '-keyint_min', str(GOP), '-sc_threshold', '0', '-crf', str(crf), '-aq-mode', '3', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'iec61966-2-1', '-color_range', 'tv', '-threads', '3', o], check=True); return o
 def units(b):
     """splits the stream into pictures: a list of (key?, [parts]) plus the two setup records"""
     p = [m.start() for m in re.finditer(b'\0\0\1', b)] + [len(b)]; sps = pps = None; out = []
