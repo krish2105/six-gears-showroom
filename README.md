@@ -12,13 +12,13 @@ A car showroom you can scroll: six colours, a light tunnel, an evening road and 
 
 ![Nine roads: JLN Marg, Pink City bazaar, Amer Road, Nahargarh, Statue Circle, Marine Drive, Kartavya Path, Ladakh and the Rann of Kutch](docs/roads.jpg)
 
-The 42-second reel, with sound, is in the [latest release](../../releases/latest).
+The 42-second reel, with sound, is in the [first release](../../releases/tag/v1.0).
 
 ## The film: "Some alarms are worth it"
 
 ![Sixteen moments from the film](docs/film.jpg)
 
-A 30-second fan film about an early morning drive, made by Krishna Mathur. Upright, 1080 x 1920, 900 pictures at 30 a second, every one rendered in Blender Cycles: a dark studio, a mountain bend before the sun, then an open road at sunrise. The sound and the music are made by a script too. The story, shot by shot, is in [ad/STORY.md](ad/STORY.md). Unofficial fan film, not linked to Volkswagen.
+A 30-second fan film about an early morning drive, made by Krishna Mathur. Upright, 1080 x 1920, 900 pictures at 30 a second, every one rendered in Blender Cycles: a dark studio, a mountain bend before the sun, then an open road at sunrise. The sound and the music are made by a script too. The story, shot by shot, is in [ad/STORY.md](ad/STORY.md). **[Download the film, with sound](../../releases/tag/v1.1)**. Unofficial fan film, not linked to Volkswagen.
 
 ## Run the page
 
