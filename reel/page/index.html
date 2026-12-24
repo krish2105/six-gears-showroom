@@ -49,21 +49,33 @@
       <div class="paints" data-t="paint"><p><b id="pname">Lava Blue</b><span id="psrc">A Topline colour</span></p><div id="swatches" role="group" aria-label="Paint"></div></div>
       <div class="set go"><button id="move">Drive it</button><button id="shoot">Take a photo</button><button id="home">See it in your driveway</button></div>
     </div>
-    <div class="trip" id="trip" hidden>
+    <div class="trip" id="trip" data-hands="easy" hidden>
       <div class="bar">
-        <label class="chip"><span>Road</span><select id="roads" aria-label="Road"></select></label>
-        <label class="chip"><span>Camera</span><select id="cams" aria-label="Camera"></select></label>
-        <button class="chip" id="sound" aria-pressed="false">Sound</button><button class="chip" id="beam" aria-label="Headlamps">Lamps</button><button class="chip" id="back2" aria-label="Look back">Look back</button>
-        <button class="chip" id="leave">Stop driving</button>
+        <button class="chip" id="leave" aria-label="Stop driving"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><b>Stop driving</b></button>
+        <label class="chip road"><span>Road</span><select id="roads" aria-label="Road"></select></label>
+        <button class="chip" id="view" aria-label="Next camera"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.6-2.5h4.8L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg><b id="camname">Behind</b></button>
+        <button class="chip" id="sound" aria-label="Sound" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mute" d="m16 9.5 5 5M21 9.5l-5 5"/></svg><b>Sound</b></button>
+        <button class="chip" id="gear" aria-label="Controls and cameras" aria-expanded="false" aria-controls="kit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><b>Controls</b></button>
+      </div>
+      <div class="garb" id="garb"><button class="chip" id="mine" aria-expanded="true" aria-controls="choice"><i></i><b>2022</b></button><div id="choice"><div class="seg" id="ages" role="group" aria-label="Model year"><button data-f="0" aria-pressed="true">2022</button><button data-f="1" aria-pressed="false">2026 facelift</button></div><div class="dots" id="dots" role="group" aria-label="Car colour"></div></div></div>
+      <div class="kit" id="kit" hidden>
+        <h3>Controls</h3><div class="seg" id="handed" role="group" aria-label="Controls"><button data-h="easy" aria-pressed="true">Easy lanes</button><button data-h="wheel" aria-pressed="false">Wheel and pedals</button></div>
+        <h3><label for="cams">Camera</label></h3><select id="cams"></select>
+        <h3>Lamps</h3><div class="set"><button id="beam" aria-label="Headlamps">Lamps</button><button id="flash">Flash</button><button id="hazard" aria-pressed="false">Hazard lights</button></div>
+        <h3>View</h3><div class="set"><button id="back2" aria-label="Look back" aria-pressed="false">Look back</button><button id="full">Full screen</button></div>
+        <p id="log"></p><p class="keys" id="keys"></p>
       </div>
       <p id="how"></p>
+      <p id="note" role="status"></p>
       <div class="hands">
+        <div class="lanes"><button id="lanel" aria-label="Change to the left lane"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="road" d="M15 42 20 7M33 42 28 7"/><path class="go" d="M30 38c0-9-15-9-15-20M8.5 24 15 16.5 21.5 24"/></svg></button><button id="laner" aria-label="Change to the right lane"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="road" d="M15 42 20 7M33 42 28 7"/><path class="go" d="M30 38c0-9-15-9-15-20M8.5 24 15 16.5 21.5 24"/></svg></button></div>
         <div class="helm"><div id="wheel" role="slider" tabindex="0" aria-label="Steering wheel" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" class="rim"/><path class="spoke" d="M22 92h52M126 92h52M88 124l4 58M112 124l-4 58"/><path class="top" d="M88 14.8a86 86 0 0 1 24 0"/></svg></div><button id="horn" aria-label="Horn">Horn</button></div>
+        <button id="horn2" aria-label="Horn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h3l9 4.5v-13L6 10zM18.5 9.5a4 4 0 0 1 0 5"/></svg></button>
         <div class="dash">
           <button class="turn" id="sigl" aria-label="Left indicator" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 4v5h9v6h-9v5z"/></svg></button>
-          <div class="clock"><svg viewBox="0 0 220 132" aria-hidden="true"><path class="arc" d="M18 122a92 92 0 0 1 184 0"/><path class="arc red" d="M188.5 73.4a92 92 0 0 1 13.5 48.600"/><path class="fill" id="rev" pathLength="100" d="M18 122a92 92 0 0 1 184 0"/></svg><b id="tkmh">0</b><span>km/h</span><i id="cog">D1</i></div>
+          <div class="clock"><b id="tkmh">0</b><span>km/h <i id="cog">D1</i></span><em><i id="rev"></i></em></div>
           <button class="turn right" id="sigr" aria-label="Right indicator" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 12 4v5h9v6h-9v5z"/></svg></button>
-          <div class="cruise" role="group" aria-label="Cruise control"><button id="slower" aria-label="Cruise slower"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span id="mode">Cruise</span><button id="faster" aria-label="Cruise faster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+          <span class="limit" id="limit" role="img" aria-label="Speed limit 50">50</span>
         </div>
         <div class="pedals"><button id="hand">Hand&shy;brake</button><button id="stop">Brake</button><button id="gas">Go</button></div>
       </div>

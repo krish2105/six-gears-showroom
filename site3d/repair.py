@@ -1,6 +1,7 @@
 """Points whose surface direction disagrees with every neighbour, while the neighbours agree among themselves, get the neighbours' direction. build/car.npz is rewritten in place (car-before.npz keeps the export)."""
 import numpy as np, os, shutil; H = os.path.dirname(os.path.abspath(__file__)); f = H + '/build/car.npz'; b = H + '/build/car-before.npz'
-if not os.path.exists(b) or os.path.getmtime(b) < os.path.getmtime(f) - 1 and not os.path.exists(H + '/build/.repaired'): shutil.copy2(f, b)
+m = H + '/build/.repaired'
+if not os.path.exists(b) or not os.path.exists(m) or os.path.getmtime(f) > os.path.getmtime(m) + 1: shutil.copy2(f, b)                                    # a fresh export (newer than the last repair) becomes the new starting point
 Z = dict(np.load(b)); ang = lambda a, c: np.degrees(np.arccos(np.clip((a * c).sum(-1), -1, 1))); unit = lambda v: v / np.maximum(1e-12, np.linalg.norm(v, axis=-1, keepdims=True))
 keys = [k[:-2] for k in Z if k.endswith('|Paint|V')]; off = np.cumsum([0] + [len(Z[k + '|V'].reshape(-1, 6)) for k in keys]); A = np.concatenate([Z[k + '|V'].reshape(-1, 6) for k in keys]).copy(); I = np.concatenate([Z[k + '|I'].reshape(-1, 3).astype(np.int64) + o for k, o in zip(keys, off)]); P, N = A[:, :3], A[:, 3:]; n = len(A); E = np.unique(np.sort(np.concatenate([I[:, [0, 1]], I[:, [1, 2]], I[:, [2, 0]]]), 1), axis=0); E = np.concatenate([E, E[:, ::-1]]); E = E[np.argsort(E[:, 0], kind='stable')]; start = np.searchsorted(E[:, 0], np.arange(n + 1)); K = 14; J = np.full((n, K), -1)
 for k in range(K): s = start[:-1] + k; ok = s < start[1:]; J[ok, k] = E[s[ok], 1]

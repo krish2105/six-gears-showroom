@@ -52,11 +52,20 @@ def WN(s, z, h=.0015):
     n = np.cross(W(s + h, z) - W(s - h, z), W(s, z + h) - W(s, z - h)); n /= np.linalg.norm(n, axis=-1, keepdims=True); return n * np.sign((n * B.N(s, z)).sum(-1, keepdims=True))
 
 
-wing_loop = np.concatenate([door_low[::-1], np.stack(to_sd(PT['tri_front'])[:2], -1), pillar_seam, screen_foot, bonnet_side, wing_top_front[::-1], seam, arch_rear])
+def _rear_edge():
+    """The last hand's width of the wing's top edge runs on towards the glass, level with the bonnet, instead of climbing the pillar."""
+    X = B.P(*bonnet_side.T); k = int(np.argmax(X[:, 0] > -.10)); a, b = X[k], W(*screen_foot[-1]); x = np.linspace(b[0], a[0], 30)[1:-1]; y = np.interp(x, [b[0], a[0]], [b[1], a[1]])
+    for _ in range(4): f = ease(b[0], b[0] + .07, x); z = np.asarray(H.h(x, np.abs(y))) * f + b[2] * (1 - f); q = np.stack(to_sd(np.stack([x, y, z], -1))[:2], -1); y = W(q[:, 0], q[:, 1])[:, 1]
+    return np.concatenate([q, bonnet_side[k:]])
+
+
+bonnet_side = _rear_edge()
+wing_loop = np.concatenate([door_low[::-1], np.stack(to_sd(PT['tri_front'])[:2], -1), pillar_seam, screen_foot, bonnet_side, wing_top_front[::-1], seam, arch_rear, [[arch_rear[-1, 0], .3085], [door_low[-1, 0], .3110]]])                    # down to the sill
 bumper_loop = np.concatenate([seam[::-1], lamp_low[1:], grille_low, mask_out[::-1], lip_top[1:], lip_low[::-1], arch_down[::-1][1:]])
 mask_loop = np.concatenate([mask_out[::-1], lip_top[1:]])
 lamp_loop = np.concatenate([wing_top_front, lamp_top[1:], lamp_end[::-1], lamp_in[::-1], lamp_low[::-1][1:-1]])
-bonnet_xy = np.concatenate([B.P(*bonnet_side.T)[:, :2], C3['bonnet_front'][::-1][1:, :2], [[REAR(0), 0]], [[REAR(y), -y] for y in np.linspace(.08, .70, 12)]])
+_c = W(*bonnet_side.T); _c = _c[_c[:, 0] > REAR(.72) + .003]                    # the bonnet's rear corner reaches back along the wing, almost to the glass
+bonnet_xy = np.concatenate([_c[:, :2], C3['bonnet_front'][::-1][1:, :2], [[REAR(0), 0]], [[REAR(y), -y] for y in np.linspace(.08, .70, 12)]])
 o = np.abs(bonnet_xy[:, 1]) < 1e-3; bonnet_xy[o, 1] = 0
 
 
@@ -76,17 +85,19 @@ def rolled(lines):
 def build(M):
     zc = np.stack([np.linspace(1.62, SMAX, 200)] * 2, -1); zc[:, 1] = B.zc(zc[:, 0]); zs = np.stack([np.linspace(.36, B.shoulder[0][-1], 160)] * 2, -1); zs[:, 1] = B.zs(zs[:, 0])
     B.blade(1., .8); q = np.linspace(.4, B.s_tip, 120); up, dn = np.stack([q, np.polyval(B.up, np.maximum(q, B.s_door))], -1), np.stack([q, np.polyval(B.dn, np.maximum(q, B.s_door))], -1)
-    kw = dict(P=B.P, N=B.N); RIM = []
-    add('Wing', panel(loops=[wing_loop], gap=.0042, step=.0055, rows=[(up, .005), (dn, .005)], lines=[(zs + [0, d], .0045) for d in (.0060, .0024, 0., -.0022, -.0043, -.0064, -.0085, -.0125)], P=W, N=WN), M['paint'])
-    add('Bumper', panel(loops=[bumper_loop], gap=.0040, step=.0036, edge=.0032, rows=[(zc, .007)] + [(q, d) for q, d in RIM], centre=SMAX, **rolled([(lamp_low, .013, .42), (mask_out, .0065, .55), (lip_top, .0065, .55)])), M['paint'])
+    kw = dict(P=B.P, N=B.N); _s = np.linspace(.3, 1.75, 1500); _x = plan(_s)[0][:, 0]; _a = np.linspace(-.35, math.pi + .35, 160); RING = [(np.stack([np.interp((.468 - .014) * np.cos(_a), _x, _s), .308 + (.468 - .014) * np.sin(_a)], -1), .009)]                    # the edge round the wheel arch
+    add('Wing', panel(loops=[wing_loop], gap=.0042, step=.0055, rows=[(up, .005), (dn, .005)], lines=[(zs - [0, .020], .008), (zs, .008)] + RING, P=W, N=WN, ring=True), M['paint'])
+    add('Bumper', panel(loops=[bumper_loop], gap=.0040, step=.0036, edge=.0032, rows=[(zc, .007)], lines=RING, centre=SMAX, **rolled([(lamp_low, .013, .42), (mask_out, .0065, .55), (lip_top, .0065, .55)])), M['paint'])
     rx = np.stack([np.linspace(-.5, .95, 200)] * 2, -1); rx[:, 1] = -H.yr(rx[:, 0])
     q = panel_centre(bonnet_xy, rx); add('Bonnet', q, M['paint'])
+    e = np.concatenate([Kr.P(*cuts.wing_seam.T)[:1], W(*screen_foot.T), W(*bonnet_side.T)]); e = e[np.argsort(e[:, 0])]; x = np.linspace(-.42, -.17, 26); y1 = -np.interp(x, e[:, 0], e[:, 1]) - .006; v = np.linspace(0, 1, 12); X = np.repeat(x[:, None], 12, 1); Y = .585 + (y1[:, None] - .585) * v; Z = np.asarray(H.h(np.maximum(X, -.36), Y)) - .017 - .010 * v ** 4
+    add('Scuttle_Corner', both(Mesh(np.stack([X, -Y, Z], -1).reshape(-1, 3), [(i * 12 + j, i * 12 + j + 1, (i + 1) * 12 + j + 1, (i + 1) * 12 + j) for i in range(25) for j in range(11)])), M['satin'], 40)                    # black cover in the corner between wing, bonnet and glass
 
 
 def panel_centre(loop, rx):
     """The bonnet: cut in (y, x) so its centre line is the fixed edge."""
     f = lambda v: np.stack([v[:, 1], v[:, 0]], -1); r = np.stack([-H.yr(np.linspace(-.5, .95, 200)), np.linspace(-.5, .95, 200)], -1)
-    return panel(lambda y, x: H.P(x, y), lambda y, x: H.N(x, y), [f(loop)], gap=.0042, step=.0075, rows=[(r, .008, 1)], centre=0.0, hem=.014)
+    return panel(lambda y, x: H.P(x, y), lambda y, x: H.N(x, y), [f(loop)], gap=.0042, step=.0075, rows=[(r, .008, 1), (np.stack([-H.yi(r[:, 1]), r[:, 1]], -1), .009, 1)], centre=0.0, hem=.014)
 
 
 def on(uv, off=0.):
@@ -113,4 +124,5 @@ def strip(uvw, h, off=0., tilt=0., centre=False, r=None, k=2., wide=1.):
     if centre: P, N, w = to_centre(P, N, w)
     m = both if not centre else (lambda q: q); 
     if centre: P = np.vstack([P, (P * [1, -1, 1])[::-1][1:]]); N = np.vstack([N, (N * [1, -1, 1])[::-1][1:]]); w = np.r_[w, w[::-1][1:]]
+    t = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); f = np.linspace(0, t[-1], max(8, int(t[-1] / .004))); Q = np.concatenate([P, N, w[:, None]], 1); Q = np.stack([np.interp(f, t, Q[:, i]) for i in range(7)], -1); s = np.minimum(f, f[-1] - f); g = np.exp(-.5 * ((f[:, None] - f[None]) / np.maximum(np.minimum(.016 if centre else .002, s[:, None] / 2.5), 1e-5)) ** 2); Q = (g @ Q) / g.sum(1, keepdims=True); P, N, w = Q[:, :3], unit(Q[:, 3:6]), Q[:, 6]                    # one even line, also where the traced part meets the middle
     ref = w.max(); return m(bar(P, N, ref, h, r, scale=np.stack([w / ref, np.ones(len(w))], -1)))

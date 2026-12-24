@@ -18,10 +18,12 @@
   "Body|Reflector",
   "Body|Satin_Aluminium",
   "Body|Satin_Black",
+  "Body|Seal_Rubber",
   "Body|Side_Glass",
   "Body|Smoked_Metal",
   "Body|Spring_Black",
   "Body|Tail_Cover",
+  "Body|Turn_Lamp",
   "Body|Window_Glass",
   "Body|Window_Trim",
   "Body|Windscreen_Clear",
@@ -42,7 +44,7 @@
   "DoorFL|Mirror_Glass",
   "DoorFL|Paint",
   "DoorFL|Satin_Black",
-  "DoorFL|Tail_Grey",
+  "DoorFL|Turn_Lamp",
   "DoorFL|Window_Glass",
   "DoorFL|Window_Trim",
   "DoorFR|Chrome",
@@ -51,7 +53,7 @@
   "DoorFR|Mirror_Glass",
   "DoorFR|Paint",
   "DoorFR|Satin_Black",
-  "DoorFR|Tail_Grey",
+  "DoorFR|Turn_Lamp",
   "DoorFR|Window_Glass",
   "DoorFR|Window_Trim",
   "DoorRL|Chrome",
@@ -83,6 +85,8 @@
   "NewBody|Tail_Grey",
   "NewBody|Tail_Red",
   "NewBody|Tail_Smoke",
+  "NewBody|Turn_Lamp",
+  "NewBoot|Back_Lamp",
   "NewBoot|Bright_Bar",
   "NewBoot|Reflector",
   "NewBoot|Tail_Grey",
@@ -104,17 +108,17 @@
   "OldBody|Projector_Lens",
   "OldBody|Reflector",
   "OldBody|Reflector_Red",
-  "OldBody|Satin_Aluminium",
   "OldBody|Satin_Black",
   "OldBody|Satin_Grey",
+  "OldBody|Smoked_Metal",
   "OldBody|Tail_Grey",
   "OldBody|Tail_Red",
-  "OldBody|Tail_Smoke",
+  "OldBody|Turn_Lamp",
+  "OldBoot|Back_Lamp",
   "OldBoot|Bright_Bar",
-  "OldBoot|Reflector",
+  "OldBoot|Smoked_Metal",
   "OldBoot|Tail_Grey",
   "OldBoot|Tail_Red",
-  "OldBoot|Tail_Smoke",
   "OldSpin_RL|Bolt",
   "OldSpin_RL|Machined",
   "OldSpin_RL|Wheel_Black",
@@ -147,14 +151,26 @@
   "Steer_RR|Cast"
  ],
  "materials": {
-  "Seat": {
+  "Clear": {
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "MIX_SHADER",
+    "BSDF_TRANSPARENT",
+    "BSDF_GLOSSY",
+    "FRESNEL",
+    "NEW_GEOMETRY",
+    "MATH",
+    "MATH"
+   ]
+  },
+  "Exhaust_Steel": {
    "color": [
-    0.05,
-    0.049,
-    0.05
+    0.3,
+    0.275,
+    0.25
    ],
-   "metallic": 0.0,
-   "rough": 0.62,
+   "metallic": 1.0,
+   "rough": 0.38,
    "trans": 0.0,
    "coat": 0.0,
    "coatRough": 0.03,
@@ -167,17 +183,77 @@
    ],
    "emitK": 0.0
   },
-  "Gloss_Black": {
+  "Cast": {
    "color": [
-    0.004,
-    0.004,
-    0.0045
+    0.24,
+    0.24,
+    0.24
+   ],
+   "metallic": 0.8,
+   "rough": 0.55,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Projector_Lens": {
+   "color": [
+    0.055,
+    0.06,
+    0.07
    ],
    "metallic": 0.0,
-   "rough": 0.2,
+   "rough": 0.03,
+   "trans": 0.0,
+   "coat": 1.0,
+   "coatRough": 0.0,
+   "ior": 1.45,
+   "alpha": 1.0,
+   "emit": [
+    0.9,
+    0.95,
+    1.0
+   ],
+   "emitK": 0.12
+  },
+  "Light_Guide": {
+   "color": [
+    0.62,
+    0.64,
+    0.66
+   ],
+   "metallic": 0.0,
+   "rough": 0.22,
    "trans": 0.0,
    "coat": 1.0,
    "coatRough": 0.02,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    0.86,
+    0.93,
+    1.0
+   ],
+   "emitK": 0.1
+  },
+  "Reflector": {
+   "color": [
+    0.9,
+    0.91,
+    0.92
+   ],
+   "metallic": 1.0,
+   "rough": 0.07,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
    "ior": 1.5,
    "alpha": 1.0,
    "emit": [
@@ -207,117 +283,29 @@
    ],
    "emitK": 0.0
   },
-  "Spring_Black": {
-   "color": [
-    0.018,
-    0.018,
-    0.02
-   ],
-   "metallic": 0.0,
-   "rough": 0.35,
-   "trans": 0.0,
-   "coat": 0.5,
-   "coatRough": 0.15,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
+  "Windscreen_Clear": {
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "MIX_SHADER",
+    "BSDF_TRANSPARENT",
+    "BSDF_GLOSSY",
+    "FRESNEL",
+    "NEW_GEOMETRY",
+    "MATH",
+    "MATH"
+   ]
   },
-  "Piano_Black": {
-   "color": [
-    0.007,
-    0.007,
-    0.008
-   ],
-   "metallic": 0.0,
-   "rough": 0.3,
-   "trans": 0.0,
-   "coat": 1.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Gap": {
+  "Wheel_Black": {
    "color": [
     0.012,
     0.012,
-    0.012
+    0.013
    ],
-   "metallic": 0.0,
-   "rough": 0.6,
+   "metallic": 0.2,
+   "rough": 0.22,
    "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Window_Trim": {
-   "color": [
-    0.01,
-    0.01,
-    0.011
-   ],
-   "metallic": 0.0,
-   "rough": 0.46,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Reflector_Red": {
-   "color": [
-    0.1,
-    0.004,
-    0.006
-   ],
-   "metallic": 0.0,
-   "rough": 0.2,
-   "trans": 0.0,
-   "coat": 1.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Satin_Grey": {
-   "color": [
-    0.075,
-    0.076,
-    0.078
-   ],
-   "metallic": 0.0,
-   "rough": 0.4,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
+   "coat": 0.8,
+   "coatRough": 0.06,
    "ior": 1.5,
    "alpha": 1.0,
    "emit": [
@@ -347,17 +335,17 @@
    ],
    "emitK": 0.0
   },
-  "Wheel_Black": {
+  "Tyre": {
    "color": [
-    0.012,
-    0.012,
-    0.013
+    0.04,
+    0.04,
+    0.043
    ],
-   "metallic": 0.2,
-   "rough": 0.22,
+   "metallic": 0.0,
+   "rough": 0.62,
    "trans": 0.0,
-   "coat": 0.8,
-   "coatRough": 0.06,
+   "coat": 0.0,
+   "coatRough": 0.03,
    "ior": 1.5,
    "alpha": 1.0,
    "emit": [
@@ -367,250 +355,34 @@
    ],
    "emitK": 0.0
   },
-  "Smoked_Metal": {
+  "Roof_Lining": {
+   "color": [
+    0.34,
+    0.335,
+    0.32
+   ],
+   "metallic": 0.0,
+   "rough": 0.9,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Back_Lamp": {
    "color": [
     0.32,
-    0.33,
-    0.34
+    0.32,
+    0.33
    ],
-   "metallic": 0.9,
+   "metallic": 0.4,
    "rough": 0.28,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Clear": {
-   "nodes": [
-    "OUTPUT_MATERIAL",
-    "MIX_SHADER",
-    "BSDF_TRANSPARENT",
-    "BSDF_GLOSSY",
-    "FRESNEL",
-    "NEW_GEOMETRY",
-    "MATH",
-    "MATH"
-   ]
-  },
-  "Dashboard": {
-   "color": [
-    0.028,
-    0.028,
-    0.03
-   ],
-   "metallic": 0.0,
-   "rough": 0.55,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Satin_Black": {
-   "color": [
-    0.016,
-    0.016,
-    0.0175
-   ],
-   "metallic": 0.0,
-   "rough": 0.5,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Tail_Cover": {
-   "nodes": [
-    "OUTPUT_MATERIAL",
-    "MIX_SHADER",
-    "BSDF_TRANSPARENT",
-    "BSDF_GLOSSY",
-    "FRESNEL",
-    "NEW_GEOMETRY",
-    "MATH",
-    "MATH"
-   ]
-  },
-  "Tail_Smoke": {
-   "color": [
-    0.05,
-    0.052,
-    0.056
-   ],
-   "metallic": 0.3,
-   "rough": 0.22,
-   "trans": 0.0,
-   "coat": 0.6,
-   "coatRough": 0.05,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Plate": {
-   "color": [
-    0.8,
-    0.8,
-    0.79
-   ],
-   "metallic": 0.0,
-   "rough": 0.38,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Bright_Bar": {
-   "color": [
-    0.55,
-    0.06,
-    0.05
-   ],
-   "metallic": 0.5,
-   "rough": 0.14,
-   "trans": 0.0,
-   "coat": 1.0,
-   "coatRough": 0.01,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    0.012,
-    0.007
-   ],
-   "emitK": 0.0
-  },
-  "Light_Guide": {
-   "color": [
-    0.62,
-    0.64,
-    0.66
-   ],
-   "metallic": 0.0,
-   "rough": 0.22,
-   "trans": 0.0,
-   "coat": 1.0,
-   "coatRough": 0.02,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    0.86,
-    0.93,
-    1.0
-   ],
-   "emitK": 0.1
-  },
-  "Lamp_Black": {
-   "color": [
-    0.01,
-    0.01,
-    0.012
-   ],
-   "metallic": 0.0,
-   "rough": 0.22,
-   "trans": 0.0,
-   "coat": 0.6,
-   "coatRough": 0.06,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Mirror_Glass": {
-   "color": [
-    0.62,
-    0.65,
-    0.68
-   ],
-   "metallic": 1.0,
-   "rough": 0.02,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Lens_Dark": {
-   "color": [
-    0.02,
-    0.022,
-    0.026
-   ],
-   "metallic": 0.0,
-   "rough": 0.02,
-   "trans": 0.0,
-   "coat": 1.0,
-   "coatRough": 0.0,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Window_Glass": {
-   "nodes": [
-    "OUTPUT_MATERIAL",
-    "MIX_SHADER",
-    "BSDF_TRANSPARENT",
-    "BSDF_GLOSSY",
-    "FRESNEL",
-    "NEW_GEOMETRY",
-    "MATH",
-    "MATH"
-   ]
-  },
-  "Tail_Grey": {
-   "color": [
-    0.2,
-    0.195,
-    0.19
-   ],
-   "metallic": 0.2,
-   "rough": 0.34,
    "trans": 0.0,
    "coat": 0.2,
    "coatRough": 0.2,
@@ -643,17 +415,17 @@
    ],
    "emitK": 0.0
   },
-  "Machined": {
+  "Bolt": {
    "color": [
-    0.86,
-    0.855,
-    0.84
+    0.3,
+    0.3,
+    0.31
    ],
    "metallic": 1.0,
-   "rough": 0.31,
+   "rough": 0.35,
    "trans": 0.0,
-   "coat": 0.5,
-   "coatRough": 0.1,
+   "coat": 0.0,
+   "coatRough": 0.03,
    "ior": 1.5,
    "alpha": 1.0,
    "emit": [
@@ -663,76 +435,16 @@
    ],
    "emitK": 0.0
   },
-  "Inner_Black": {
+  "Reflector_Red": {
    "color": [
-    0.006,
-    0.006,
+    0.1,
+    0.004,
     0.006
    ],
    "metallic": 0.0,
-   "rough": 0.8,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Side_Glass": {
-   "color": [
-    0.012,
-    0.014,
-    0.015
-   ],
-   "metallic": 0.0,
-   "rough": 0.02,
+   "rough": 0.2,
    "trans": 0.0,
    "coat": 1.0,
-   "coatRough": 0.0,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Plate_Ink": {
-   "color": [
-    0.012,
-    0.012,
-    0.014
-   ],
-   "metallic": 0.0,
-   "rough": 0.5,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
-   "ior": 1.5,
-   "alpha": 1.0,
-   "emit": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "emitK": 0.0
-  },
-  "Reflector": {
-   "color": [
-    0.9,
-    0.91,
-    0.92
-   ],
-   "metallic": 1.0,
-   "rough": 0.07,
-   "trans": 0.0,
-   "coat": 0.0,
    "coatRough": 0.03,
    "ior": 1.5,
    "alpha": 1.0,
@@ -763,13 +475,113 @@
    ],
    "emitK": 0.0
   },
-  "Exhaust_Steel": {
+  "Window_Trim": {
+   "color": [
+    0.01,
+    0.01,
+    0.011
+   ],
+   "metallic": 0.0,
+   "rough": 0.46,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Turn_Lamp": {
    "color": [
     0.3,
-    0.275,
-    0.25
+    0.29,
+    0.27
+   ],
+   "metallic": 0.3,
+   "rough": 0.3,
+   "trans": 0.0,
+   "coat": 0.2,
+   "coatRough": 0.2,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Piano_Black": {
+   "color": [
+    0.007,
+    0.007,
+    0.008
+   ],
+   "metallic": 0.0,
+   "rough": 0.3,
+   "trans": 0.0,
+   "coat": 1.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Satin_Black": {
+   "color": [
+    0.016,
+    0.016,
+    0.0175
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Mirror_Glass": {
+   "color": [
+    0.62,
+    0.65,
+    0.68
    ],
    "metallic": 1.0,
+   "rough": 0.02,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Plate": {
+   "color": [
+    0.8,
+    0.8,
+    0.79
+   ],
+   "metallic": 0.0,
    "rough": 0.38,
    "trans": 0.0,
    "coat": 0.0,
@@ -803,11 +615,111 @@
    ],
    "emitK": 0.0
   },
-  "Tyre": {
+  "Gap": {
    "color": [
-    0.04,
-    0.04,
-    0.043
+    0.012,
+    0.012,
+    0.012
+   ],
+   "metallic": 0.0,
+   "rough": 0.6,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Tail_Grey": {
+   "color": [
+    0.2,
+    0.195,
+    0.19
+   ],
+   "metallic": 0.2,
+   "rough": 0.34,
+   "trans": 0.0,
+   "coat": 0.2,
+   "coatRough": 0.2,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Dashboard": {
+   "color": [
+    0.028,
+    0.028,
+    0.03
+   ],
+   "metallic": 0.0,
+   "rough": 0.55,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Lamp_Black": {
+   "color": [
+    0.01,
+    0.01,
+    0.012
+   ],
+   "metallic": 0.0,
+   "rough": 0.22,
+   "trans": 0.0,
+   "coat": 0.6,
+   "coatRough": 0.06,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Tail_Smoke": {
+   "color": [
+    0.05,
+    0.052,
+    0.056
+   ],
+   "metallic": 0.3,
+   "rough": 0.22,
+   "trans": 0.0,
+   "coat": 0.6,
+   "coatRough": 0.05,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Seal_Rubber": {
+   "color": [
+    0.016,
+    0.016,
+    0.017
    ],
    "metallic": 0.0,
    "rough": 0.62,
@@ -823,37 +735,17 @@
    ],
    "emitK": 0.0
   },
-  "Projector_Lens": {
+  "Side_Glass": {
    "color": [
-    0.055,
-    0.06,
-    0.07
+    0.012,
+    0.014,
+    0.015
    ],
    "metallic": 0.0,
-   "rough": 0.03,
+   "rough": 0.02,
    "trans": 0.0,
    "coat": 1.0,
    "coatRough": 0.0,
-   "ior": 1.45,
-   "alpha": 1.0,
-   "emit": [
-    0.9,
-    0.95,
-    1.0
-   ],
-   "emitK": 0.12
-  },
-  "Bolt": {
-   "color": [
-    0.3,
-    0.3,
-    0.31
-   ],
-   "metallic": 1.0,
-   "rough": 0.35,
-   "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
    "ior": 1.5,
    "alpha": 1.0,
    "emit": [
@@ -863,7 +755,7 @@
    ],
    "emitK": 0.0
   },
-  "Windscreen_Clear": {
+  "Tail_Cover": {
    "nodes": [
     "OUTPUT_MATERIAL",
     "MIX_SHADER",
@@ -875,17 +767,37 @@
     "MATH"
    ]
   },
-  "Roof_Lining": {
+  "Bright_Bar": {
    "color": [
-    0.34,
-    0.335,
-    0.32
+    0.55,
+    0.06,
+    0.05
+   ],
+   "metallic": 0.5,
+   "rough": 0.14,
+   "trans": 0.0,
+   "coat": 1.0,
+   "coatRough": 0.01,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    0.012,
+    0.007
+   ],
+   "emitK": 0.0
+  },
+  "Spring_Black": {
+   "color": [
+    0.018,
+    0.018,
+    0.02
    ],
    "metallic": 0.0,
-   "rough": 0.9,
+   "rough": 0.35,
    "trans": 0.0,
-   "coat": 0.0,
-   "coatRough": 0.03,
+   "coat": 0.5,
+   "coatRough": 0.15,
    "ior": 1.5,
    "alpha": 1.0,
    "emit": [
@@ -895,14 +807,14 @@
    ],
    "emitK": 0.0
   },
-  "Cast": {
+  "Inner_Black": {
    "color": [
-    0.24,
-    0.24,
-    0.24
+    0.006,
+    0.006,
+    0.006
    ],
-   "metallic": 0.8,
-   "rough": 0.55,
+   "metallic": 0.0,
+   "rough": 0.8,
    "trans": 0.0,
    "coat": 0.0,
    "coatRough": 0.03,
@@ -926,6 +838,158 @@
    "trans": 0.0,
    "coat": 0.0,
    "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Plate_Ink": {
+   "color": [
+    0.012,
+    0.012,
+    0.014
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Lens_Dark": {
+   "color": [
+    0.02,
+    0.022,
+    0.026
+   ],
+   "metallic": 0.0,
+   "rough": 0.02,
+   "trans": 0.0,
+   "coat": 1.0,
+   "coatRough": 0.0,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Satin_Grey": {
+   "color": [
+    0.075,
+    0.076,
+    0.078
+   ],
+   "metallic": 0.0,
+   "rough": 0.4,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Seat": {
+   "color": [
+    0.05,
+    0.049,
+    0.05
+   ],
+   "metallic": 0.0,
+   "rough": 0.62,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Smoked_Metal": {
+   "color": [
+    0.32,
+    0.33,
+    0.34
+   ],
+   "metallic": 0.9,
+   "rough": 0.28,
+   "trans": 0.0,
+   "coat": 0.0,
+   "coatRough": 0.03,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Window_Glass": {
+   "nodes": [
+    "OUTPUT_MATERIAL",
+    "MIX_SHADER",
+    "BSDF_TRANSPARENT",
+    "BSDF_GLOSSY",
+    "FRESNEL",
+    "NEW_GEOMETRY",
+    "MATH",
+    "MATH"
+   ]
+  },
+  "Gloss_Black": {
+   "color": [
+    0.004,
+    0.004,
+    0.0045
+   ],
+   "metallic": 0.0,
+   "rough": 0.2,
+   "trans": 0.0,
+   "coat": 1.0,
+   "coatRough": 0.02,
+   "ior": 1.5,
+   "alpha": 1.0,
+   "emit": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emitK": 0.0
+  },
+  "Machined": {
+   "color": [
+    0.86,
+    0.855,
+    0.84
+   ],
+   "metallic": 1.0,
+   "rough": 0.31,
+   "trans": 0.0,
+   "coat": 0.5,
+   "coatRough": 0.1,
    "ior": 1.5,
    "alpha": 1.0,
    "emit": [

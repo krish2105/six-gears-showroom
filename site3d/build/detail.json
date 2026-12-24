@@ -39,9 +39,7 @@
   "bay|DoorRR|Seal_Rubber",
   "bay|Prop|Engine_Black",
   "bay|Prop|Plastic_Black",
-  "bay|Wiper1|Plastic_Black",
   "bay|Wiper1|Seal_Rubber",
-  "bay|Wiper2|Plastic_Black",
   "bay|Wiper2|Seal_Rubber",
   "cabin|Body|Belt",
   "cabin|Body|Buckle_Red",
@@ -114,26 +112,6 @@
   "cabin|Steer|Wheel_Leather"
  ],
  "materials": {
-  "Label_Yellow": {
-   "color": [
-    0.8,
-    0.52,
-    0.02
-   ],
-   "metallic": 0.0,
-   "rough": 0.5,
-   "coat": 0.0
-  },
-  "Stitch": {
-   "color": [
-    0.42,
-    0.41,
-    0.39
-   ],
-   "metallic": 0.0,
-   "rough": 0.8,
-   "coat": 0.0
-  },
   "Roof_Lens": {
    "color": [
     0.8,
@@ -142,276 +120,6 @@
    ],
    "metallic": 0.0,
    "rough": 0.25,
-   "coat": 0.0
-  },
-  "Cap_Blue": {
-   "color": [
-    0.045,
-    0.19,
-    0.62
-   ],
-   "metallic": 0.0,
-   "rough": 0.42,
-   "coat": 0.0
-  },
-  "Felt": {
-   "color": [
-    0.036,
-    0.036,
-    0.038
-   ],
-   "metallic": 0.0,
-   "rough": 0.95,
-   "coat": 0.0
-  },
-  "Seat_Side": {
-   "color": [
-    0.56,
-    0.5,
-    0.4
-   ],
-   "metallic": 0.0,
-   "rough": 0.55,
-   "coat": 0.0
-  },
-  "Label_White": {
-   "color": [
-    0.72,
-    0.72,
-    0.7
-   ],
-   "metallic": 0.0,
-   "rough": 0.5,
-   "coat": 0.0
-  },
-  "Coolant_Pink": {
-   "color": [
-    0.6,
-    0.16,
-    0.22
-   ],
-   "metallic": 0.0,
-   "rough": 0.4,
-   "coat": 0.0
-  },
-  "Satin_Silver": {
-   "color": [
-    0.62,
-    0.63,
-    0.64
-   ],
-   "metallic": 1.0,
-   "rough": 0.26,
-   "coat": 0.0
-  },
-  "Soft_Black": {
-   "color": [
-    0.022,
-    0.022,
-    0.023
-   ],
-   "metallic": 0.0,
-   "rough": 0.6,
-   "coat": 0.0
-  },
-  "Screen_Climate": {
-   "color": [
-    0.006,
-    0.006,
-    0.007
-   ],
-   "metallic": 0.0,
-   "rough": 0.1,
-   "coat": 1.0
-  },
-  "Bottle_White": {
-   "color": [
-    0.66,
-    0.67,
-    0.64
-   ],
-   "metallic": 0.0,
-   "rough": 0.38,
-   "coat": 0.0
-  },
-  "Soft_Cream": {
-   "color": [
-    0.6,
-    0.54,
-    0.44
-   ],
-   "metallic": 0.0,
-   "rough": 0.58,
-   "coat": 0.0
-  },
-  "Seat_Centre": {
-   "color": [
-    0.56,
-    0.5,
-    0.4
-   ],
-   "metallic": 0.0,
-   "rough": 0.55,
-   "coat": 0.0
-  },
-  "Screen_Cluster": {
-   "color": [
-    0.004,
-    0.004,
-    0.005
-   ],
-   "metallic": 0.0,
-   "rough": 0.16,
-   "coat": 0.6
-  },
-  "Bolt": {
-   "color": [
-    0.3,
-    0.3,
-    0.31
-   ],
-   "metallic": 1.0,
-   "rough": 0.35,
-   "coat": 0.0
-  },
-  "Belt": {
-   "color": [
-    0.018,
-    0.018,
-    0.019
-   ],
-   "metallic": 0.0,
-   "rough": 0.75,
-   "coat": 0.0
-  },
-  "Buckle_Red": {
-   "color": [
-    0.5,
-    0.012,
-    0.012
-   ],
-   "metallic": 0.0,
-   "rough": 0.35,
-   "coat": 0.0
-  },
-  "Chrome": {
-   "color": [
-    0.86,
-    0.87,
-    0.88
-   ],
-   "metallic": 1.0,
-   "rough": 0.045,
-   "coat": 0.0
-  },
-  "Cabin_Mirror": {
-   "color": [
-    0.86,
-    0.87,
-    0.88
-   ],
-   "metallic": 1.0,
-   "rough": 0.015,
-   "coat": 0.0
-  },
-  "Plastic_Black": {
-   "color": [
-    0.02,
-    0.02,
-    0.021
-   ],
-   "metallic": 0.0,
-   "rough": 0.52,
-   "coat": 0.0
-  },
-  "Bottle_Amber": {
-   "color": [
-    0.62,
-    0.5,
-    0.22
-   ],
-   "metallic": 0.0,
-   "rough": 0.38,
-   "coat": 0.0
-  },
-  "Carpet": {
-   "color": [
-    0.022,
-    0.022,
-    0.024
-   ],
-   "metallic": 0.0,
-   "rough": 0.95,
-   "coat": 0.0
-  },
-  "Vent_Dark": {
-   "color": [
-    0.01,
-    0.01,
-    0.011
-   ],
-   "metallic": 0.0,
-   "rough": 0.45,
-   "coat": 0.0
-  },
-  "Switch_Ink": {
-   "color": [
-    0.72,
-    0.73,
-    0.74
-   ],
-   "metallic": 0.0,
-   "rough": 0.6,
-   "coat": 0.0
-  },
-  "Piping": {
-   "color": [
-    0.05,
-    0.05,
-    0.054
-   ],
-   "metallic": 0.0,
-   "rough": 0.5,
-   "coat": 0.0
-  },
-  "Alloy_Cast": {
-   "color": [
-    0.3,
-    0.3,
-    0.3
-   ],
-   "metallic": 0.85,
-   "rough": 0.52,
-   "coat": 0.0
-  },
-  "Speaker_Mesh": {
-   "color": [
-    0.02,
-    0.02,
-    0.021
-   ],
-   "metallic": 0.0,
-   "rough": 0.55,
-   "coat": 0.0
-  },
-  "Decor": {
-   "color": [
-    0.5,
-    0.47,
-    0.42
-   ],
-   "metallic": 0.55,
-   "rough": 0.34,
-   "coat": 0.0
-  },
-  "Headliner": {
-   "color": [
-    0.6,
-    0.56,
-    0.48
-   ],
-   "metallic": 0.0,
-   "rough": 0.92,
    "coat": 0.0
   },
   "Piano_Black": {
@@ -424,14 +132,54 @@
    "rough": 0.3,
    "coat": 1.0
   },
-  "Wheel_Leather": {
+  "Seal_Rubber": {
    "color": [
-    0.024,
-    0.024,
-    0.025
+    0.016,
+    0.016,
+    0.017
    ],
    "metallic": 0.0,
-   "rough": 0.5,
+   "rough": 0.62,
+   "coat": 0.0
+  },
+  "Speaker_Mesh": {
+   "color": [
+    0.02,
+    0.02,
+    0.021
+   ],
+   "metallic": 0.0,
+   "rough": 0.55,
+   "coat": 0.0
+  },
+  "Stitch": {
+   "color": [
+    0.42,
+    0.41,
+    0.39
+   ],
+   "metallic": 0.0,
+   "rough": 0.8,
+   "coat": 0.0
+  },
+  "Felt": {
+   "color": [
+    0.036,
+    0.036,
+    0.038
+   ],
+   "metallic": 0.0,
+   "rough": 0.95,
+   "coat": 0.0
+  },
+  "Buckle_Red": {
+   "color": [
+    0.5,
+    0.012,
+    0.012
+   ],
+   "metallic": 0.0,
+   "rough": 0.35,
    "coat": 0.0
   },
   "Tail_Red": {
@@ -444,54 +192,44 @@
    "rough": 0.34,
    "coat": 0.2
   },
-  "Orange_Plastic": {
+  "Soft_Cream": {
    "color": [
-    0.78,
-    0.2,
-    0.02
+    0.6,
+    0.54,
+    0.44
    ],
    "metallic": 0.0,
-   "rough": 0.4,
+   "rough": 0.58,
    "coat": 0.0
   },
-  "Rubber_Mat": {
+  "Carpet": {
    "color": [
-    0.018,
-    0.018,
-    0.019
+    0.022,
+    0.022,
+    0.024
    ],
    "metallic": 0.0,
-   "rough": 0.55,
+   "rough": 0.95,
    "coat": 0.0
   },
-  "Screen_Main": {
+  "Plastic_Black": {
    "color": [
-    0.004,
-    0.004,
-    0.005
+    0.02,
+    0.02,
+    0.021
    ],
    "metallic": 0.0,
-   "rough": 0.1,
-   "coat": 1.0
+   "rough": 0.52,
+   "coat": 0.0
   },
-  "Paint": {
+  "Label_White": {
    "color": [
-    0.78,
-    0.785,
-    0.785
+    0.72,
+    0.72,
+    0.7
    ],
    "metallic": 0.0,
    "rough": 0.5,
-   "coat": 1.0
-  },
-  "Liner": {
-   "color": [
-    0.01,
-    0.01,
-    0.01
-   ],
-   "metallic": 0.0,
-   "rough": 0.9,
    "coat": 0.0
   },
   "Dash_Grey": {
@@ -504,24 +242,54 @@
    "rough": 0.38,
    "coat": 0.0
   },
-  "Plastic_Grey": {
+  "Orange_Plastic": {
    "color": [
-    0.13,
-    0.13,
-    0.135
+    0.78,
+    0.2,
+    0.02
    ],
    "metallic": 0.0,
-   "rough": 0.6,
+   "rough": 0.4,
    "coat": 0.0
   },
-  "Seal_Rubber": {
+  "Coolant_Pink": {
    "color": [
-    0.016,
-    0.016,
-    0.017
+    0.6,
+    0.16,
+    0.22
    ],
    "metallic": 0.0,
-   "rough": 0.62,
+   "rough": 0.4,
+   "coat": 0.0
+  },
+  "Vent_Dark": {
+   "color": [
+    0.01,
+    0.01,
+    0.011
+   ],
+   "metallic": 0.0,
+   "rough": 0.45,
+   "coat": 0.0
+  },
+  "Rubber_Mat": {
+   "color": [
+    0.018,
+    0.018,
+    0.019
+   ],
+   "metallic": 0.0,
+   "rough": 0.55,
+   "coat": 0.0
+  },
+  "Chrome": {
+   "color": [
+    0.86,
+    0.87,
+    0.88
+   ],
+   "metallic": 1.0,
+   "rough": 0.045,
    "coat": 0.0
   },
   "Seat_Outer": {
@@ -534,14 +302,134 @@
    "rough": 0.46,
    "coat": 0.0
   },
-  "Speaker_Dark": {
+  "Satin_Silver": {
    "color": [
-    0.016,
-    0.016,
-    0.017
+    0.62,
+    0.63,
+    0.64
+   ],
+   "metallic": 1.0,
+   "rough": 0.26,
+   "coat": 0.0
+  },
+  "Headliner": {
+   "color": [
+    0.6,
+    0.56,
+    0.48
+   ],
+   "metallic": 0.0,
+   "rough": 0.92,
+   "coat": 0.0
+  },
+  "Screen_Main": {
+   "color": [
+    0.004,
+    0.004,
+    0.005
+   ],
+   "metallic": 0.0,
+   "rough": 0.1,
+   "coat": 1.0
+  },
+  "Plastic_Grey": {
+   "color": [
+    0.13,
+    0.13,
+    0.135
    ],
    "metallic": 0.0,
    "rough": 0.6,
+   "coat": 0.0
+  },
+  "Bottle_White": {
+   "color": [
+    0.66,
+    0.67,
+    0.64
+   ],
+   "metallic": 0.0,
+   "rough": 0.38,
+   "coat": 0.0
+  },
+  "Screen_Cluster": {
+   "color": [
+    0.004,
+    0.004,
+    0.005
+   ],
+   "metallic": 0.0,
+   "rough": 0.16,
+   "coat": 0.6
+  },
+  "Liner": {
+   "color": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "metallic": 0.0,
+   "rough": 0.9,
+   "coat": 0.0
+  },
+  "Piping": {
+   "color": [
+    0.05,
+    0.05,
+    0.054
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
+   "coat": 0.0
+  },
+  "Switch_Ink": {
+   "color": [
+    0.72,
+    0.73,
+    0.74
+   ],
+   "metallic": 0.0,
+   "rough": 0.6,
+   "coat": 0.0
+  },
+  "Seat_Side": {
+   "color": [
+    0.56,
+    0.5,
+    0.4
+   ],
+   "metallic": 0.0,
+   "rough": 0.55,
+   "coat": 0.0
+  },
+  "Label_Yellow": {
+   "color": [
+    0.8,
+    0.52,
+    0.02
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
+   "coat": 0.0
+  },
+  "Screen_Climate": {
+   "color": [
+    0.006,
+    0.006,
+    0.007
+   ],
+   "metallic": 0.0,
+   "rough": 0.1,
+   "coat": 1.0
+  },
+  "Hose_Rubber": {
+   "color": [
+    0.015,
+    0.015,
+    0.016
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
    "coat": 0.0
   },
   "Engine_Black": {
@@ -554,14 +442,104 @@
    "rough": 0.46,
    "coat": 0.0
   },
-  "Hose_Rubber": {
+  "Decor": {
    "color": [
-    0.015,
-    0.015,
-    0.016
+    0.5,
+    0.47,
+    0.42
+   ],
+   "metallic": 0.55,
+   "rough": 0.34,
+   "coat": 0.0
+  },
+  "Belt": {
+   "color": [
+    0.018,
+    0.018,
+    0.019
+   ],
+   "metallic": 0.0,
+   "rough": 0.75,
+   "coat": 0.0
+  },
+  "Seat_Centre": {
+   "color": [
+    0.56,
+    0.5,
+    0.4
+   ],
+   "metallic": 0.0,
+   "rough": 0.55,
+   "coat": 0.0
+  },
+  "Bottle_Amber": {
+   "color": [
+    0.62,
+    0.5,
+    0.22
+   ],
+   "metallic": 0.0,
+   "rough": 0.38,
+   "coat": 0.0
+  },
+  "Wheel_Leather": {
+   "color": [
+    0.024,
+    0.024,
+    0.025
    ],
    "metallic": 0.0,
    "rough": 0.5,
+   "coat": 0.0
+  },
+  "Bolt": {
+   "color": [
+    0.3,
+    0.3,
+    0.31
+   ],
+   "metallic": 1.0,
+   "rough": 0.35,
+   "coat": 0.0
+  },
+  "Alloy_Cast": {
+   "color": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "metallic": 0.85,
+   "rough": 0.52,
+   "coat": 0.0
+  },
+  "Cap_Blue": {
+   "color": [
+    0.045,
+    0.19,
+    0.62
+   ],
+   "metallic": 0.0,
+   "rough": 0.42,
+   "coat": 0.0
+  },
+  "Cabin_Mirror": {
+   "color": [
+    0.86,
+    0.87,
+    0.88
+   ],
+   "metallic": 1.0,
+   "rough": 0.015,
+   "coat": 0.0
+  },
+  "Soft_Black": {
+   "color": [
+    0.022,
+    0.022,
+    0.023
+   ],
+   "metallic": 0.0,
+   "rough": 0.6,
    "coat": 0.0
   },
   "Seat_Metal": {
@@ -572,6 +550,26 @@
    ],
    "metallic": 0.8,
    "rough": 0.45,
+   "coat": 0.0
+  },
+  "Paint": {
+   "color": [
+    0.78,
+    0.785,
+    0.785
+   ],
+   "metallic": 0.0,
+   "rough": 0.5,
+   "coat": 1.0
+  },
+  "Speaker_Dark": {
+   "color": [
+    0.016,
+    0.016,
+    0.017
+   ],
+   "metallic": 0.0,
+   "rough": 0.6,
    "coat": 0.0
   }
  },

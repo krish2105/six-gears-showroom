@@ -29,7 +29,7 @@ def mirror(M):
     def shell(name, v0, v1, mat, off=0., nv=26, u0=0., u1=1.):
         U_, V_ = np.meshgrid(u0 + (u1 - u0) * uu, np.linspace(v0, v1, nv), indexing='ij'); X = P(U_, V_); X = X + N(U_, V_) * off if off else X; X = X.reshape(-1, 3); F = [(i * nv + j, i * nv + j + 1, (i + 1) * nv + j + 1, (i + 1) * nv + j) for i in range(nu - 1) for j in range(nv - 1)]
         F = [f if np.dot(np.cross(X[f[1]] - X[f[0]], X[f[2]] - X[f[0]]), X[f[0]] - np.array([-.70, -.86, 1.07])) > 0 else f[::-1] for f in F]; add(name, both(Mesh(X, F)), mat, 40)
-    shell('Mirror_Cap', 0., .985, M['paint']); shell('Mirror_Band', .985, 1.96, M['paint'], nv=14); shell('Mirror_Low', 1.99, 3., M['satin'], -.0015); shell('Mirror_Lamp', 1.62, 1.98, M['tail_grey'], .0006, 8, .42, .93)
+    shell('Mirror_Cap', 0., .985, M['paint']); shell('Mirror_Band', .985, 1.96, M['paint'], nv=14); shell('Mirror_Low', 1.99, 3., M['satin'], -.0015); shell('Mirror_Lamp', 1.62, 1.98, M['turn'], .0006, 8, .42, .93)
     rim = np.concatenate([P(uu, 0 * uu), P(uu[::-1], 0 * uu + 3)]); c = rim.mean(0); m = len(rim); lip = rim * .0 + c + (rim - c) * .965 + [-.004, 0, 0]; inn = c + (rim - c) * .93 + [.006, 0, 0]; V = np.concatenate([rim, lip, inn]); add('Mirror_Rim', both(outward(Mesh(V, [(k * m + i, k * m + (i + 1) % m, (k + 1) * m + (i + 1) % m, (k + 1) * m + i) for k in (0, 1) for i in range(m)]))), M['satin'], 50)
     add('Mirror_Glass', both(Mesh(np.vstack([inn, inn.mean(0)]), [(i, (i + 1) % m, m) for i in range(m)])), M['mirror_glass'], 80)
     # inner end, neck and foot
@@ -61,8 +61,20 @@ def build(M):
     zc = .986; xc = float(L.P(np.array([0.]), np.array([zc - float(back.ZLIP(0))]))[0, 0]); nb = L.N(np.array([0.]), np.array([zc - float(back.ZLIP(0))]))[0]; R = frame(nb); c = np.array([xc, 0, zc]) + nb * .001; t = np.linspace(0, 2 * np.pi, 97)[:-1]; ring_ = lambda r, z: np.c_[np.cos(t) * r, np.sin(t) * r, np.full(96, z)]; up = np.tile([0, 0, 1.], (96, 1)); k = .0445
     dome = [np.array([[0, 0, .0085]])] + [ring_(r, .0085 - .0040 * (r / k) ** 2) for r in np.linspace(.004, k, 14)]; F = [(0, 1 + i, 1 + (i + 1) % 96) for i in range(96)] + [(1 + j * 96 + i, 1 + (j + 1) * 96 + i, 1 + (j + 1) * 96 + (i + 1) % 96, 1 + j * 96 + (i + 1) % 96) for j in range(13) for i in range(96)]
     add('Rear_Badge', place(Mesh(np.concatenate(dome), F), c, R), M['gloss'], 60); add('Rear_Badge_Ring', place(sweep(ring_(k + .0012, .0035), up, rbox(.0060, .011, .0025, 4), closed=True), c, R), M['chrome'], 60); add('Rear_Badge_Inner', place(sweep(ring_(k * .70, .0068), up, rbox(.0016, .0024, .0006, 3), closed=True), c, R), M['chrome'], 60)
+    # ---- the name and the engine letters low on the lid: our own plain strokes
+    LETTERS = dict(V=(.92, [[(0, 1), (.46, 0), (.92, 1)]]), I=(0., [[(0, 0), (0, 1)]]), R=(.80, [[(0, 0), (0, 1), (.62, 1), (.80, .86), (.80, .58), (.62, .44), (.02, .44)], [(.42, .44), (.80, 0)]]), T=(.86, [[(0, 1), (.86, 1)], [(.43, 0), (.43, 1)]]), U=(.80, [[(0, 1), (0, .22), (.20, 0), (.60, 0), (.80, .22), (.80, 1)]]), S=(.78, [[(.76, .84), (.60, 1), (.18, 1), (0, .86), (0, .64), (.18, .52), (.60, .48), (.78, .36), (.78, .14), (.60, 0), (.18, 0), (.01, .16)]]))
+    def write(word, y0, z0, size, gap, w):
+        total = sum(LETTERS[c][0] for c in word) + gap * (len(word) - 1); x = -total / 2; out = []
+        for c in word:
+            for q in LETTERS[c][1]:
+                q = np.array(q, float) * size; q = resample(q, .0010); f = np.arange(len(q)); g = np.exp(-.5 * ((f[:, None] - f[None]) / np.maximum(np.minimum(1.6, np.minimum(f, f[::-1])[:, None] / 2.5), 1e-4)) ** 2) if c != 'V' else np.eye(len(q)); q = (g @ q) / g.sum(1, keepdims=True)
+                y, z = y0 - x * size - q[:, 0], z0 + q[:, 1] - size / 2; h, d = L.marks(y); t = z - back.ZOV(y) - h - d; n = L.N(y, t); out.append(bar(L.P(y, t) + n * .0008, n, w, .0034, .0008, k=2))
+            x += LETTERS[c][0] + gap
+        return out
+    from meshops import resample
+    add('Rear_Letters', write('VIRTUS', 0., .7000, .0235, .98, .0036) + write('TSI', -.415, .6990, .0225, .34, .0044), M['chrome'], 40)
     add('Boot_Handle', box((.026, .058, .016), [float(back.FACE(.914, 0.)) + .022, 0, .906], np.eye(3), .005), M['satin'])
     # ---- mud flaps
     for n_, x, z0, z1, ya, yb, lean in (('Rear', -3.052, .158, .455, -.822, -.648, .05), ('Front', -.392, .172, .335, -.798, -.662, .03)):          # moulded flaps: round lower corners, a stiffening rib, a slight curve
         q = np.array([[ya, z1], [ya, z0], [yb, z0], [yb, z1]]); q = fillet(q, .024, 6); g_ = lambda v, d: np.stack([x - lean * (z1 - v[:, 1]) / (z1 - z0) - d + .10 * (v[:, 0] - (ya + yb) / 2) ** 2, v[:, 0], v[:, 1]], -1); r_ = inset(even(q, .006), .010); o_ = even(q, .006); n1, n2 = len(o_), len(r_)
-        fan = lambda k, n, c: [(k + i, k + (i + 1) % n, c) for i in range(n)]; P = np.concatenate([g_(o_, 0.), g_(o_, .006), g_(o_.mean(0)[None], 0.), g_(o_.mean(0)[None], .006)]); M_ = Mesh(P, [(i, (i + 1) % n1, n1 + (i + 1) % n1, n1 + i) for i in range(n1)] + fan(0, n1, 2 * n1) + [f[::-1] for f in fan(n1, n1, 2 * n1 + 1)]); add(f'Mud_Flap_{n_}', both(outward(M_)), M['satin'], 30)
+        fan = lambda k, n, c: [(k + i, k + (i + 1) % n, c) for i in range(n)]; P = np.concatenate([g_(o_, 0.), g_(o_, .006), g_(o_.mean(0)[None], 0.), g_(o_.mean(0)[None], .006)]); M_ = Mesh(P, [(i, (i + 1) % n1, n1 + (i + 1) % n1, n1 + i) for i in range(n1)] + fan(0, n1, 2 * n1) + [f[::-1] for f in fan(n1, n1, 2 * n1 + 1)]); add(f'Mud_Flap_{n_}', both(outward(M_)), M['seal'], 30)

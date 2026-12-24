@@ -30,7 +30,7 @@ def materials():
     M['brow'] = mat('Satin_Aluminium', (.72, .73, .74), .24, 1.)
     M['grey'] = mat('Satin_Grey', (.075, .076, .078), .40)
     M['glass'] = mat('Side_Glass', (.012, .014, .015), .02, 0., Coat_Weight=1., Coat_Roughness=.0)
-    M.update(tail_red=mat('Tail_Red', (.16, .004, .006), .34, 0., Coat_Weight=.2, Coat_Roughness=.2, Specular_IOR_Level=.25), tail_grey=mat('Tail_Grey', (.20, .195, .19), .34, .2, Coat_Weight=.2, Coat_Roughness=.2), tail_smoke=mat('Tail_Smoke', (.050, .052, .056), .22, .3, Coat_Weight=.6, Coat_Roughness=.05), reflector_red=mat('Reflector_Red', (.10, .004, .006), .20, 0., Coat_Weight=1., Coat_Roughness=.03), mirror_glass=mat('Mirror_Glass', (.62, .65, .68), .02, 1.))
+    M.update(tail_red=mat('Tail_Red', (.16, .004, .006), .34, 0., Coat_Weight=.2, Coat_Roughness=.2, Specular_IOR_Level=.25), tail_grey=mat('Tail_Grey', (.20, .195, .19), .34, .2, Coat_Weight=.2, Coat_Roughness=.2), turn=mat('Turn_Lamp', (.30, .29, .27), .30, .3, Coat_Weight=.2, Coat_Roughness=.2), back_lamp=mat('Back_Lamp', (.32, .32, .33), .28, .4, Coat_Weight=.2, Coat_Roughness=.2), tail_smoke=mat('Tail_Smoke', (.050, .052, .056), .22, .3, Coat_Weight=.6, Coat_Roughness=.05), reflector_red=mat('Reflector_Red', (.10, .004, .006), .20, 0., Coat_Weight=1., Coat_Roughness=.03), mirror_glass=mat('Mirror_Glass', (.62, .65, .68), .02, 1.))
     M['bright'] = mat('Bright_Bar', (.90, .90, .89), .13, 1.)
     M['trim'] = mat('Window_Trim', (.010, .010, .011), .46, 0., Specular_IOR_Level=.22)
     M['gap'] = mat('Gap', (.012, .012, .012), .6)

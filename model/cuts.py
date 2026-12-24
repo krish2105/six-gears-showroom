@@ -69,7 +69,8 @@ window = join_(win_top, win_low[::-1][1:-1])
 # ---- the one-piece side: roof, pillars, quarter, sill
 screen_side = cut('screen_side', 'A'); screen_top = cut('screen_top', 'A'); glass_top = cut('glass2_top'); glass_side = cut('glass2_side'); lid_side_top = cut('lid_side_top'); lid_side_up = cut('lid_side_up'); lamp_top = cut('lamp2_top'); lamp_front = cut('lamp2_front', smooth=.8); seam2 = cut('seam2'); lamp_low = cut('lamp2_low'); lid_side_low = cut('lid_side_low'); lid_low = cut('lid_low')
 screen_top = sm(np.vstack([[K.UC, screen_top[0, 1]], screen_top[screen_top[:, 0] < K.UC - .01]]), 3); glass_top = sm(np.vstack([[K.UC, glass_top[0, 1]], glass_top[glass_top[:, 0] < K.UC - .01]]), 3)
-lamp_top, lamp_front = turn_(lamp_top, lamp_front, .020); lid_side_up, lid_side_top = turn_(lid_side_up, lid_side_top, .017)
+lamp_top[:, 0] = np.minimum(lamp_top[:, 0], np.where(lamp_top[:, 1] < 3.60, -.0140 * np.clip((3.60 - lamp_top[:, 1]) / .12, 0, 1), 1.))                    # the lamp's front corner stays clear of the shoulder line
+lamp_top, lamp_front = turn_(lamp_top, lamp_front, .024); lid_side_up, lid_side_top = turn_(lid_side_up, lid_side_top, .017)
 wing_seam = join_(at([(1497, 720)], 'A', [-.42, -.74, 1.04]), at([(1535, 700)], 'A', [-.40, -.72, 1.06]), at([(1579, 689)], 'A', [-.38, -.69, 1.08]))
 ws = near(screen_side, wing_seam[-1]); screen_side = join_(screen_side[:ws], wing_seam[-1:]); wt = near(win_top, wing_seam[0])
 flange = sill_low[np.argsort(sill_low[:, 1])]; front_foot = K.uv([[-.379, -.835, .333], [-.386, -.83, .28], [-.392, -.822, .235]])
@@ -92,7 +93,7 @@ fuel = land(K.P, gx, 'D', np.concatenate([px2('D3', [(822, 720), (815, 695), (80
 def loop_sm(q, s, step=.003):
     """An outline with all its corners softened by the same amount."""
     from meshops import resample; q = resample(np.asarray(q), step, True); n = len(q); k = np.minimum(np.arange(n), n - np.arange(n)) * step; g = np.exp(-.5 * (k / s) ** 2); g /= g.sum(); return np.stack([np.real(np.fft.ifft(np.fft.fft(q[:, i]) * np.fft.fft(g))) for i in (0, 1)], -1)
-fuel = loop_sm(fuel, .008)
+fuel = loop_sm(fuel, .015)
 grid = np.stack(np.meshgrid(np.linspace(.10, .56, 70), np.linspace(.5, 3.0, 260), indexing='ij'), -1).reshape(-1, 2)
 def wall(k, crop, a, b): return land(K.P, grid, k, px2(crop, [a, b]))
 POST = dict(q_l=wall('D', 'D3', (735, 222), (766, 472)), q_r=wall('D', 'D3', (753, 214), (784, 476)), bar_l=wall('D', 'D3', (808, 180), (926, 470)), bar_r=wall('D', 'D3', (829, 174), (945, 470)), b_l=wall('D', 'D4', (277, 112), (432, 450)), b_m=wall('D', 'D4', (306, 102), (490, 450)), b_r=wall('D', 'D4', (350, 110), (515, 448)), tri=wall('A', 'Ae', (492, 160), (437, 480)))

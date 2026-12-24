@@ -61,12 +61,12 @@ def strip2(uvw, h, off=0., crop=None, r=None, k=2., tilt=0., step=.004, wide=1.)
 
 _t = np.linspace(-.35, math.pi + .35, 160)
 def ringz(rad): return np.c_[r_at(HUB2[0] + rad * np.cos(_t)), HUB2[1] + rad * np.sin(_t)]
-ARCHZ = [(ringz(RF2 - .008), .010), (ringz(RF2 - .020), .006)]
+ARCHZ = [(ringz(RF2 - .014), .009)]
 
 
 def build(M):
     c0 = np.linspace(-.72, 0, 200); h, d = L.marks(c0); rows = [(np.c_[c0, 0 * c0], .009), (np.c_[c0, -h], .004), (np.c_[c0, -h - d], .004)]
-    cr = np.interp(np.abs(c0), -C2['lid_crease'][:, 1], C2['lid_crease'][:, 2]); rows.append((np.c_[c0, cr - ZOV(c0) - h - d], .006))
+    cr = np.interp(np.abs(c0), -C2['lid_crease'][:, 1], C2['lid_crease'][:, 2]); rows.append((np.c_[c0, cr - ZOV(c0) - h - d - .006], .009))
     add('Boot_Lid', panel(L.P, L.N, [lid_loop], gap=.0062, step=.0085, edge=.004, rows=rows, centre=0., hem=.013), M['paint'])
-    g = np.linspace(A.shelf[0][0], RMAX, 200); add('Rear_Bumper', panel(loops=[bump_loop], gap=.0054, step=.0085, rows=[(np.c_[g, A.zsh(g)], .007)] + [(np.c_[A.facets[0], q], .005) for q in A.facets[1:]], lines=ARCHZ, centre=RMAX, **skb), M['paint'])
+    g = np.linspace(A.shelf[0][0], RMAX, 200); add('Rear_Bumper', panel(loops=[bump_loop], gap=.0054, step=.0085, rows=[(np.c_[g, A.zsh(g)], .007)] + [(np.c_[A.facets[0], q], .005) for q in A.facets[1:]], lines=ARCHZ, centre=RMAX, ring=True, **skb), M['paint'])
     add('Rear_Valance', panel(loops=[val_loop], gap=.0015, step=.012, off=-.004, centre=RMAX, hem=.06, r=.004, **skb), M['satin'])

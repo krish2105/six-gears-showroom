@@ -47,15 +47,19 @@ def fill(loops, points, keep):
     v, _, f, *_ = delaunay_2d_cdt(V, E, [], 0, 1e-7); v = np.array([tuple(q) for q in v]); f = np.array(f); return v, f[keep(v[f].mean(1))]
 
 
+CLEAR = 1.25                                                                 # grid points keep this many widths away from a drawn line
+
+
 def grid_in(loops, step, pad=.45, rows=()):
     lo, hi = loops[0].min(0), loops[0].max(0); x, y = np.arange(lo[0], hi[0], step), np.arange(lo[1], hi[1], step * .866)
     X, Y = np.meshgrid(x, y); X = X + (np.arange(len(y)) % 2)[:, None] * step / 2; q = np.stack([X.ravel(), Y.ravel()], -1)
+    rows = [(resample(np.asarray(r, float), d), d, *k) for r, d, *k in rows]                    # as close together along the line as it is wide: triangles must not reach across it
     side = [(r[:, ::-1], d) for r, d, *k in rows if k]; rows = [(r, d) for r, d, *k in rows if not k]
     for r, d in side:                                               # the same for a line that runs up the outline instead of along it
-        near = (np.abs(np.interp(q[:, 1], r[:, 0], r[:, 1]) - q[:, 0]) < d) & (q[:, 1] > r[:, 0].min()) & (q[:, 1] < r[:, 0].max()); q = q[~near]
+        near = (np.abs(np.interp(q[:, 1], r[:, 0], r[:, 1]) - q[:, 0]) < CLEAR * d) & (q[:, 1] > r[:, 0].min()) & (q[:, 1] < r[:, 0].max()); q = q[~near]
     q = np.concatenate([q] + [np.stack([r[:, 1] + k, r[:, 0]], -1) for r, d in side for k in (-d * .8, -d * .4, 0, d * .4, d * .8)])
     for r, d in rows:                                               # rows of points along a style line; clear the grid beside them
-        near = np.abs(np.interp(q[:, 0], r[:, 0], r[:, 1]) - q[:, 1]) < d; near &= (q[:, 0] > r[:, 0].min()) & (q[:, 0] < r[:, 0].max()); q = q[~near]
+        near = np.abs(np.interp(q[:, 0], r[:, 0], r[:, 1]) - q[:, 1]) < CLEAR * d; near &= (q[:, 0] > r[:, 0].min()) & (q[:, 0] < r[:, 0].max()); q = q[~near]
     q = np.concatenate([q] + [np.stack([r[:, 0], r[:, 1] + k], -1) for r, d in rows for k in (-d * .8, -d * .4, 0, d * .4, d * .8)])
     d = sdf(loops[0], q[:, 0], q[:, 1])
     for h in loops[1:]: d = np.maximum(d, -sdf(h, q[:, 0], q[:, 1]))
@@ -65,13 +69,13 @@ def grid_in(loops, step, pad=.45, rows=()):
 def trails(q, lines):
     """Clear the grid beside any drawn line and lay neat rows of points along it instead."""
     for l, d in lines:
-        l = resample(np.asarray(l, float), d * 1.6); t = unit(np.gradient(l, axis=0)); n = np.stack([-t[:, 1], t[:, 0]], -1); lo, hi = l.min(0) - d, l.max(0) + d; near = ((q > lo) & (q < hi)).all(1); i = np.nonzero(near)[0]; kill = np.zeros(len(q), bool)
-        for c in range(0, len(i), 3000): j = i[c:c + 3000]; kill[j] = ((q[j, None] - l[None]) ** 2).sum(-1).min(1) < d * d
+        l = resample(np.asarray(l, float), d); t = unit(np.gradient(l, axis=0)); n = np.stack([-t[:, 1], t[:, 0]], -1); lo, hi = l.min(0) - CLEAR * d, l.max(0) + CLEAR * d; near = ((q > lo) & (q < hi)).all(1); i = np.nonzero(near)[0]; kill = np.zeros(len(q), bool)
+        for c in range(0, len(i), 3000): j = i[c:c + 3000]; kill[j] = ((q[j, None] - l[None]) ** 2).sum(-1).min(1) < (CLEAR * d) ** 2
         q = np.concatenate([q[~kill]] + [l + n * d * k for k in (-.8, -.4, 0, .4, .8)])
     return q
 
 
-def panel(P, N, loops, gap=.0035, step=.008, edge=.004, rows=(), hem=.013, r=.0016, centre=None, half=True, off=0., lines=()):
+def panel(P, N, loops, gap=.0035, step=.008, edge=.004, rows=(), hem=.013, r=.0016, centre=None, half=True, off=0., lines=(), ring=False):
     step, edge = step * DRAFT, edge * min(DRAFT, 1.6)
     """A body panel: a piece of a surface with a real gap round it and rolled, folded edges. P(u, v), N(u, v) give the surface."""
     L = [even(inset(loops[0], gap / 2, centre), edge)] + [even(inset(h, -gap / 2, centre), edge) for h in loops[1:]]
@@ -79,11 +83,11 @@ def panel(P, N, loops, gap=.0035, step=.008, edge=.004, rows=(), hem=.013, r=.00
         d = sdf(L[0], c[:, 0], c[:, 1])
         for h in L[1:]: d = np.maximum(d, -sdf(h, c[:, 0], c[:, 1]))
         return d < 0
-    q = grid_in(L, step, rows=rows)
-    if lines:
-        q = trails(q, lines); d = sdf(L[0], q[:, 0], q[:, 1])
-        for h in L[1:]: d = np.maximum(d, -sdf(h, q[:, 0], q[:, 1]))
-        q = q[d < -.3 * min(step, edge)]
+    deep = lambda q: np.max([sdf(L[0], q[:, 0], q[:, 1])] + [-sdf(h, q[:, 0], q[:, 1]) for h in L[1:]], 0)
+    if ring:                                                        # two calm rows of points just inside every edge: light and shade then follow the edge instead of zigzagging along it
+        q = grid_in(L, step); q = q[deep(q) < -3.4 * edge]; N_ = np.concatenate([inset(l, edge * k * (1 if i == 0 else -1), centre) for i, l in enumerate(L) for k in (1.1, 2.4)]); e = -deep(N_); on = np.concatenate([np.full(len(l), edge * k) for l in L for k in (1.1, 2.4)]); q = np.concatenate([q, N_[e > on * .9]]); lines = [(r[0], r[1]) for r in rows] + list(lines)
+    else: q = grid_in(L, step, rows=rows)
+    if lines: q = trails(q, lines); q = q[deep(q) < -.3 * min(step, edge)]
     v, f = fill(L, q, keep); used = np.unique(f); m = np.full(len(v), -1); m[used] = np.arange(len(used)); v, f = v[used], m[f]
     X, n = P(v[:, 0], v[:, 1]), N(v[:, 0], v[:, 1])
     if centre is not None: X[np.abs(v[:, 0] - centre) < 1e-6, 1] = 0; n[np.abs(v[:, 0] - centre) < 1e-6, 1] = 0

@@ -132,7 +132,7 @@ def tube_l(a, b, r): from console import tube; return tube(a, b, r)
 def floor(M):
     """Carpet with its tunnel, bulkhead, mats with ribs, and the boot."""
     g = Grid((-2.56, -.775, .28), (-.36, .775, .60), .0090); x, y, z = g.X, g.Y, g.Z; ay = np.abs(y); tun = .150 * step(.165, .095, ay); f = .352 + tun + .30 * np.maximum(0, x + .66) + .24 * step(-2.02, -2.16, x) * 1.; f = np.maximum(f, .352 + .060 * step(.700, .745, ay)); m = g.mesh(g.full(np.maximum(z - f, .300 - z))); m.drop(lambda c: c[:, 2] < .310); put('Carpet', m, M['carpet'])
-    add('Bulkhead', [box((.012, 1.52, .62), [-.395, 0, .70], tilt(-18), .004)], M['carpet'])
+    q = np.linspace(-.76, .76, 77); h = np.linspace(-.31, .31, 32); H_, Q_ = np.meshgrid(h, q, indexing='ij'); R_ = tilt(-18); bk = np.stack([0 * H_, Q_, H_], -1).reshape(-1, 3) @ np.asarray(R_).T + [-.395, 0, .70]; F = np.array([(i * 77 + j, i * 77 + j + 1, (i + 1) * 77 + j + 1, (i + 1) * 77 + j) for i in range(31) for j in range(76)]); c = bk[F].mean(1); F = F[(np.abs(c[:, 1]) < skin_y(c[:, 0], c[:, 2]) - .030) & ((np.hypot(c[:, 0], c[:, 2] - .308) > .47) | (np.abs(c[:, 1]) < .50))]; add('Bulkhead', [Mesh(bk, F.tolist()), Mesh(bk - [.004, 0, 0], F[:, ::-1].tolist())], M['carpet'])
     for tag, x0, x1, yy in (('F', -.92, -.560, .425), ('R', -2.06, -1.80, .420)):
         g = Grid((x0 - .02, -.70, .345), (x1 + .02, -.16, .385), .0030 if DRAFT <= 1 else .0040); x, y, z = g.X, g.Y, g.Z; o = g.poly('xy', [[x0, -.675], [x1, -.655], [x1, -.205], [x0, -.185]], .035); rib = .0022 * np.maximum(0, np.sin(x * 2 * np.pi / .0165)) ** .5 * step(-.028, -.034, o) if tag == 'R' else .0022 * np.maximum(0, np.sin(y * 2 * np.pi / .0165)) ** .5 * step(-.028, -.034, o); edge = .0030 * step(-.020, -.012, o); top = .3585 + rib + edge; d = cut(cut(o, z - top, .0015), .3535 - z); m = g.mesh(g.full(d)); m.drop(lambda c: c[:, 2] < .3545); [put(f'Mat_{tag}_{n}', m, M['mat_'], mirror=k) for n, k in (('R', False), ('L', True))]
     # ---- covers over the rear wheels, between the back seat and the door openings
@@ -141,8 +141,8 @@ def floor(M):
     z0 = .455
     fl = Mesh([[-2.69, -.52, z0], [-3.47, -.52, z0], [-3.47, .52, z0], [-2.69, .52, z0]], [(0, 1, 2, 3)]); wallr = Mesh([[-2.69, -.52, z0], [-3.47, -.52, z0], [-3.47, -.56, .80], [-3.26, -.60, 1.02], [-2.69, -.52, 1.04]], [(4, 3, 2, 1, 0)]); front = Mesh([[-2.69, -.52, z0], [-2.69, .52, z0], [-2.75, .52, 1.045], [-2.75, -.52, 1.045]], [(0, 1, 2, 3)]); rear = Mesh([[-3.47, -.52, z0], [-3.47, .52, z0], [-3.480, .555, .700], [-3.480, -.555, .700]], [(3, 2, 1, 0)]); add('Boot_Carpet', [fl, both(wallr), front, rear], M['carpet'], 20)
     S = []
-    for i in range(7): S.append(box((.0045, .92, .0030), [-3.492 - i * .0085, 0, .7065 + .0], np.eye(3), .001))
-    add('Boot_Sill', [box((.085, 1.00, .012), [-3.515, 0, .699], np.eye(3), .005)] + S, M['plastic'], 40)
+    for i in range(7): S.append(box((.0045, .74, .0030), [-3.492 - i * .0085, 0, .7065 + .0], np.eye(3), .001))
+    add('Boot_Sill', [box((.070, .80, .012), [-3.512, 0, .699], np.eye(3), .005)] + S, M['plastic'], 40)
     # the painted channel between the rear window and the lid, down to the shelf
     Y = np.linspace(-.60, .60, 61); xf = np.interp(np.abs(Y), [0, .2, .4, .55, .60], [-3.188, -3.177, -3.144, -3.100, -3.082]); zt = np.interp(np.abs(Y), [0, .4, .6], [1.147, 1.142, 1.134]); row = lambda dx, dz: np.stack([xf + dx, Y, zt + dz], -1)
     add('Jamb_Boot', strip([row(.030, .004), row(.012, -.004), row(.008, -.034), row(-.002, -.044), row(-.036, -.046), row(-.044, -.052), row(-.046, -.105)]), M['paint'], 60); add('Boot_Roof', strip([row(-.046, -.103), np.c_[np.full(61, -2.76), Y, np.full(61, 1.032)]]), M['carpet'], 30)

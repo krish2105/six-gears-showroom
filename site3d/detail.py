@@ -15,6 +15,13 @@ def load(p, tag):
     return out
 outer = [o for p in OUTER for o in load(p, 'outer')]; inner = [o for p in INNER for o in load(p, 'inner')]
 def middles(o): n = len(o.data.polygons); C = np.empty(n * 3); o.data.polygons.foreach_get('center', C); return C.reshape(-1, 3)
+# nothing of the cabin or the engine bay may stand in a wheel arch or show through the skin
+import bmesh; from doors import skin_y
+for o in inner:
+    if re.match('Shell_|Seal_Door|Wiper', o.name): continue
+    C = middles(o); y = np.abs(C[:, 1]); bad = (np.minimum(np.hypot(C[:, 0], C[:, 2] - .308), np.hypot(C[:, 0] + 2.651, C[:, 2] - .308)) < .452) & (y > .512) & (y < .90)
+    if re.match('Carpet|Bulkhead|Wheel_Cover|Boot_|Bay_|Parcel', o.name) and not o.name.startswith('Boot_Lid'): bad |= (y > skin_y(C[:, 0], C[:, 2]) - .012) & (C[:, 0] < -.30) & (C[:, 0] > -3.40) & (C[:, 2] > .36) & (C[:, 2] < 1.10)
+    if bad.any(): b_ = bmesh.new(); b_.from_mesh(o.data); b_.faces.ensure_lookup_table(); bmesh.ops.delete(b_, geom=[b_.faces[i] for i in np.nonzero(bad)[0]], context='FACES'); b_.to_mesh(o.data); b_.free(); print('trimmed', o.name, int(bad.sum()), 'faces', flush=True)
 NAMES = ['Body', 'Bonnet', 'Boot', 'DoorFR', 'DoorFL', 'DoorRR', 'DoorRL', 'Steer', 'Wiper1', 'Wiper2', 'Prop', 'Simple', 'Simple2']
 SETS = [('edges', re.compile('Shell_|Seal_Door')), ('jambs', re.compile('Jamb|Lip_|Sill_Plates|Seal_Rail')), ('lid', re.compile('Boot_Lid')), ('boot', re.compile('Boot_')), ('under', re.compile('Bonnet_')), ('foot', re.compile('Scuttle|Wiper')), ('bay', re.compile('Bay_|Engine|Intake|Hose_|Charge|Alternator|Belt_Wh|Oil_|Dipstick|Coil|Coolant|Brake_B|Brake_C|Battery|Fuse|Washer|Lamp_Back|Prop_')), ('cabin', re.compile('.'))]
 W = {'edges': 'bay', 'jambs': 'cabin', 'lid': 'bay', 'boot': 'bay', 'under': 'bay', 'foot': 'bay', 'bay': 'bay', 'cabin': 'cabin'}   # which download each belongs to
