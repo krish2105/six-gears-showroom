@@ -3,6 +3,17 @@ import numpy as np, math
 from india import *
 L = 300.; LANE = dict(road=(-8.9, 2.6)); SHEET, PLANTS, SKY = 'jaipur', 'night', 'statue'; EMIT = 3.; MUTE = .45; TAR = (.09, .085, .08); EYE = ((20, -1.2, 2.2), (70, 1., 3.4), 24); SEED = 40; LIFT = .10; EXPO = 1.2; CELL = .16; ANCHOR = 150.; RAD = 48.; GLOWK = 1
 WARMC, COOL = (1., .72, .42), (.86, .92, 1.)
+def flank(c, q, x, u, h, d0, d1): # the side of an office block: small flats windows, a few rooms lit. u: -1 looks back along the road, 1 ahead
+    y0, y1 = q.Y(d0), q.Y(d1); w = abs(y1 - y0); g = np.random.default_rng(int(x * 7 + h + w)).uniform; lo, hi = min(y0, y1), max(y0, y1); face = lambda a, z, l, t, off, tex, tint, step: c.quad((x + u * off, (hi - a) if u < 0 else lo + a, z), (0, u * l, 0), (0, 0, t), tex, tint, step)
+    face(0, 0, w, h, .03, 'flats', (.50, .45, .41), 4.8)
+    for i in range(int(w / 3.2)):
+        for z in np.arange(4.8, h - 2.4, 3.1):
+            if g(0, 1) < .26: face(i * 3.2 + 1.1, z, 1.15, 1.45, .07, 'bulb', np.array([(1., .72, .42), (1., .84, .62), (.70, .85, 1.)][int(g(0, 2.99))]) * g(.55, 1.05) * .16, 3.)
+def far(I): # the other half of the circle, which the road never reaches: trees and lamps all around, so the garden does not end in nothing
+    I.only(1, False, ANCHOR); g = np.random.default_rng(7).uniform
+    for r, step, dim, lo in ((57., 8.5, .62, 0.21), (66., 9.5, .42, 0.21)):   # lo: stays 13 metres clear of the road where it comes in and goes out
+        for a in np.arange(math.pi * (1.0 + lo), math.pi * (2.0 - lo), step / r): I.tree('broad', ANCHOR + r * math.cos(a) + g(-1, 1), -RAD + r * math.sin(a) + g(-1, 1), 0., g(.95, 1.35), dim)
+    for a in np.arange(math.pi * 1.2, math.pi * 1.8, 17 / 52.): I.shine(ANCHOR + 52 * math.cos(a), -RAD + 52 * math.sin(a), 7.0, .8, WARMC)
 def build(c, rng):
     I = India(c, rng, L); R = rng.uniform; T = I.tree; l, r = I.side(1, 9.6), I.side(-1, -15.9)
     for way, y in ((1, 2.6), (-1, -8.9)): q = lambda d: y + way * d; I.kerb(y, way); I.flat(0, L, q(.16), q(4.4), .17, 'pave', (.9, .88, .86), 1.5); I.flat(0, L, q(4.4), q(7.), .17, 'pave', (.75, .72, .7), 1.8)
@@ -10,10 +21,10 @@ def build(c, rng):
         x = 9. + i * 30.; I.lamp(x, 3.5, 7.4, ((0, -1),), 1.7, size=.9, watt=1500, bulb=WARMC); I.lamp(x + 15, -9.8, 7.4, ((0, 1),), 1.7, size=.9, watt=1500, bulb=WARMC)
         for xx, y in ((x + 9, 4.6), (x + 22, 4.6)): T('broad', xx, y, .2, R(.85, 1.15)); c.box((xx - .8, y - .8, .16), (xx + .8, y + .8, .5), 'sand', step=1., skip='z', faces={'Z': ('earth', (.8, .8, .8))})
     def lit(q, a, b, h, tex, d=0, tint=(1, 1, 1), step=6., deep=14, base='sand', z0=4.4): # an office front with some rooms lit
-        dark = {'glass': (.34, .40, .52), 'glass2': (.42, .40, .44), 'flats': (.62, .56, .50)}.get(tex, tint); q.face(a, b, d, z0, h, tex, dark, step, (float(R(0, 9)), 0)); cols = int((b - a) / 2.3); rows = int((h - z0) / 3.1)
+        dark = {'glass': (.34, .40, .52), 'glass2': (.42, .40, .44), 'flats': (.62, .56, .50)}.get(tex, tint); q.face(a, b, d, z0, h, tex, dark, step, (float(R(0, 9)), 0), 2 if 'glass' in tex else 0); cols = int((b - a) / 2.3); rows = int((h - z0) / 3.1)
         for i in range(cols * rows): # some rooms still have their lights on
             if R(0, 1) < .34: u = a + (i % cols + .5) * (b - a) / cols; v = z0 + (i // cols + .28) * (h - z0) / rows; k_ = R(.55, 1.05); q.face(u - .62, u + .62, d - .03, v, v + 1.55, 'bulb', np.array([(1., .72, .42), (1., .84, .62), (.70, .85, 1.)][int(R(0, 2.99))]) * k_ * .16, 3.)
-        q.box(a, b, d + .3, d + deep, 0, h, 'plain', (.42, .38, .34), 4.); q.box(a - .2, b + .2, d - .35, d + .3, h, h + .9, 'plain', (.6, .56, .5), 3.); q.box(a - .1, b + .1, d - .6, d, z0 - .55, z0, base, step=2.); [q.box(x, x + .4, d - .35, d, z0, h, 'pink', step=3.) for x in np.linspace(a, b - .4, 5)]
+        q.box(a, b, d + .3, d + deep, 0, h, 'plain', (.42, .38, .34), 4.); [flank(c, q, x, u, h, d + .35, d + deep) for x, u in ((a, -1), (b, 1))]; q.box(a - .2, b + .2, d - .35, d + .3, h, h + .9, 'plain', (.6, .56, .5), 3.); q.box(a - .1, b + .1, d - .6, d, z0 - .55, z0, base, step=2.); [q.box(x, x + .4, d - .35, d, z0, h, 'pink', step=3.) for x in np.linspace(a, b - .4, 5)]
     def cafe(q, a, b, k, d=0): # glass front, sign, awning, tables under strings of bulbs
         w = b - a; [q.face(a + w * i / m, a + w * (i + 1) / m, d, .17, 3.4, f'cafe{(k + i) % 3}', (1, 1, 1), 1.2) for m in [max(1, int(round(w / 4.4)))] for i in range(m)]; q.face(a, b, d - .02, 3.4, 4.4, 'pink', step=1.4); q.face((a + b) / 2 - 2.4, (a + b) / 2 + 2.4, d - .06, 3.44, 4.38, f'lit{k % 2}', step=1.); q.shade(a + .2, b - .2, d - .04, 3.38, 1.7, .5, 'awning'); I.light(((a + b) / 2, q.Y(d - 1.3), 3.0), WARMC, 260, 1.6, (0, -q.way * .5, -1))
         for i in range(int(w / 2.6)): x = a + 1.3 + i * 2.6; y = q.Y(d - 2.3); I.lathe((x, y, .17), [(.30, 0), (.05, .05), (.05, .70), (.40, .73), (.40, .76), (.01, .77)], 'plain', (.50, .34, .2), 9); [c.box((x + e - .2, y - .2, .17), (x + e + .2, y + .2, .62), 'plain', [(.55, .12, .08), (.10, .30, .28), (.70, .55, .2)][(i + k) % 3], 1., 'z') for e in (-.72, .72)]; [c.box((x + e * 1.28 - .03, y - .2, .6), (x + e * 1.28 + .03, y + .2, 1.05), 'plain', (.3, .2, .14), 1.) for e in (-.72, .72)]
@@ -56,4 +67,4 @@ def build(c, rng):
         u = q * math.pi / 2; [I.light((X + 25.7 * math.cos(u + e), Y + 25.7 * math.sin(u + e), 3.6), WARMC, 520, .4) for e in (-.4, .4)]; [(c.rod((X + 25.7 * math.cos(u + e), Y + 25.7 * math.sin(u + e), .1), (X + 25.7 * math.cos(u + e), Y + 25.7 * math.sin(u + e), 3.7), .05, 'plain', IRON, 6, 2), I.shine(X + 25.7 * math.cos(u + e), Y + 25.7 * math.sin(u + e), 3.85, .5, (1., .82, .55))) for e in (-.4, .4)]
         for e in (.3, .62, .95, 1.27): T('ashoka', X + 30 * math.cos(u + e), Y + 30 * math.sin(u + e), .15, R(.5, .62))
         T('bougain', X + 9.8 * math.cos(u + .5), Y + 9.8 * math.sin(u + .5), .2, .8); T('bougain', X + 9.8 * math.cos(u - .5), Y + 9.8 * math.sin(u - .5), .2, .8)
-    I.only(); return I.lamps, I.glow
+    far(I); I.only(); return I.lamps, I.glow

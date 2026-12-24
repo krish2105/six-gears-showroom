@@ -5,6 +5,11 @@ uniform vec3 uMove; varying vec3 vP; varying float vFar;
 vec3 turned(vec3 p) { return vec3(p.x * uMove.y - p.z * uMove.z, p.y, p.x * uMove.z + p.z * uMove.y); }
 vec3 bent(vec3 p) { vec4 w = lineAt(p.x); p = vec3(w.x - sin(w.w) * p.z, p.y + w.z, w.y + cos(w.w) * p.z); p.z += uMove.x; return turned(p); }
 vec3 stand(vec3 p, float rig) { if (rig > 5000.) return bent(p); vec4 w = lineAt(p.x + rig); p = vec3(w.x - rig * cos(w.w) - sin(w.w) * p.z, p.y + w.z, w.y - rig * sin(w.w) + cos(w.w) * p.z); p.z += uMove.x; return turned(p); }   // part of something that does not bend, rig metres before its middle
+float heading = 0.;   // which way the last placed piece runs
+vec3 folded(vec3 p, vec3 f) { // houses: straight from joint to joint, meeting their neighbour at an angle, never curved. f: metres back to the last joint, on to the next one, and how much of this holds (0 at the kerb, 1 at the house fronts)
+  if (f.z <= 0.) { heading = lineAt(p.x).w; return bent(p); } vec4 A = lineAt(p.x - f.x), B = lineAt(p.x + f.y); vec3 a = vec3(A.x - sin(A.w) * p.z, A.z, A.y + cos(A.w) * p.z), b = vec3(B.x - sin(B.w) * p.z, B.z, B.y + cos(B.w) * p.z), q = mix(a, b, f.x / (f.x + f.y)); heading = atan(b.z - a.z, b.x - a.x);
+  if (f.z < 1.) { vec4 w = lineAt(p.x); q = mix(vec3(w.x - sin(w.w) * p.z, w.z, w.y + cos(w.w) * p.z), q, f.z); } q.y += p.y; q.z += uMove.x; return turned(q); }
+vec3 facing(vec3 n) { return turned(vec3(n.x * cos(heading) - n.z * sin(heading), n.y, n.x * sin(heading) + n.z * cos(heading))); }
 // bent: the road winds ahead of the car; steering slides and turns the whole world the other way
 `
 export const AIR = /* glsl */`

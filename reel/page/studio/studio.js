@@ -6514,14 +6514,15 @@ function i2(e, t, { calm: n, open: r, touched: i }) {
 	};
 }
 // site3d/place.js
-async function a2(e) {
+var a2 = () => new Promise((e) => requestAnimationFrame(e));
+async function o2(e) {
 	let t = await si(e), n = await createImageBitmap(t, {
 		imageOrientation: "flipY",
 		colorSpaceConversion: "none"
 	}), r = new j(n);
 	return r.flipY = !1, r.generateMipmaps = !0, r.minFilter = nn, r.magFilter = K, r.wrapS = ar, r.wrapT = B, r.anisotropy = 4, r.needsUpdate = !0, r;
 }
-function o2(e, t, n, { base: r, lite: i }) {
+function s2(e, t, n, { base: r, lite: i }) {
 	let a = {}, o = new E();
 	o.visible = !1, t.add(o);
 	let s = 1.6, l = (e, t, n) => {
@@ -6592,27 +6593,27 @@ void main() { vec3 d = normalize(vW - vec3(0., uSharpAt.z, 0.)); float fine = ma
 		sun: d,
 		cast: p,
 		capture: h,
-		async get(e, t) {
-			if (a[e]) return a[e];
-			if (t.studio) {
-				let r = t.studio(), o = h(r, new G(0, 1, 0), i ? 1024 : 2048);
-				return a[e] = {
-					env: n.fromScene(r, .012).texture,
-					sharp: o.texture,
+		async get(t, o) {
+			if (a[t]) return a[t];
+			if (o.studio) {
+				let e = o.studio(), r = h(e, new G(0, 1, 0), i ? 1024 : 2048);
+				return a[t] = {
+					env: n.fromScene(e, .012).texture,
+					sharp: r.texture,
 					mode: 2,
 					width: i ? 1024 : 2048
 				};
 			}
-			let [o, s, c] = await Promise.all([
-				ci(new ri(), `${r}hdri/${t.file}-e.hdr?v=1`),
-				a2(`${r}hdri/${t.file}.webp?v=2`),
-				t.grain ? g ??= a2(`${r}world/tar.webp?v=2`) : null
+			let [s, c, l] = await Promise.all([
+				ci(new ri(), `${r}hdri/${o.file}-e.hdr?v=1`),
+				o2(`${r}hdri/${o.file}.webp?v=2`),
+				o.grain ? g ??= o2(`${r}world/tar.webp?v=2`) : null
 			]);
-			c && (c.wrapT = ar, c.needsUpdate = !0, u.material.uniforms.uTar.value = c), o.mapping = 303;
-			let l = n.fromEquirectangular(o).texture;
-			return o.dispose(), a[e] = {
-				env: l,
-				sharp: s,
+			l && (l.wrapT = ar, l.needsUpdate = !0, u.material.uniforms.uTar.value = l), s.mapping = 303, await a2();
+			let d = n.fromEquirectangular(s).texture;
+			return s.dispose(), await a2(), e.initTexture(c), await a2(), a[t] = {
+				env: d,
+				sharp: c,
 				mode: 1,
 				width: 4096
 			};
@@ -6635,7 +6636,7 @@ void main() { vec3 d = normalize(vW - vec3(0., uSharpAt.z, 0.)); float fine = ma
 		}
 	};
 }
-var s2 = () => {
+var c2 = () => {
 	let e = document.createElement("canvas");
 	e.width = e.height = 128;
 	let t = e.getContext("2d"), n = t.createImageData(128, 128);
@@ -6649,14 +6650,14 @@ var s2 = () => {
 		], (e * 128 + t) * 4);
 	}
 	return t.putImageData(n, 0, 0), new tr(e);
-}, c2 = {
+}, l2 = {
 	studio: {
 		name: "Studio",
 		studio: function() {
 			let e = new v(), t = new on(new rn(24, 9, 18), new tn({
 				color: "#0b0c0f",
 				side: 1
-			})), n = s2();
+			})), n = c2();
 			t.position.y = 4.2, e.add(t);
 			let r = (t, r, i, a, o, s, c = "#ffffff", l = 0, u = 0) => {
 				let d = new on(new S(t, r), new tn({
@@ -6755,8 +6756,8 @@ var s2 = () => {
 		screens: .5,
 		lamp: .6
 	}
-}, l2 = .316, u2 = rr.damp, d2 = "?v=5";
-function e4() {
+}, u2 = .316, d2 = rr.damp, e4 = "?v=5";
+function t4() {
 	let e = document.createElement("canvas");
 	e.width = 1024, e.height = 512;
 	let t = e.getContext("2d");
@@ -6765,15 +6766,15 @@ function e4() {
 	let r = new tr(e);
 	return r.wrapS = ar, r.colorSpace = n, r.anisotropy = 8, r;
 }
-function t4() {
+function n4() {
 	let e = document.createElement("canvas");
 	e.width = e.height = 256;
 	let t = e.getContext("2d"), n = t.createRadialGradient(128, 128, 20, 128, 128, 127);
 	return n.addColorStop(0, "#fff"), n.addColorStop(.45, "#bbb"), n.addColorStop(1, "#000"), t.fillStyle = n, t.fillRect(0, 0, 256, 256), new tr(e);
 }
 ai.useWorkers?.(2);
-var n4 = () => new Promise((e) => requestAnimationFrame(e));
-async function r4(e, { base: t = "", lite: n = !1, onProgress: r = () => {}, onLost: i = () => {} } = {}) {
+var r4 = () => new Promise((e) => requestAnimationFrame(e));
+async function i4(e, { base: t = "", lite: n = !1, onProgress: r = () => {}, onLost: i = () => {} } = {}) {
 	let a = new c0({
 		canvas: e,
 		antialias: !0,
@@ -6781,7 +6782,7 @@ async function r4(e, { base: t = "", lite: n = !1, onProgress: r = () => {}, onL
 		powerPreference: "high-performance"
 	}), o = new v(), s = new l(30, 1, .1, 400);
 	a.toneMapping = 7, a.setPixelRatio(Math.min(devicePixelRatio, n ? 1.75 : 2));
-	let c = new ec(a), u = o2(a, o, c, {
+	let c = new ec(a), u = s2(a, o, c, {
 		base: t,
 		lite: n
 	}), d = new ov(s, e);
@@ -6817,13 +6818,13 @@ async function r4(e, { base: t = "", lite: n = !1, onProgress: r = () => {}, onL
 	let te = new on(new S(44, 44), new Y({
 		color: "#15171b",
 		roughness: .35,
-		alphaMap: t4(),
+		alphaMap: n4(),
 		transparent: !0,
 		depthWrite: !1
 	}));
 	te.rotation.x = -Math.PI / 2, te.renderOrder = 0;
 	let P = new on(new S(44, 7.4), new Y({
-		map: e4(),
+		map: t4(),
 		transparent: !0,
 		opacity: 0,
 		roughness: .6,
@@ -6831,7 +6832,9 @@ async function r4(e, { base: t = "", lite: n = !1, onProgress: r = () => {}, onL
 		alphaMap: null
 	}));
 	P.material.map.repeat.set(6, 1), P.rotation.x = -Math.PI / 2, P.position.y = .002, P.renderOrder = 1, P.visible = !1, o.add(te, P, N);
-	let [F, ne] = await Promise.all([oi(t + "models/car.json?v=5"), ci(new ii().setMeshoptDecoder(ai), t + `models/car${n ? "-lite" : ""}${window.RAW ?? ""}.glb${d2}`, r)]), I = {
+	let [F, ne] = await Promise.all([oi(t + "models/car.json?v=5"), ci(new ii().setMeshoptDecoder(ai), t + `models/car${n ? "-lite" : ""}${window.RAW ?? ""}.glb${e4}`, r)]);
+	await r4();
+	let I = {
 		uStrip: { value: null },
 		uStripBox: { value: new ot(1, 1, -5, 5) },
 		uLampRow: { value: new ot(8, 32, 0, 0) },
@@ -6945,7 +6948,7 @@ clearcoatSpecularIndirect *= open;
 		}
 		return n;
 	};
-	ct(at(ne, R));
+	await r4(), ct(at(ne, R)), await r4();
 	for (let [e, t] of [[1.3255, .86], [-1.3255, .86]]) {
 		let n = new on(new rn(t, .42, 1.16), new tn({ color: "#040405" }));
 		n.position.set(e, .56, 0), le[e > 0 ? "Simple2" : "Simple"].add(n);
@@ -6957,7 +6960,7 @@ clearcoatSpecularIndirect *= open;
 		let [{ dress: r }, i, c] = await Promise.all([
 			import("./detail.js"),
 			en ??= oi(t + "models/detail.json?v=5"),
-			ci(new ii().setMeshoptDecoder(ai), t + `models/${e}${n ? "-lite" : ""}.glb${d2}`)
+			ci(new ii().setMeshoptDecoder(ai), t + `models/${e}${n ? "-lite" : ""}.glb${e4}`)
 		]);
 		if (!O) return;
 		if (!dt) {
@@ -6983,14 +6986,14 @@ clearcoatSpecularIndirect *= open;
 		let l = at(c, (e) => dt.look(e, R("Paint")));
 		for (let [e, t, n] of l) n.visible = !1, it(e, t);
 		await a.compileAsync(o, s).catch(() => {});
-		for (let e = 0; e < l.length && O; e++) l[e][2].visible = !0, e % 4 == 3 && (_ = 2, await n4());
+		for (let e = 0; e < l.length && O; e++) l[e][2].visible = !0, e % 4 == 3 && (_ = 2, await r4());
 		le[e === "cabin" ? "Simple" : "Simple2"].visible = !1;
 		for (let e in V) lt(e);
 		_ = 3;
 	})().catch((t) => {
 		throw delete ut[e], t;
 	}), an = () => rt ??= (async () => {
-		let e = await ci(new ii().setMeshoptDecoder(ai), t + `models/face${n ? "-lite" : ""}.glb${d2}`);
+		let e = await ci(new ii().setMeshoptDecoder(ai), t + `models/face${n ? "-lite" : ""}.glb${e4}`);
 		if (O) for (let t of ct(at(e, R), "New")) t.traverse((e) => {
 			e.isMesh && (e.layers.enable(2), lr.outer.add(e));
 		});
@@ -7151,7 +7154,7 @@ clearcoatSpecularIndirect *= open;
 			let t = await import("./yard.js");
 			if (!O || T) return null;
 			for (let e in V) V[e].open && ln(e, !1);
-			return u.leave(), T = t.start(lr, e, c2.street), A = !0, T;
+			return u.leave(), T = t.start(lr, e, l2.street), A = !0, T;
 		},
 		get shots() {
 			return ir;
@@ -7199,7 +7202,7 @@ clearcoatSpecularIndirect *= open;
 		},
 		async place(e) {
 			if (e === g) return;
-			let t = c2[e];
+			let t = l2[e];
 			if (!t) return;
 			let n = g, r;
 			g = e;
@@ -7303,12 +7306,12 @@ clearcoatSpecularIndirect *= open;
 	let ni = s.position.clone(), ri = d.target.clone();
 	d.addEventListener("change", () => {
 		ni.distanceToSquared(s.position) + ri.distanceToSquared(d.target) > 1e-9 && (ni.copy(s.position), ri.copy(d.target), _ = Math.max(_, 2));
-	}), addEventListener("resize", dr.size), dr.size(), dr.paint(uy[5].color, uy[5].metal), await n4(), await dr.place("track"), await n4(), e.style.opacity = 0, await a.compileAsync(o, s).catch(() => {});
+	}), addEventListener("resize", dr.size), dr.size(), dr.paint(uy[5].color, uy[5].metal), await r4(), await dr.place("track"), await r4(), e.style.opacity = 0, await a.compileAsync(o, s).catch(() => {});
 	let si = [];
 	o.traverse((e) => {
 		e.isMesh && e.visible && (e.visible = !1, si.push(e));
 	});
-	for (let e = 0; e < si.length && O; e++) si[e].visible = !0, (e % 3 == 2 || e === si.length - 1) && (await n4(), a.render(o, s));
+	for (let e = 0; e < si.length && O; e++) si[e].visible = !0, (e % 3 == 2 || e === si.length - 1) && (await r4(), a.render(o, s));
 	e.style.transition = "opacity .6s", e.style.opacity = 1;
 	let ia = performance.now();
 	return (function e(t) {
@@ -7316,27 +7319,27 @@ clearcoatSpecularIndirect *= open;
 		requestAnimationFrame(e);
 		let n = Math.min(.05, (t - ia) / 1e3);
 		if (ia = t, !k) return;
-		h.speed = T ? h.speed + rr.clamp((m.speed - h.speed) * .9, -3.4 * n / Math.max(n, 1e-4), 2.3) * n : u2(h.speed, m.speed, .9, n), h.lamps = u2(h.lamps, m.lamps, 7, n), Math.abs(h.speed - m.speed) < .02 && (h.speed = m.speed);
+		h.speed = T ? h.speed + rr.clamp((m.speed - h.speed) * .9, -3.4 * n / Math.max(n, 1e-4), 2.3) * n : d2(h.speed, m.speed, .9, n), h.lamps = d2(h.lamps, m.lamps, 7, n), Math.abs(h.speed - m.speed) < .02 && (h.speed = m.speed);
 		let r = Math.abs(h.speed) > .01, i = !A && !un, c = dn.step(n);
 		i && s.position.sub(d.target).applyAxisAngle(new G(0, 1, 0), n * .1).add(d.target), c || d.update();
 		let l = c;
 		for (let e in V) {
 			let t = V[e];
 			if (!t.open || Math.abs(t.want - t.now / t.open) < 1e-4) continue;
-			let r = u2(t.now / t.open, t.want, un ? 60 : e === "Bonnet" || e === "Boot" ? 3.4 : 4.2, n);
+			let r = d2(t.now / t.open, t.want, un ? 60 : e === "Bonnet" || e === "Boot" ? 3.4 : 4.2, n);
 			t.now = (Math.abs(r - t.want) < .0015 ? t.want : r) * t.open, lt(e), l = !0;
 		}
 		if (dt) {
-			let e = dt.U, t = T?.place ?? c2[g] ?? c2.studio, r = Math.max(...[
+			let e = dt.U, t = T?.place ?? l2[g] ?? l2.studio, r = Math.max(...[
 				"DoorFR",
 				"DoorFL",
 				"DoorRR",
 				"DoorRL"
 			].map((e) => V[e].now / V[e].open)), i = dn.inside ? (t.inside ?? 2) * 1.35 : dn.name === "outside" ? 1 : dn.name === "boot" ? 1.7 : 1.25;
-			h.gain = u2(h.gain, i, 3, n), h.lamp = u2(h.lamp, +(r > .1), 3, n), (Math.abs(h.gain - i) > .01 || Math.abs(h.lamp - +(r > .1)) > .01) && (l = !0), e.uGain.value = h.gain, e.uOpen.value = r * .7, e.uLamp.value = h.lamp * (t.lamp ?? .3), e.uScreens.value = t.screens ?? .25, e.uBoot.value = V.Boot.now / V.Boot.open * (.35 + (t.lamp ?? .3) * .6), dt.look("Roof_Lens").emissiveIntensity = h.lamp * 2.2, dt.look("Switch_Ink").emissiveIntensity = (t.screens ?? 0) * .55, V.Prop.node.visible = V.Bonnet.now / V.Bonnet.open > .93, W.speed = h.speed * 3.6, W.gear = h.speed < -.05 ? "R" : h.speed < .1 ? T ? "D1" : "P" : `D${T?.gear ?? 1 + Math.min(5, Math.floor(h.speed / 5))}`, W.rpm = T?.rpm ?? (h.speed < .1 ? 850 : 1300 + h.speed % 5 * 260), W.trip += h.speed * n / 1e3, cn();
+			h.gain = d2(h.gain, i, 3, n), h.lamp = d2(h.lamp, +(r > .1), 3, n), (Math.abs(h.gain - i) > .01 || Math.abs(h.lamp - +(r > .1)) > .01) && (l = !0), e.uGain.value = h.gain, e.uOpen.value = r * .7, e.uLamp.value = h.lamp * (t.lamp ?? .3), e.uScreens.value = t.screens ?? .25, e.uBoot.value = V.Boot.now / V.Boot.open * (.35 + (t.lamp ?? .3) * .6), dt.look("Roof_Lens").emissiveIntensity = h.lamp * 2.2, dt.look("Switch_Ink").emissiveIntensity = (t.screens ?? 0) * .55, V.Prop.node.visible = V.Bonnet.now / V.Bonnet.open > .93, W.speed = h.speed * 3.6, W.gear = h.speed < -.05 ? "R" : h.speed < .1 ? T ? "D1" : "P" : `D${T?.gear ?? 1 + Math.min(5, Math.floor(h.speed / 5))}`, W.rpm = T?.rpm ?? (h.speed < .1 ? 850 : 1300 + h.speed % 5 * 260), W.trip += h.speed * n / 1e3, cn();
 		}
 		if (r) {
-			y -= h.speed / l2 * n;
+			y -= h.speed / u2 * n;
 			for (let e of x) e.rotation.z = y;
 			P.material.map.offset.x = (P.material.map.offset.x + h.speed * n / (44 / 6)) % 1, p.position.y = Math.sin(t / 143) * .0016 * Math.min(1, h.speed / 8) + Math.sin(t / 59) * 8e-4;
 		}
@@ -7347,4 +7350,4 @@ clearcoatSpecularIndirect *= open;
 		na.uSignal.value.set(v?.left ?? 0, v?.right ?? 0, v?.back ?? 0), R("Tail_Red").emissiveIntensity = Math.max(.16 * f, b * .9), R("Bright_Bar").emissiveIntensity = Math.max(1.5 * f, b * 4.2), (T || l) && na.uBodyInv.value.copy(p.matrixWorld).invert(), u.sun.intensity && (l || _ > 1) && (a.shadowMap.needsUpdate = !0), r || i || l || T || _ > 0 || Math.abs(h.lamps - m.lamps) > .004 ? (a.render(o, s), _--, ir = 0) : er && ir < J && sr();
 	})(ia), dr;
 }
-export { uy as PAINTS, r4 as open };
+export { uy as PAINTS, i4 as open };

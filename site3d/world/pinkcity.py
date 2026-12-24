@@ -4,6 +4,7 @@ import numpy as np, math
 from india import *
 L = 288.; LANE = dict(road=(-13.9, 2.4)); SHEET, PLANTS, SKY = 'jaipur', 'day', 'pinkcity'; EMIT = .01; TAR = (.11, .10, .095); EYE = ((20, -1.2, 2.2), (70, 3., 4.6), 24); SEED = 8; MUTE = .45; ANCHOR = 134.; LIFT = .16; EXPO = .2; CELL = .16; W = 4.
 NAMES = 12; SHOPS = [0, 1, 2, 3, 4, 5, 6, 0, 2, 4, 7]
+def infill(I, q): q.face(131.8, 138.6, 3.6, .0, 9.6, 'pink', (1, .98, .95), 1.6); q.flat(131.8, 138.6, -.4, 3.6, .17, 'pave', (.9, .86, .84), 1.5); q.face(131.8, 138.6, 3.5, 6.2, 6.9, 'pink', (1.1, 1.05, 1.), 1.6)   # between the last shop and the gate
 def build(c, rng):
     I = India(c, rng, L); R = rng.uniform; T = I.tree
     left, right = I.side(1, 4.7), I.side(-1, -16.2); spice = [(.72, .16, .05), (.86, .52, .06), (.55, .10, .06), (.78, .66, .30), (.22, .30, .08), (.90, .80, .66)]
@@ -63,7 +64,7 @@ def build(c, rng):
     for i, f in ((-6.2, 3), (6.2, 3), (-3.2, 4), (3.2, 4)): I.chhatri(hx + i * w, q.Y(d0 + 2.4), zz(f), 1.7, 1.5, 'pink', cap='pink')
     I.only(1)   # behind it: courts of the palace, a white spire, trees
     I.block(hx - 24, hx - 15, 14, 26, 9.5, 'flats', (1.1, .74, .62), step=8.); I.block(hx + 16, hx + 28, 15, 28, 11, 'flats', (1.1, .74, .62), step=8.); [T('broad', hx + a, 16, 0, .9) for a in (-13, 14)]
-    I.only(2); k2 = bays(left, 104, 132, k); bays(left, 144, 164, k2); gx, gd = 138., 5.6 # the city gate: two tall arches for the road, small ones for the walks
+    I.only(2); infill(I, left); k2 = bays(left, 104, 132, k); bays(left, 144, 164, k2); gx, gd = 138., 5.6 # the city gate: two tall arches for the road, small ones for the walks
     for y0, w_, ow, sp, ri, h in ((3.05, 9.0, 7.7, 5.2, 3.3, 12.4), (-5.95, 9.0, 7.7, 5.2, 3.3, 12.4), (8.2, 5.15, 2.4, 2.5, 1.3, 10.4), (-14.95, 5.4, 2.4, 2.5, 1.3, 10.4)):
         I.archway((gx, y0, 0), (0, -1, 0), w_, h, ow, sp, ri, gd, 'pink', (1.03, 1.0, .98), step=1.4)
         for xx, u in ((gx - .03, -1), (gx + gd + .03, 1)):

@@ -26,7 +26,7 @@ Then open http://localhost:5320. Everything the page needs is in `reel/page/`, s
 
 ## What you can do on the page
 
-- Scroll through the film, or click the six gears to change colour.
+- Scroll through the film, or click the six gears to change colour. "Go to the 3D car" skips the film.
 - Pick a car in the showroom and read its details.
 - Turn the car in 3D, change its paint, switch on the lamps, and take a photo.
 - Switch between the 2022 face and the one shown in December 2026.
@@ -107,7 +107,7 @@ DRAFT=1.6 ./go.sh wheel
 cd site3d && ../reel/run.sh ../site3d/export && python3 repair.py && node ao.mjs 512 && node pack.mjs && node ar.mjs && node ar.mjs new && ../reel/run.sh ../site3d/ar_usd
 ```
 
-5. Build the cabin and engine bay for the live view, then the roads (`city`, `hills`, `coast`, `dubai`, `jln`, `pinkcity`, `amer`, `nahargarh`, `statue`, `marine`, `kartavya`, `ladakh`, `rann`). `sheet_jaipur.py` and `sheet_india.py` paint the pictures the nine Indian roads share, `ring.py` renders the far mountains and skylines, and `site3d/routes.py` works out the bends from map data you download from OpenStreetMap. The roads need the Poly Haven files named in [CREDITS.md](CREDITS.md) in `renders/polyhaven/`. `site3d/world/trees.py` makes the pictures of the trees first, `site3d/world/heavy.py` with `site3d/pack-traffic.mjs` makes the other traffic, `site3d/places.py` prepares the photographed places, and `site3d/horn.py` cuts the horn. Each file says at the top how to run it:
+5. Build the cabin and engine bay for the live view, then the roads (`city`, `hills`, `coast`, `dubai`, `jln`, `pinkcity`, `amer`, `nahargarh`, `statue`, `marine`, `kartavya`, `ladakh`, `rann`). `sheet_jaipur.py` and `sheet_india.py` paint the pictures the nine Indian roads share, `ring.py` renders the far mountains and skylines, and `site3d/routes.py` works out the bends from map data you download from OpenStreetMap. After a road is built, `site3d/cuts.py` finds the joints between its houses, so that in a bend every house stays straight and only the joints turn. The roads need the Poly Haven files named in [CREDITS.md](CREDITS.md) in `renders/polyhaven/`. `site3d/world/trees.py` makes the pictures of the trees first, `site3d/world/heavy.py` with `site3d/pack-traffic.mjs` makes the other traffic, `site3d/places.py` prepares the photographed places, and `site3d/horn.py` cuts the horn. Each file says at the top how to run it:
 
 ```bash
 $BLENDER -b --factory-startup -P site3d/detail.py && (cd site3d && node pack-detail.mjs)
