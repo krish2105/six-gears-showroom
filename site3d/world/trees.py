@@ -7,10 +7,10 @@ from places import SKIES
 TREES = { # file, [object, where, turned by, scale], height wanted (metres), how steeply it is looked at
     'jacaranda': ('jacaranda_tree', [('jacaranda_tree_LOD1', 0, 0, 0, 1)], 13.5), 'small': ('tree_small_02', [('tree_small_02_LOD1', 0, 0, 0, 1)], 8.), 'island': ('island_tree_01', [('island_tree_01_LOD0', 0, 0, 0, 1)], 6.5), 'broad': ('island_tree_02', [('island_tree_02_LOD0', 0, 0, 0, 1)], 6.),
     'bush': ('searsia_lucida', [('searsia_lucida_a_LOD1', 0, 0, 0, 1), ('searsia_lucida_b_LOD1', .9, .35, 1.9, .9), ('searsia_lucida_c_LOD1', -.8, .5, 4., 1.), ('searsia_lucida_d_LOD1', -.15, -.8, 2.6, 1.05)], 2.6), 'fern': ('fern_02', [('fern_02_b', 0, 0, 0, 1), ('fern_02_c', .12, .1, 2.1, .95), ('fern_02_b', -.12, .08, 3.9, .8), ('fern_02_c', 0, -.14, 5.1, .9)], .62, .34),
-    'coconut': ('own', 'coconut', 11.), 'date': ('own', 'date', 8.) }
+    'coconut': ('own', 'coconut', 11.), 'date': ('own', 'date', 8.), 'ashoka': ('own', 'ashoka', 9.2), 'poplar': ('own', 'poplar', 11.), 'bougain': ('own', 'bougain', 1.8), 'thor': ('own', 'thor', 2.4) }
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 file, pick, tall, *tilt = TREES[name]; tilt = tilt[0] if tilt else .06
-if file == 'own': from palm import palm; obs = palm(pick)
+if file == 'own': from palm import palm, plant; obs = palm(pick) if pick in ('coconut', 'date') else plant(pick)
 else:
     with bpy.data.libraries.load(os.path.join(PH, file, file + '.blend')) as (s, d): d.objects = [n for n in s.objects if n in {q[0] for q in pick}]
     src = {o.name: o for o in d.objects}; obs = []
@@ -32,5 +32,10 @@ sys.path[:0] = [os.path.join(ROOT, 'model')]; sc.render.engine = 'CYCLES'; p = b
 sc.view_settings.view_transform = 'Raw'; sc.render.image_settings.file_format = 'OPEN_EXR'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.resolution_x = sc.render.resolution_y = SIZE; sc.render.use_persistent_data = True
 O = os.path.join(H, '..', 'build', 'trees'); os.makedirs(O, exist_ok=True); A = np.zeros((SIZE * 2, SIZE * 4, 4), np.float32); aim = Vector((0, 0, frame * .5 - .01 * tall))
 for i in range(8): # view i: the eye stands at angle i * 45 degrees, counted from +x towards +y
-    a = i * math.pi / 4; cam.location = aim + Vector((math.cos(a), math.sin(a), tilt)) * 60; cam.rotation_euler = (aim - cam.location).to_track_quat('-Z', 'Y').to_euler(); f = os.path.join(O, f'tmp-{place}-{name}.exr'); sc.render.filepath = f; bpy.ops.render.render(write_still=True); im = bpy.data.images.load(f); q = np.empty(SIZE * SIZE * 4, np.float32); im.pixels.foreach_get(q); bpy.data.images.remove(im); q = q.reshape(SIZE, SIZE, 4)[::-1]; r_, c = divmod(i, 4); A[r_ * SIZE:(r_ + 1) * SIZE, c * SIZE:(c + 1) * SIZE] = q
+    a = i * math.pi / 4; cam.location = aim + Vector((math.cos(a), math.sin(a), tilt)) * 60; cam.rotation_euler = (aim - cam.location).to_track_quat('-Z', 'Y').to_euler(); f = os.path.join(O, f'tmp-{place}-{name}.exr'); sc.render.filepath = f
+    for go in range(6): # a picture without any see-through corner has failed (the graphics card was busy): once more
+        bpy.ops.render.render(write_still=True); im = bpy.data.images.load(f); q = np.empty(SIZE * SIZE * 4, np.float32); im.pixels.foreach_get(q); bpy.data.images.remove(im); q = q.reshape(SIZE, SIZE, 4)[::-1]
+        if q[:9, :9, 3].max() < .5 and q[..., 3].max() > .5: break
+    else: raise SystemExit('view failed')
+    r_, c = divmod(i, 4); A[r_ * SIZE:(r_ + 1) * SIZE, c * SIZE:(c + 1) * SIZE] = q
 os.remove(f); np.savez_compressed(os.path.join(O, f'{place}-{name}.npz'), a=A.astype(np.float16), size=frame, tall=tall); print('VIEWS', place, name, 'frame', round(frame, 2), 'm', 'cover', round(float((A[..., 3] > .5).mean()), 3), 'bright', np.percentile(A[..., :3][A[..., 3] > .9], [50, 98]).round(3))

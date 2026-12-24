@@ -1,8 +1,8 @@
-import { An as e, D as t, Et as n, H as r, Nn as i, Ot as a, R as o, T as s, Tt as c, V as l, Wn as u, cr as d, d as f, f as p, ft as m, ir as h, mt as g, nr as _, nt as v, pt as y, rr as b, s as x, tt as S, ut as C, wn as w, z as T, zn as ee } from "./three.core.js";
-import { n as te, r as E, t as ne } from "./meshopt_decoder.module.js";
-import { i as D, r as O, s as k, t as A } from "./glsl.js";
-import { facts as re, grab as ie, through as ae } from "./grab.js";
-import { n as oe } from "./skin.js";
+import { An as e, D as t, Et as n, H as r, Nn as i, Ot as a, R as o, T as s, Tt as c, V as l, Wn as u, cr as d, d as f, f as p, ft as m, ir as h, mt as g, nr as _, nt as v, pt as y, rr as b, s as x, tt as S, ut as C, wn as w, z as ee, zn as te } from "./three.core.js";
+import { n as ne, r as T, t as re } from "./meshopt_decoder.module.js";
+import { i as E, l as D, r as O, s as k, t as A, u as ie } from "./glsl.js";
+import { facts as ae, grab as oe, through as se } from "./grab.js";
+import { n as ce } from "./skin.js";
 // site3d/drive/places.js
 var j = [
 	.62,
@@ -12,7 +12,77 @@ var j = [
 	.6,
 	.4,
 	.05
-], se = {
+], N = (e, t) => [
+	Math.cos(.63 - e) * Math.cos(t),
+	Math.sin(t),
+	Math.sin(.63 - e) * Math.cos(t)
+], P = (e) => ({
+	sky: "dubai",
+	skyTurn: e,
+	sun: {
+		dir: N(e, .333),
+		color: [
+			60,
+			48,
+			34
+		]
+	},
+	sunShare: .7,
+	skyMax: 40,
+	ambient: [
+		.24,
+		.27,
+		.33
+	],
+	sunOn: [
+		1.12,
+		.95,
+		.72
+	],
+	night: 0,
+	dim: .55,
+	inside: 1.6,
+	screens: .35,
+	lamp: .3,
+	head: 0,
+	tail: .2,
+	glow: 0,
+	wet: 0,
+	pulse: .4
+}), F = (e) => ({
+	sky: "coast",
+	skyTurn: e,
+	sun: {
+		dir: N(e, .106),
+		color: [
+			58,
+			25,
+			7.5
+		]
+	},
+	sunShare: .42,
+	skyMax: 40,
+	ambient: [
+		.42,
+		.36,
+		.36
+	],
+	sunOn: [
+		1,
+		.52,
+		.18
+	],
+	night: .35,
+	dim: .55,
+	inside: 1.5,
+	screens: .5,
+	lamp: .5,
+	head: .4,
+	tail: .5,
+	glow: 1,
+	wet: 0,
+	pulse: .4
+}), le = {
 	city: {
 		name: "City in the rain",
 		room: [-4.9, 1.35],
@@ -753,20 +823,1354 @@ var j = [
 				]
 			]
 		]
+	},
+	jln: {
+		name: "JLN Marg",
+		...P(-1.81),
+		sheet: "jaipur",
+		room: [-4.3, 4.3],
+		limit: 60,
+		top: 32,
+		where: "JLN Marg",
+		out: 31,
+		exposure: 1.25,
+		speeds: [
+			0,
+			8,
+			14,
+			20
+		],
+		bendAt: 260,
+		env: .55,
+		fog: [
+			.0011,
+			40,
+			.01
+		],
+		tar: [
+			1.35,
+			1.32,
+			1.28
+		],
+		strip: {
+			high: 14,
+			left: 6.5,
+			right: 9,
+			far: 13
+		},
+		ridge: {
+			color: [
+				.19,
+				.165,
+				.14
+			],
+			at: [
+				.05,
+				.6,
+				.012,
+				.74
+			],
+			turn: 1
+		},
+		wind: { bougain: 1.4 },
+		lanes: [
+			[
+				5.12,
+				.13,
+				1,
+				0,
+				...j
+			],
+			[
+				1.8,
+				.13,
+				3,
+				6,
+				...j
+			],
+			[
+				-1.8,
+				.13,
+				3,
+				6,
+				...j
+			],
+			[
+				-5.12,
+				.13,
+				1,
+				0,
+				...M
+			],
+			[
+				-9.9,
+				.13,
+				1,
+				0,
+				...M
+			],
+			[
+				-13.2,
+				.13,
+				3,
+				6,
+				...j
+			],
+			[
+				-16.8,
+				.13,
+				3,
+				6,
+				...j
+			],
+			[
+				-20.1,
+				.13,
+				1,
+				0,
+				...j
+			]
+		],
+		follow: {
+			at: [
+				-6.6,
+				1.62,
+				1.2
+			],
+			to: [
+				2.2,
+				1.06,
+				-.42
+			],
+			fov: 47
+		},
+		sound: {
+			wind: .35,
+			city: .3
+		},
+		lanesUsed: [
+			[
+				0,
+				1,
+				0,
+				1,
+				["saloon"],
+				46
+			],
+			[
+				3.6,
+				1,
+				10,
+				4,
+				[
+					"rickshaw",
+					"bus",
+					"estate",
+					"rickshaw"
+				]
+			],
+			[
+				-3.6,
+				1,
+				16,
+				4,
+				["saloon", "estate"]
+			],
+			[
+				-11.4,
+				-1,
+				17,
+				5,
+				["saloon", "estate"]
+			],
+			[
+				-15,
+				-1,
+				13,
+				5,
+				[
+					"saloon",
+					"bus",
+					"estate"
+				]
+			],
+			[
+				-18.6,
+				-1,
+				9,
+				4,
+				[
+					"rickshaw",
+					"lorry",
+					"saloon"
+				]
+			]
+		]
+	},
+	pinkcity: {
+		name: "Pink City bazaar",
+		...P(-2.02),
+		sheet: "jaipur",
+		room: [-4, 1.05],
+		limit: 40,
+		top: 26,
+		where: "Hawa Mahal Road",
+		out: 24,
+		turns: [[
+			352,
+			402,
+			.01,
+			12
+		], [
+			470,
+			520,
+			-.01,
+			12
+		]],
+		exposure: 1.25,
+		speeds: [
+			0,
+			5,
+			9,
+			14
+		],
+		bendAt: 260,
+		env: .55,
+		fog: [
+			.0014,
+			30,
+			.01
+		],
+		tar: [
+			1.3,
+			1.26,
+			1.2
+		],
+		strip: {
+			high: 13,
+			left: 4.6,
+			right: 16.2,
+			far: 19
+		},
+		ridge: {
+			color: [
+				.19,
+				.165,
+				.14
+			],
+			at: [
+				.05,
+				.6,
+				.012,
+				.74
+			],
+			turn: 1
+		},
+		lanes: [
+			[
+				2.12,
+				.12,
+				1,
+				0,
+				...j
+			],
+			[
+				-1.7,
+				.12,
+				2,
+				4,
+				...j
+			],
+			[
+				-5.05,
+				.12,
+				1,
+				0,
+				...M
+			],
+			[
+				-6.55,
+				.12,
+				1,
+				0,
+				...M
+			],
+			[
+				-9.9,
+				.12,
+				2,
+				4,
+				...j
+			],
+			[
+				-13.6,
+				.12,
+				1,
+				0,
+				...j
+			]
+		],
+		follow: {
+			at: [
+				-6.5,
+				1.66,
+				-.9
+			],
+			to: [
+				2.6,
+				1.12,
+				.18
+			],
+			fov: 48
+		},
+		sound: {
+			wind: .15,
+			city: .8
+		},
+		lanesUsed: [
+			[
+				0,
+				1,
+				0,
+				1,
+				["rickshaw"],
+				38
+			],
+			[
+				-3.4,
+				1,
+				7,
+				5,
+				[
+					"rickshaw",
+					"saloon",
+					"rickshaw",
+					"estate"
+				]
+			],
+			[
+				-8.2,
+				-1,
+				8,
+				6,
+				[
+					"rickshaw",
+					"saloon",
+					"estate"
+				]
+			],
+			[
+				-11.8,
+				-1,
+				6,
+				5,
+				[
+					"rickshaw",
+					"lorry",
+					"rickshaw",
+					"saloon"
+				]
+			]
+		]
+	},
+	amer: {
+		name: "Amer Road, Jal Mahal",
+		...F(-2.12),
+		sheet: "jaipur",
+		room: [-4.2, 1.1],
+		limit: 50,
+		top: 30,
+		where: "Amer Road",
+		out: 28,
+		turns: [[
+			330,
+			420,
+			.0034,
+			25
+		], [
+			560,
+			650,
+			-.0034,
+			25
+		]],
+		exposure: .86,
+		speeds: [
+			0,
+			6,
+			12,
+			18
+		],
+		bendAt: 260,
+		env: 1,
+		fog: [
+			.0015,
+			40,
+			.03
+		],
+		tar: [
+			1.2,
+			1.16,
+			1.1
+		],
+		strip: {
+			high: 10,
+			left: 5.2,
+			right: 14,
+			far: 18
+		},
+		ring: "amer",
+		sea: {
+			from: 12.4,
+			to: 2600,
+			level: -2.2,
+			foam: 0,
+			calm: .16,
+			lake: 1,
+			deep: [
+				.02,
+				.034,
+				.034
+			],
+			banks: [
+				.3,
+				.22,
+				.19,
+				.1
+			]
+		},
+		lanes: [
+			[
+				2.42,
+				.13,
+				1,
+				0,
+				...j
+			],
+			[
+				-1.7,
+				.13,
+				3,
+				6,
+				...j
+			],
+			[
+				-5.02,
+				.13,
+				1,
+				0,
+				...M
+			],
+			[
+				-7.28,
+				.13,
+				1,
+				0,
+				...M
+			],
+			[
+				-10.6,
+				.13,
+				3,
+				6,
+				...j
+			],
+			[
+				-13.7,
+				.13,
+				1,
+				0,
+				...j
+			]
+		],
+		follow: {
+			at: [
+				-6.6,
+				1.66,
+				-1
+			],
+			to: [
+				2.3,
+				1.12,
+				-.1
+			],
+			fov: 48
+		},
+		sound: {
+			wind: .5,
+			city: .1
+		},
+		lanesUsed: [
+			[
+				0,
+				1,
+				0,
+				1,
+				["saloon"],
+				46
+			],
+			[
+				-3.4,
+				1,
+				13,
+				4,
+				[
+					"saloon",
+					"bus",
+					"estate"
+				]
+			],
+			[
+				-8.9,
+				-1,
+				14,
+				5,
+				[
+					"saloon",
+					"estate",
+					"rickshaw"
+				]
+			],
+			[
+				-12.3,
+				-1,
+				10,
+				4,
+				[
+					"rickshaw",
+					"lorry",
+					"saloon"
+				]
+			]
+		]
+	},
+	nahargarh: {
+		name: "Nahargarh hill road",
+		...F(1.117),
+		sheet: "jaipur",
+		room: [-4, 1],
+		limit: 30,
+		top: 24,
+		where: "Nahargarh Road",
+		out: 22,
+		exposure: .8,
+		speeds: [
+			0,
+			5,
+			9,
+			14
+		],
+		bendAt: 200,
+		wind_: 1,
+		env: 1,
+		fog: [
+			.0016,
+			30,
+			.02
+		],
+		tar: [
+			1.05,
+			1,
+			.95
+		],
+		strip: {
+			high: 10,
+			left: 3,
+			right: 7.4,
+			far: 16
+		},
+		ring: "nahargarh",
+		lanes: [
+			[
+				1.98,
+				.11,
+				1,
+				0,
+				...j
+			],
+			[
+				-1.75,
+				.12,
+				3,
+				4.5,
+				...j
+			],
+			[
+				-5.3,
+				.11,
+				1,
+				0,
+				...j
+			]
+		],
+		follow: {
+			at: [
+				-6.6,
+				1.72,
+				1
+			],
+			to: [
+				2.3,
+				1.04,
+				-.3
+			],
+			fov: 48
+		},
+		sound: {
+			wind: .7,
+			birds: .5
+		},
+		lanesUsed: [[
+			0,
+			1,
+			0,
+			1,
+			["saloon"],
+			52
+		], [
+			-3.5,
+			-1,
+			8,
+			4,
+			[
+				"saloon",
+				"rickshaw",
+				"estate"
+			]
+		]]
+	},
+	statue: {
+		name: "Statue Circle, C-Scheme",
+		sheet: "jaipur",
+		room: [-7.8, 1.2],
+		limit: 40,
+		top: 26,
+		where: "Statue Circle",
+		out: 24,
+		exposure: 1.35,
+		inside: 2,
+		env: 1.5,
+		screens: 1,
+		lamp: 1,
+		speeds: [
+			0,
+			6,
+			10,
+			15
+		],
+		bendAt: 260,
+		most: 2.6,
+		turns: [
+			[
+				332,
+				377,
+				-.014,
+				12
+			],
+			[
+				377,
+				523,
+				.01042,
+				15
+			],
+			[
+				523,
+				568,
+				-.014,
+				12
+			]
+		],
+		fogA: [
+			.2,
+			.15,
+			.16
+		],
+		fogB: [
+			.026,
+			.044,
+			.105
+		],
+		fog: [
+			.0032,
+			20,
+			.03
+		],
+		wet: 0,
+		tar: [
+			1.25,
+			1.24,
+			1.26
+		],
+		strip: {
+			high: 13,
+			left: 5,
+			right: 11.4,
+			far: 20
+		},
+		lampRow: [
+			6.8,
+			30,
+			9,
+			15
+		],
+		lampTint: [
+			8,
+			5.6,
+			3.2
+		],
+		sweep: [30, 9],
+		lampAt: 1.8,
+		night: 1,
+		ambient: [
+			.34,
+			.28,
+			.24
+		],
+		glow: 1,
+		head: 1,
+		lanes: [
+			[
+				2.32,
+				.13,
+				1,
+				0,
+				...j
+			],
+			[
+				-1.7,
+				.12,
+				3,
+				6,
+				...j
+			],
+			[
+				-5.1,
+				.12,
+				3,
+				6,
+				...j
+			],
+			[
+				-8.6,
+				.13,
+				1,
+				0,
+				...M
+			]
+		],
+		follow: {
+			at: [
+				-6.6,
+				1.68,
+				1.1
+			],
+			to: [
+				2.2,
+				1.04,
+				-.4
+			],
+			fov: 48
+		},
+		sound: {
+			wind: .1,
+			city: .5
+		},
+		lanesUsed: [
+			[
+				0,
+				1,
+				0,
+				1,
+				["saloon"],
+				44
+			],
+			[
+				-3.4,
+				1,
+				9,
+				4,
+				[
+					"saloon",
+					"rickshaw",
+					"estate"
+				]
+			],
+			[
+				-6.8,
+				1,
+				12,
+				4,
+				["saloon", "estate"]
+			]
+		]
+	},
+	marine: {
+		name: "Marine Drive, Mumbai",
+		...F(1.6),
+		sheet: "india",
+		ringPower: .8,
+		room: [-7.9, 1.2],
+		limit: 60,
+		top: 32,
+		where: "Marine Drive",
+		out: 28,
+		skyPower: .5,
+		sun: {
+			dir: N(1.6, .106),
+			color: [
+				20,
+				8,
+				2.6
+			]
+		},
+		sunShare: .3,
+		night: .8,
+		inside: 1.9,
+		screens: .9,
+		lamp: 1,
+		head: .9,
+		tail: .8,
+		glow: .9,
+		ambient: [
+			.34,
+			.29,
+			.28
+		],
+		sunOn: [
+			.4,
+			.22,
+			.11
+		],
+		exposure: 1.02,
+		speeds: [
+			0,
+			7,
+			12,
+			18
+		],
+		bendAt: 260,
+		env: .9,
+		fog: [
+			9e-4,
+			60,
+			.02
+		],
+		tar: [
+			1.15,
+			1.1,
+			1.05
+		],
+		strip: {
+			high: 15,
+			left: 4.4,
+			right: 27,
+			far: 31
+		},
+		ring: "marine",
+		wind: { coconut: 2 },
+		lampRow: [
+			8.6,
+			30,
+			7,
+			15
+		],
+		lampAt: 1.5,
+		lampTint: [
+			8,
+			5.4,
+			2.9
+		],
+		sweep: [30, 7],
+		sea: {
+			from: 13.4,
+			to: 3e3,
+			level: -2.5,
+			foam: .5,
+			calm: .8,
+			rough: .34,
+			deep: [
+				.01,
+				.02,
+				.03
+			]
+		},
+		lanes: [
+			[
+				2.42,
+				.13,
+				1,
+				0,
+				...j
+			],
+			[
+				-1.72,
+				.13,
+				3,
+				6,
+				...j
+			],
+			[
+				-5.2,
+				.13,
+				3,
+				6,
+				...j
+			],
+			[
+				-8.6,
+				.13,
+				1,
+				0,
+				...M
+			],
+			[
+				-10.9,
+				.13,
+				1,
+				0,
+				...M
+			],
+			[
+				-14.3,
+				.13,
+				3,
+				6,
+				...j
+			],
+			[
+				-17.8,
+				.13,
+				3,
+				6,
+				...j
+			],
+			[
+				-21.3,
+				.13,
+				1,
+				0,
+				...j
+			]
+		],
+		follow: {
+			at: [
+				-6.6,
+				1.72,
+				-1
+			],
+			to: [
+				2.3,
+				1.1,
+				.12
+			],
+			fov: 48
+		},
+		sound: {
+			sea: .5,
+			city: .4,
+			wind: .2
+		},
+		lanesUsed: [
+			[
+				0,
+				1,
+				0,
+				1,
+				["saloon"],
+				46
+			],
+			[
+				-3.45,
+				1,
+				13,
+				4,
+				[
+					"saloon",
+					"estate",
+					"bus"
+				]
+			],
+			[
+				-6.9,
+				1,
+				17,
+				4,
+				["saloon", "estate"]
+			],
+			[
+				-12.6,
+				-1,
+				17,
+				5,
+				["saloon", "estate"]
+			],
+			[
+				-16.1,
+				-1,
+				13,
+				5,
+				[
+					"saloon",
+					"bus",
+					"estate"
+				]
+			],
+			[
+				-19.6,
+				-1,
+				9,
+				3,
+				["saloon", "estate"]
+			]
+		]
+	},
+	kartavya: {
+		name: "Kartavya Path, Delhi",
+		...P(-2.02),
+		sheet: "india",
+		room: [-7.8, 1.2],
+		limit: 50,
+		top: 30,
+		where: "Kartavya Path",
+		out: 27,
+		most: 2.6,
+		turns: [
+			[
+				332,
+				377,
+				-.014,
+				12
+			],
+			[
+				377,
+				523,
+				.01042,
+				15
+			],
+			[
+				523,
+				568,
+				-.014,
+				12
+			]
+		],
+		exposure: 1.22,
+		speeds: [
+			0,
+			6,
+			11,
+			16
+		],
+		bendAt: 260,
+		env: .6,
+		fog: [
+			.0012,
+			60,
+			.01
+		],
+		tar: [
+			1.35,
+			1.32,
+			1.28
+		],
+		strip: {
+			high: 12,
+			left: 4.6,
+			right: 11,
+			far: 16
+		},
+		ridge: {
+			color: [
+				.12,
+				.145,
+				.085
+			],
+			at: [
+				.034,
+				.7,
+				.006,
+				.7
+			],
+			turn: 1
+		},
+		lanes: [
+			[
+				2.32,
+				.13,
+				1,
+				0,
+				...j
+			],
+			[
+				-1.7,
+				.12,
+				3,
+				6,
+				...j
+			],
+			[
+				-5.1,
+				.12,
+				3,
+				6,
+				...j
+			],
+			[
+				-8.6,
+				.13,
+				1,
+				0,
+				...j
+			]
+		],
+		follow: {
+			at: [
+				-6.6,
+				1.66,
+				1.1
+			],
+			to: [
+				2.3,
+				1.1,
+				-.4
+			],
+			fov: 48
+		},
+		sound: {
+			wind: .3,
+			birds: .4,
+			city: .15
+		},
+		lanesUsed: [
+			[
+				0,
+				1,
+				0,
+				1,
+				["saloon"],
+				50
+			],
+			[
+				-3.4,
+				1,
+				11,
+				3,
+				["saloon", "estate"]
+			],
+			[
+				-6.8,
+				1,
+				14,
+				3,
+				["saloon", "estate"]
+			]
+		]
+	},
+	ladakh: {
+		name: "Ladakh mountain road",
+		...P(3.07),
+		sheet: "india",
+		ringPower: .92,
+		room: [-4, 1],
+		limit: 40,
+		top: 28,
+		where: "Leh road",
+		out: 23,
+		exposure: 1.12,
+		speeds: [
+			0,
+			6,
+			11,
+			16
+		],
+		bendAt: 240,
+		env: .65,
+		fog: [
+			4e-4,
+			80,
+			.01
+		],
+		tar: [
+			1.25,
+			1.24,
+			1.24
+		],
+		strip: {
+			high: 10,
+			left: 4,
+			right: 7.4,
+			far: 14
+		},
+		ring: "ladakh",
+		wind: { poplar: 1.5 },
+		lanes: [
+			[
+				1.98,
+				.11,
+				1,
+				0,
+				...j
+			],
+			[
+				-1.75,
+				.12,
+				3,
+				4.5,
+				...M
+			],
+			[
+				-5.3,
+				.11,
+				1,
+				0,
+				...j
+			]
+		],
+		follow: {
+			at: [
+				-6.6,
+				1.7,
+				-.9
+			],
+			to: [
+				2.3,
+				1.14,
+				.1
+			],
+			fov: 48
+		},
+		sound: { wind: .8 },
+		lanesUsed: [[
+			0,
+			1,
+			0,
+			1,
+			["estate"],
+			58
+		], [
+			-3.5,
+			-1,
+			10,
+			4,
+			[
+				"lorry",
+				"saloon",
+				"estate"
+			]
+		]]
+	},
+	rann: {
+		name: "Rann of Kutch road",
+		...F(.4),
+		sheet: "india",
+		room: [-4, 1],
+		limit: 80,
+		top: 38,
+		where: "White Rann",
+		out: 26,
+		exposure: .84,
+		speeds: [
+			0,
+			9,
+			17,
+			24
+		],
+		bendAt: 320,
+		env: 1,
+		fog: [
+			32e-5,
+			160,
+			.05
+		],
+		tar: [
+			1.1,
+			1.05,
+			1
+		],
+		strip: {
+			high: 7,
+			left: 4.6,
+			right: 8,
+			far: 20
+		},
+		salt: {
+			level: -1.25,
+			to: 3e3,
+			light: [
+				.8,
+				.66,
+				.57
+			],
+			water: [.55, 1]
+		},
+		lanes: [
+			[
+				1.98,
+				.11,
+				1,
+				0,
+				...j
+			],
+			[
+				-1.75,
+				.12,
+				3,
+				4.5,
+				...j
+			],
+			[
+				-5.3,
+				.11,
+				1,
+				0,
+				...j
+			]
+		],
+		follow: {
+			at: [
+				-6.6,
+				1.66,
+				1.2
+			],
+			to: [
+				2.3,
+				1.02,
+				-.35
+			],
+			fov: 48
+		},
+		sound: { wind: .7 },
+		lanesUsed: [[
+			0,
+			1,
+			0,
+			1,
+			["estate"],
+			70
+		], [
+			-3.5,
+			-1,
+			14,
+			3,
+			[
+				"saloon",
+				"lorry",
+				"estate"
+			]
+		]]
 	}
 };
-for (let e of Object.values(se)) {
+for (let e of Object.values(le)) {
 	let t = [...new Set(e.lanesUsed.filter((e) => e[1] > 0).map((e) => e[0]))].map((e) => ({ y: e })), n = e.lanesUsed.filter((e) => e[1] < 0).sort((e, t) => Math.abs(e[0]) - Math.abs(t[0]))[0];
 	t.length < 2 && n && t.push({
 		y: n[0],
 		oncoming: !0
 	}), e.mine = t.sort((e, t) => t.y - e.y);
 }
-function ce(e, t) {
+function ue(e, t) {
 	return {
 		uGo: { value: 0 },
 		uTime: { value: 0 },
-		uBend: { value: new _() },
+		uWay: { value: D() },
 		uMove: { value: new b(0, 1, 0) },
 		uFogA: { value: new p(...e.fogA ?? [
 			0,
@@ -788,88 +2192,133 @@ function ce(e, t) {
 		uTurned: { value: 0 }
 	};
 }
-var N = (e, t = {}) => ({
+var I = (e, t = {}) => ({
 	...e ? { SKY: "" } : {},
 	...t
 });
-async function le(t, { color: n = !1, repeat: r = !1, aniso: i = 4, mips: a = !0, flip: o = !0 } = {}) {
-	let s = await ae(new u(), t);
+async function de(t, { color: n = !1, repeat: r = !1, aniso: i = 4, mips: a = !0, flip: o = !0 } = {}) {
+	let s = await se(new u(), t);
 	return s.flipY = o, s.colorSpace = n ? e : "", s.wrapS = r ? w : f, s.wrapT = r === "both" ? w : f, s.anisotropy = i, s.generateMipmaps = a, s.minFilter = a ? v : S, s;
 }
-function ue(e, t, n) {
-	let r = new y(new ee(900, 48, 24), new i({
+function et(e, t, n, r) {
+	let a = new y(new te(900, 48, 24), new i({
 		uniforms: {
 			...e,
 			...n ? {
 				uRidge: { value: new p(...n.color) },
 				uRidgeAt: { value: new h(...n.at) }
+			} : {},
+			...r ? {
+				uRing: { value: r.tex },
+				uRingAt: { value: new h(r.low, r.high, r.top, r.power ?? 1) },
+				uTurned: e.uTurned
 			} : {}
 		},
-		defines: N(t, n?.city ? { TOWERS: "" } : {}),
+		defines: I(t, n?.city ? { TOWERS: "" } : {}),
 		side: 1,
 		depthWrite: !1,
 		depthTest: !1,
 		vertexShader: "varying vec3 vP; varying float vFar; void main() { vP = position + cameraPosition; vFar = 0.; gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.); }",
-		fragmentShader: A + (n ? k : "") + `void main() { vec3 d = normalize(vP - cameraPosition); vec3 c = skyAt(d, 0.); ${n ? "if (d.y < .5) c = ridges(c, d);" : ""} gl_FragColor = vec4(c, 1.);` + D + "}"
+		fragmentShader: A + (n ? k : "") + (r ? `${n ? "" : "uniform float uTurned;"} uniform sampler2D uRing; uniform vec4 uRingAt; vec3 ring(vec3 c, vec3 d) { float up = d.y / max(length(d.xz), .001), v = (up - uRingAt.x) / (uRingAt.y - uRingAt.x); if (v > 1.) return c; float a = atan(d.z, d.x) + uTurned; vec2 uv = vec2(fract(a * .15915494), clamp(v, .002, .998)); vec2 gx = vec2(dFdx(d.x * d.z) * 0. + .00024, 0.); vec4 t = textureGrad(uRing, uv, gx, vec2(0., gx.x * 4.)); return mix(c, t.rgb * t.rgb * uRingAt.z * uRingAt.w, t.a); }` : "") + `void main() { vec3 d = normalize(vP - cameraPosition); vec3 c = skyAt(d, 0.); ${n ? "if (d.y < .5) c = ridges(c, d);" : ""} ${r ? "c = ring(c, d);" : ""} gl_FragColor = vec4(c, 1.);` + E + "}"
 	}));
-	return r.frustumCulled = !1, r.renderOrder = -20, r.layers.enable(2), r;
+	return a.frustumCulled = !1, a.renderOrder = -20, a.layers.enable(2), a;
 }
-function de(e, t, n, r, a) {
-	let s = (n) => n === 1 ? P(e, t) : new i({
-		uniforms: {
-			...e,
-			uSheet: { value: r },
-			uEmit: { value: a.emit * (a.glowKeep ?? .8) },
-			uTop: { value: a.top },
-			uFlicker: { value: 1 }
-		},
-		defines: N(t, n === 2 ? { GLASS: "" } : {}),
-		side: 2,
-		vertexShader: `${O} attribute vec4 color; varying vec2 vUv; varying vec3 vL; varying vec3 vN; void main() { vUv = uv; vL = color.rgb; vN = normal; vec3 p = bent((modelMatrix * vec4(position, 1.)).xyz); vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
-		fragmentShader: `${A} uniform sampler2D uSheet; uniform float uEmit, uTop, uClip; varying vec2 vUv; varying vec3 vL, vN; void main() { if (vP.y < uClip) discard; vec4 t = texture2D(uSheet, vUv); 
+function tt(e, t, n, r, a, s) {
+	let c = (n) => {
+		let [o, c] = n.split("~"), l = o % 10, u = o % 100 >= 10;
+		return l === 1 ? L(e, t) : new i({
+			...c ? {
+				transparent: !0,
+				depthWrite: !1
+			} : {},
+			...l === 3 ? { alphaToCoverage: !0 } : {},
+			uniforms: {
+				...e,
+				uEdge: { value: a.L * 2 - 60 },
+				uLake: { value: s ?? -99 },
+				uAnchor: { value: a.anchor ?? 0 },
+				uSheet: { value: r },
+				uEmit: { value: a.emit * (a.glowKeep ?? .8) },
+				uTop: { value: a.top },
+				uFlicker: { value: 1 }
+			},
+			defines: I(t, {
+				...l === 2 ? { GLASS: "" } : l === 3 ? { CUT: "" } : {},
+				...u ? { ONCE: "" } : {},
+				...c ? { FLIP: "" } : {},
+				...+o >= 1e3 ? { RIGID: "" } : {}
+			}),
+			side: 2,
+			vertexShader: `${O} attribute vec4 color; uniform float uLake, uTime, uAnchor; varying vec2 vUv; varying vec3 vL; varying vec3 vN; varying float vX, vUp; void main() { vUv = uv; vL = color.rgb; vN = normal; vec3 q0 = (modelMatrix * vec4(position, 1.)).xyz; vX = q0.x; vUp = q0.y;
+#ifdef FLIP
+  float dp = max(0., q0.y - uLake); q0.y = uLake - dp; q0.x += (sin(dp * 2.1 + uTime * 1.5 + q0.x * .21) + .6 * sin(dp * 5.3 - uTime * 2.3 + q0.x * .5)) * (.05 + .035 * dp);
+#endif
+#ifdef RIGID
+  float ax = uAnchor; vec4 w = lineAt(ax); float cw = cos(w.w), sw = sin(w.w); vec3 p = vec3(w.x + (q0.x - ax) * cw - q0.z * sw, q0.y + w.z, w.y + q0.z * cw + (q0.x - ax) * sw + uMove.x); p = turned(p);
+#else
+  vec3 p = bent(q0);
+#endif
+  vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
+			fragmentShader: `${A} uniform sampler2D uSheet; uniform float uEmit, uTop, uClip, uEdge, uLake; varying vec2 vUv; varying vec3 vL, vN; varying float vX, vUp; void main() { if (vP.y < uClip) discard; vec4 t = texture2D(uSheet, vUv); float al = 1.;
+#ifdef ONCE
+  if (hash(gl_FragCoord.xy * .37) < smoothstep(uEdge * .82, uEdge, vX)) discard;
+#endif
+#ifdef CUT
+  al = clamp((t.a - .5) / max(fwidth(t.a), .0001) + .5, 0., 1.); if (al < .06) discard; t.a = 1.;
+#endif
+#ifdef FLIP
+  if (vUp < uLake) discard; vec3 W = normalize(cameraPosition - vP); al = mix(.30, .86, pow(1. - clamp(W.y, 0., 1.), 3.)); t.rgb *= vec3(.86, .92, .90);
+#endif
+
 #ifdef GLASS
   vec3 V = normalize(cameraPosition - vP), N = normalize(vN); if (dot(N, V) < 0.) N = -N; vec3 R = reflect(-V, N); float g = 1. - t.a, f = .16 + .84 * pow(1. - max(dot(N, V), 0.), 5.); vec3 c = t.rgb * vL * vL * uTop * mix(1., .55, g) + skyAt(normalize(vec3(R.x, max(R.y, -.05) * (1. + .02 * sin(vP.y * 1.7)), R.z)), 2.5) * g * f * 1.1;
 #else
   vec3 c = t.rgb * vL * vL * uTop + t.rgb * (1. - t.a) * uEmit;
 #endif
-  gl_FragColor = vec4(air(c), 1.);` + D + "}"
-	}), c = {}, l = new o(), u = [];
+  gl_FragColor = vec4(air(c), al);` + E + "}"
+		});
+	}, l = {}, u = new o(), d = [];
 	n.scene.updateMatrixWorld(!0);
-	let d = [];
+	let f = [];
 	n.scene.traverse((e) => {
-		e.isMesh && d.push(e);
+		e.isMesh && f.push(e);
 	});
 	for (let e = 0; e < 3; e++) {
-		let e = new o();
-		for (let t of d) {
-			let n = new y(t.geometry, c[t.material.name] ??= s(+t.material.name.slice(4) || 0));
-			n.matrixAutoUpdate = !1, n.matrix.copy(t.matrixWorld), n.frustumCulled = !1, n.layers.enable(2), e.add(n);
+		let t = new o();
+		for (let n of f) {
+			let r = +n.material.name.slice(4) || 0, i = Math.floor(r / 10) % 10;
+			if (!(i && i - 1 !== e)) for (let e of Math.floor(r / 100) % 10 && s !== void 0 ? [r + "", r + "~"] : [r + ""]) {
+				let r = new y(n.geometry, l[e] ??= c(e));
+				r.matrixAutoUpdate = !1, r.matrix.copy(n.matrixWorld), r.frustumCulled = !1, r.layers.enable(2), e.endsWith("~") && (r.renderOrder = -.5), t.add(r);
+			}
 		}
-		l.add(e), u.push(e);
+		u.add(t), d.push(t);
 	}
 	return {
-		g: l,
-		copies: u,
+		g: u,
+		copies: d,
 		move(e, t) {
 			let n = a.L, r = -n - 34, i = t.getWorldDirection(new b());
-			u.forEach((a, o) => {
-				let s = ((o * n - e - r) % (3 * n) + 3 * n) % (3 * n) + r;
-				a.position.x = s, a.visible = (i.x > -.35 || s < t.position.x + 12) && (i.x < .35 || s + n > t.position.x - 12);
+			d.forEach((o, s) => {
+				let c = ((s * n - e - r) % (3 * n) + 3 * n) % (3 * n) + r;
+				o.position.x = c;
+				for (let e in l) +e.split("~")[0] >= 1e3 && Math.floor(parseInt(e) / 10) % 10 - 1 === s && (l[e].uniforms.uAnchor.value = a.anchor + c);
+				o.visible = (i.x > -.35 || c < t.position.x + 12) && (i.x < .35 || c + n > t.position.x - 12);
 			});
 		}
 	};
 }
-var P = (e, t) => new i({
+var L = (e, t) => new i({
 	uniforms: e,
-	defines: N(t),
+	defines: I(t),
 	side: 2,
 	transparent: !0,
 	depthWrite: !1,
 	vertexShader: `${O} varying vec2 vUv; void main() { vUv = uv; vec3 p = bent((modelMatrix * vec4(position, 1.)).xyz); vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
-	fragmentShader: `${A} uniform float uTime; varying vec2 vUv; void main() { vec2 a = fract(vUv * 1.); float y = vUv.y, t = uTime; float n = noise(vec2(vUv.x * 13., y * 7. + t * 2.3)) * .55 + noise(vec2(vUv.x * 34. + 7., y * 15. + t * 3.4)) * .45, edge = smoothstep(0., .22, vUv.x + (n - .5) * .25) * smoothstep(1., .78, vUv.x + (n - .5) * .25); float al = smoothstep(.22, .72, n) * edge * .92; vec3 c = skyAt(vec3(0., 1., 0.), 5.) * mix(.55, 1.05, n); gl_FragColor = vec4(air(c), al);` + D + "}"
+	fragmentShader: `${A} uniform float uTime; varying vec2 vUv; void main() { vec2 a = fract(vUv * 1.); float y = vUv.y, t = uTime; float n = noise(vec2(vUv.x * 13., y * 7. + t * 2.3)) * .55 + noise(vec2(vUv.x * 34. + 7., y * 15. + t * 3.4)) * .45, edge = smoothstep(0., .22, vUv.x + (n - .5) * .25) * smoothstep(1., .78, vUv.x + (n - .5) * .25); float al = smoothstep(.22, .72, n) * edge * .92; vec3 c = skyAt(vec3(0., 1., 0.), 5.) * mix(.55, 1.05, n); gl_FragColor = vec4(air(c), al);` + E + "}"
 });
-function et(e, t, n, r) {
-	let a = F(), o = n.length * 3, s = new Float32Array(o * 4), c = new Float32Array(o * 2);
+function nt(e, t, n, r) {
+	let a = R(), o = n.length * 3, s = new Float32Array(o * 4), c = new Float32Array(o * 2);
 	for (let e = 0; e < 3; e++) n.forEach(([t, i, a, o, l], u) => {
 		let d = e * n.length + u;
 		s.set([
@@ -886,16 +2335,16 @@ function et(e, t, n, r) {
 			uLoop: { value: r * 3 },
 			uFrom: { value: -r - 34 }
 		},
-		defines: N(t),
+		defines: I(t),
 		transparent: !0,
 		depthWrite: !1,
 		side: 2,
-		vertexShader: `${O} ${I} attribute vec4 at; attribute vec2 way; varying vec2 vQ, vS; void main() { vec3 p = bent(vec3(rolled(at.x), at.yz)); vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); vQ = position.xy; vS = way; q.xy += position.xy * vec2(1., .42) * at.w; gl_Position = projectionMatrix * q; }`,
-		fragmentShader: `${A} uniform float uTime; varying vec2 vQ, vS; void main() { float r = length(vQ); if (r > 1.) discard; vec2 p = vQ * vec2(2.2, 1.2) + vS.y * 40. + vec2(uTime * .025, 0.); float n = noise(p) * .6 + noise(p * 2.7 + uTime * .03) * .3 + noise(p * 6.) * .1, a = smoothstep(1., .15, r) * smoothstep(.22, .78, n) * vS.x * smoothstep(4., 22., vFar); vec3 d = normalize(vP - cameraPosition); gl_FragColor = vec4(skyAt(normalize(vec3(d.x, .05, d.z)), 4.) * 1.02, a);` + D + "}"
+		vertexShader: `${O} ${at} attribute vec4 at; attribute vec2 way; varying vec2 vQ, vS; void main() { vec3 p = bent(vec3(rolled(at.x), at.yz)); vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); vQ = position.xy; vS = way; q.xy += position.xy * vec2(1., .42) * at.w; gl_Position = projectionMatrix * q; }`,
+		fragmentShader: `${A} uniform float uTime; varying vec2 vQ, vS; void main() { float r = length(vQ); if (r > 1.) discard; vec2 p = vQ * vec2(2.2, 1.2) + vS.y * 40. + vec2(uTime * .025, 0.); float n = noise(p) * .6 + noise(p * 2.7 + uTime * .03) * .3 + noise(p * 6.) * .1, a = smoothstep(1., .15, r) * smoothstep(.22, .78, n) * vS.x * smoothstep(4., 22., vFar); vec3 d = normalize(vP - cameraPosition); gl_FragColor = vec4(skyAt(normalize(vec3(d.x, .05, d.z)), 4.) * 1.02, a);` + E + "}"
 	}));
 	return u.frustumCulled = !1, u.renderOrder = 4, u;
 }
-function tt(e, t, n, r) {
+function rt(e, t, n, r) {
 	let o = new a(1, 1, 60, 40), s = o.attributes.position;
 	for (let e = 0; e < s.count; e++) {
 		let t = s.getX(e) * 2, r = s.getY(e) + .5;
@@ -908,24 +2357,63 @@ function tt(e, t, n, r) {
 			uSunDir: { value: new b(...r.dir) },
 			uSunColor: { value: new p(...r.color) },
 			uDeep: { value: new p(...n.deep) },
-			uShore: { value: new _(n.from, n.foam) }
+			uBanks: { value: new h(...n.banks ?? [
+				0,
+				0,
+				0,
+				0
+			]) },
+			uShore: { value: new _(n.from, n.foam) },
+			uCalm: { value: n.calm ?? 1 },
+			uRough: { value: n.rough ?? 0 }
 		},
-		defines: N(t),
+		defines: I(t),
+		depthWrite: !n.lake,
 		side: 2,
-		vertexShader: `${O} varying vec2 vW; void main() { vec3 q0 = position; vW = vec2(position.x, -position.z); q0.z += uBend.x * arc(q0.x) + uMove.x; q0 = turned(q0); vP = q0; vec4 q = viewMatrix * vec4(q0, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
-		fragmentShader: `${A} uniform float uTime, uRun; uniform vec3 uSunDir, uSunColor, uDeep; uniform vec2 uShore; varying vec2 vW;
+		vertexShader: `${O} varying vec2 vW; void main() { vec3 q0 = position; vW = vec2(position.x, -position.z); q0.z += lineAt(q0.x).y + uMove.x; q0 = turned(q0); vP = q0; vec4 q = viewMatrix * vec4(q0, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
+		fragmentShader: `${A} uniform float uTime, uRun, uCalm, uRough; uniform vec3 uSunDir, uSunColor, uDeep; uniform vec4 uBanks; uniform vec2 uShore; varying vec2 vW;
 vec3 wave(vec2 p, vec2 d, float f, float s, float t) { float a = dot(p, d) * f + t * s; float c = sin(a); return vec3(d * f * cos(a) * exp(c - 1.), exp(c - 1.)); }
 void main() { vec2 w = vec2(vW.x + uRun, vW.y); float t = uTime, far = vFar; vec2 g = vec2(0.); float h = 0., a = .30, f = .22; vec2 d = normalize(vec2(.18, -1.)); for (int i = 0; i < 9; i++) { vec3 q = wave(w + g * .6, d, f, 1.05 * sqrt(f * 9.8) * .55, t); float k = smoothstep(2.6 / max(f, .01) * 32., 0., far); g += q.xy * a * mix(.35, 1., k); h += q.z * a; a *= .70; f *= 1.55; d = normalize(mat2(.76, -.65, .65, .76) * d + vec2(0., -.35)); }
-  float small = noise(w * 2.1 + t * .7) - noise(w * 2.1 + vec2(.35, 0.) + t * .7), small2 = noise(w * 2.1 + t * .7 + 9.) - noise(w * 2.1 + vec2(0., .35) + t * .7 + 9.); g += vec2(small, small2) * .5 * smoothstep(160., 10., far);
-  vec3 V = normalize(cameraPosition - vP), N = normalize(vec3(-g.x * .42, 1., g.y * .42)); N = normalize(mix(N, vec3(0., 1., 0.), smoothstep(60., 700., far) * .62)); float cv = max(dot(N, V), .02), fr = .02 + .98 * pow(1. - cv, 5.); vec3 R = reflect(-V, N); R.y = abs(R.y) + .015; R = normalize(R); vec3 c = mix(uDeep * (1. + .8 * h), skyAt(R, 3.), fr);
+  float small = noise(w * 2.1 + t * .7) - noise(w * 2.1 + vec2(.35, 0.) + t * .7), small2 = noise(w * 2.1 + t * .7 + 9.) - noise(w * 2.1 + vec2(0., .35) + t * .7 + 9.); g += vec2(small, small2) * .5 * smoothstep(160., 10., far); g *= uCalm;
+  vec3 V = normalize(cameraPosition - vP), N = normalize(vec3(-g.x * .42, 1., g.y * .42)); N = normalize(mix(N, vec3(0., 1., 0.), smoothstep(60., 700., far) * .62)); float cv = max(dot(N, V), .02), fr = .02 + .98 * pow(1. - cv, 5.); vec3 R = reflect(-V, N); R.y = abs(R.y) + .015 + uRough * smoothstep(15., 260., far); R = normalize(R); vec3 up = skyAt(R, 3.) * (1. - uRough * .9); if (uBanks.w > 0.) up = mix(uBanks.rgb, up, smoothstep(uBanks.w * .45, uBanks.w * 1.5, R.y + .25 * uBanks.w * noise(R.xz * 5. / max(length(R.xz), .1)))); vec3 c = mix(uDeep * (1. + .8 * h), up, fr);
   float s = max(dot(R, uSunDir), 0.); c += uSunColor * (pow(s, 900.) * 1.6 + pow(s, 140.) * .10) * smoothstep(0., .2, fr + .1);
-  float shore = vW.y - uShore.x, swash = uShore.y * (1.3 + .55 * sin(t * .55 + noise(vec2(w.x * .06, 1.)) * 6.) + .7 * noise(vec2(w.x * .21, t * .12))), line = smoothstep(1.2, 0., abs(shore - swash)) + smoothstep(1.6, 0., abs(shore - swash * 2.1 - 2.)) * .55 + smoothstep(2.2, 0., abs(shore - swash * 3.4 - 6.)) * .3, bub = noise(w * vec2(1.7, 3.4)) * .6 + noise(w * vec2(5., 7.) + t * .4) * .5; float foam = clamp(line * smoothstep(.30, .78, bub + line * .22), 0., 1.); c = mix(c, skyAt(vec3(0., 1., 0.), 6.) * 1.25 + uSunColor * .008, foam * .85); float al = smoothstep(swash - 1.1, swash + .4, shore); if (al < .01) discard;
-  gl_FragColor = vec4(air(c), al);` + D + "}",
+  float shore = vW.y - uShore.x, swash = uShore.y * (1.3 + .55 * sin(t * .55 + noise(vec2(w.x * .06, 1.)) * 6.) + .7 * noise(vec2(w.x * .21, t * .12))), line = smoothstep(1.2, 0., abs(shore - swash)) + smoothstep(1.6, 0., abs(shore - swash * 2.1 - 2.)) * .55 + smoothstep(2.2, 0., abs(shore - swash * 3.4 - 6.)) * .3, bub = noise(w * vec2(1.7, 3.4)) * .6 + noise(w * vec2(5., 7.) + t * .4) * .5; float foam = uShore.y > 0. ? clamp(line * smoothstep(.30, .78, bub + line * .22), 0., 1.) : 0.; c = mix(c, skyAt(vec3(0., 1., 0.), 6.) * 1.25 + uSunColor * .008, foam * .85); float al = smoothstep(swash - 1.1, swash + .4, shore); if (al < .01) discard;
+  gl_FragColor = vec4(air(c), al);` + E + "}",
 		transparent: !0
 	}));
 	return c.frustumCulled = !1, c.renderOrder = -1, c;
 }
-var F = () => {
+function it(e, t, n, r) {
+	let o = new a(1, 1, 70, 70), s = o.attributes.position;
+	for (let e = 0; e < s.count; e++) {
+		let t = s.getX(e) * 2, r = s.getY(e) * 2;
+		s.setXYZ(e, Math.sign(t) * Math.abs(t) ** 3 * n.to, n.level, -Math.sign(r) * Math.abs(r) ** 3 * n.to);
+	}
+	o.computeBoundingSphere();
+	let c = new y(o, new i({
+		uniforms: {
+			...e,
+			uSunDir: { value: new b(...r.dir) },
+			uSunColor: { value: new p(...r.color) },
+			uLight: { value: new p(...n.light) },
+			uWater: { value: new b(...n.water) }
+		},
+		defines: I(t),
+		side: 2,
+		vertexShader: `${O} varying vec2 vW; void main() { vec3 q0 = position; vW = vec2(position.x, -position.z); q0.z += lineAt(clamp(q0.x, -300., 500.)).y + uMove.x; q0 = turned(q0); vP = q0; vec4 q = viewMatrix * vec4(q0, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
+		fragmentShader: `${A} uniform float uTime, uRun; uniform vec3 uSunDir, uSunColor, uLight, uWater; varying vec2 vW;
+float plates(vec2 p, out float id) { vec2 b = floor(p), f = fract(p); float d1 = 9., d2 = 9.; id = 0.; for (int j = -1; j < 2; j++) for (int i = -1; i < 2; i++) { vec2 g = vec2(i, j), c = b + g, o = vec2(hash(c), hash(c + 17.3)) * .8 + .1; float d = length(g + o - f); if (d < d1) { d2 = d1; d1 = d; id = hash(c + 5.1); } else if (d < d2) d2 = d; } return d2 - d1; }
+void main() { vec2 w = vec2(vW.x + uRun, vW.y); float far = vFar, near = smoothstep(75., 8., far), id, side = abs(vW.y + 1.6);
+  float broad = noise(w * .013) * .55 + noise(w * .037 + 3.) * .30 + noise(w * .11 + 9.) * .15, water = smoothstep(uWater.x, uWater.x + .05, broad) * smoothstep(7., 12., side), damp_ = smoothstep(uWater.x - .16, uWater.x, broad);
+  float e = plates(w * .62 + noise(w * 1.1) * .5, id), ridge_ = smoothstep(.16, .02, e) * near, fine = (noise(w * 9.) - .5) * near + (noise(w * 2.3) - .5) * smoothstep(160., 20., far);
+  vec3 V = normalize(cameraPosition - vP); float grain = 1. + .20 * fine + .07 * (id - .5) * near + .26 * (broad - .5); vec3 c = uLight * vec3(.86, .85, .84) * grain; c *= mix(vec3(1.), vec3(.50, .44, .41), ridge_ * .72 * (1. - water)); c += uLight * .34 * smoothstep(.10, .03, abs(e - .15)) * near * (1. - water); c *= mix(vec3(1.), vec3(.74, .70, .69), damp_ * .75);
+  vec2 g = vec2(noise(w * 1.7 + uTime * .5) - .5, noise(w * 1.7 - uTime * .4 + 7.) - .5) * .05 * smoothstep(90., 6., far); vec3 N = normalize(vec3(g.x, 1., g.y)), R = reflect(-V, N); R.y = abs(R.y) + .004; R = normalize(R); float cv = max(dot(N, V), 0.), fr = .03 + .97 * pow(1. - cv, 4.); vec3 mir = skyAt(R, 1.5); float s = max(dot(R, uSunDir), 0.); mir += uSunColor * (pow(s, 1600.) * 2. + pow(s, 200.) * .10);
+  c = mix(c, mix(c * .55, mir, fr), water); vec3 Rs = normalize(vec3(R.x, max(R.y, .03), R.z)); c += (skyAt(Rs, 5.) * .30 + uSunColor * pow(s, 24.) * .012) * pow(1. - cv, 5.) * (1. - water) * uWater.y;
+  gl_FragColor = vec4(air(c), 1.);` + E + "}"
+	}));
+	return c.frustumCulled = !1, c.renderOrder = -1, c;
+}
+var R = () => {
 	let e = new r();
 	return e.setAttribute("position", new x(new Float32Array([
 		-1,
@@ -948,50 +2436,50 @@ var F = () => {
 		2,
 		3
 	]), e;
-}, I = "uniform float uGo, uLoop, uFrom; float rolled(float x) { return mod(x - uGo - uFrom, uLoop) + uFrom; }";
-function nt(e, t, n, r = 1) {
-	let a = F(), o = n.glow.length * 3, s = new Float32Array(o * 4), c = new Float32Array(o * 3);
+}, at = "uniform float uGo, uLoop, uFrom; float rolled(float x) { return mod(x - uGo - uFrom, uLoop) + uFrom; }";
+function ot(e, t, n, r = 1) {
+	let a = R(), o = n.glow.length * 3, s = new Float32Array(o * 4), c = new Float32Array(o * 3), u = new Float32Array(o);
 	for (let e = 0; e < 3; e++) n.glow.forEach((t, r) => {
 		let i = e * n.glow.length + r;
 		s.set([
 			t[0] + e * n.L,
 			t[2],
 			-t[1],
-			t[3]
-		], i * 4), c.set(t.slice(4, 7), i * 3);
+			t[7] === void 0 || t[7] === e ? t[3] : 0
+		], i * 4), c.set(t.slice(4, 7), i * 3), u[i] = t[8] ?? 1e4;
 	});
-	a.setAttribute("at", new l(s, 4)), a.setAttribute("tint", new l(c, 3)), a.instanceCount = o;
-	let u = new y(a, new i({
+	a.setAttribute("rig", new l(u, 1)), a.setAttribute("at", new l(s, 4)), a.setAttribute("tint", new l(c, 3)), a.instanceCount = o;
+	let d = new y(a, new i({
 		uniforms: {
 			...e,
 			uLoop: { value: n.L * 3 },
 			uFrom: { value: -n.L - 34 },
 			uGain: { value: r }
 		},
-		defines: N(t),
+		defines: I(t),
 		transparent: !0,
 		depthWrite: !1,
 		blending: 2,
-		vertexShader: `${O} ${I} attribute vec4 at; attribute vec3 tint; varying vec2 vQ; varying vec3 vC; void main() { vec3 p = bent(vec3(rolled(at.x), at.yz)); vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); vC = tint; vQ = position.xy; float s = at.w * (1. + vFar * .010); q.xy += position.xy * s; q.z += min(.4, s * .4); gl_Position = projectionMatrix * q; }`,
-		fragmentShader: `${A} uniform float uGain; varying vec2 vQ; varying vec3 vC; void main() { float r = length(vQ); if (r > 1.) discard; float a = exp(-r * r * 34.) * 2.2 + pow(1. - r, 3.) * .16; float f = exp(-pow(max(0., vFar - uFog.y) * uFog.x, 1.25) * .6); gl_FragColor = vec4(vC * a * uGain * f, 1.);` + D + "}"
+		vertexShader: `${O} ${at} attribute vec4 at; attribute vec3 tint; attribute float rig; varying vec2 vQ; varying vec3 vC; void main() { vec3 p = stand(vec3(rolled(at.x), at.yz), rig); vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); vC = tint; vQ = position.xy; float s = at.w * (1. + vFar * .010); q.xy += position.xy * s; q.z += min(.4, s * .4); gl_Position = projectionMatrix * q; }`,
+		fragmentShader: `${A} uniform float uGain; varying vec2 vQ; varying vec3 vC; void main() { float r = length(vQ); if (r > 1.) discard; float a = exp(-r * r * 34.) * 2.2 + pow(1. - r, 3.) * .16; float f = exp(-pow(max(0., vFar - uFog.y) * uFog.x, 1.25) * .6); gl_FragColor = vec4(vC * a * uGain * f, 1.);` + E + "}"
 	}));
-	return u.frustumCulled = !1, u.renderOrder = 8, u.layers.enable(2), u;
+	return d.frustumCulled = !1, d.renderOrder = 8, d.layers.enable(2), d;
 }
-function rt(e, t, n, r, a, o, s) {
-	let c = F(), u = n.length, d = new Float32Array(u * 4), f = new Float32Array(u * 3);
-	n.forEach(([e, t, n, r, i, a = 1], o) => {
-		d.set([
+function st(e, t, n, r, a, o, s) {
+	let c = R(), u = n.length, d = new Float32Array(u * 4), f = new Float32Array(u * 3), p = new Float32Array(u);
+	n.forEach(([e, t, n, i, a, o = 1, s, c = 1e4], l) => {
+		p[l] = c, d.set([
 			e,
 			n,
 			-t,
-			r
-		], o * 4), f.set([
-			i,
-			a,
-			o * .618 % 1
-		], o * 3);
-	}), c.setAttribute("at", new l(d, 4)), c.setAttribute("way", new l(f, 3)), c.instanceCount = u;
-	let p = new y(c, new i({
+			i
+		], l * 4), f.set([
+			r.turn === void 0 ? a : r.turn + (a - 3.14) * .07,
+			o,
+			l * .618 % 1
+		], l * 3);
+	}), c.setAttribute("at", new l(d, 4)), c.setAttribute("way", new l(f, 3)), c.setAttribute("rig", new l(p, 1)), c.instanceCount = u;
+	let m = new y(c, new i({
 		uniforms: {
 			...e,
 			uLoop: { value: o },
@@ -1000,20 +2488,20 @@ function rt(e, t, n, r, a, o, s) {
 			uSize: { value: new _(r.size, r.top) },
 			uWind: { value: r.wind ?? 1 }
 		},
-		defines: N(t),
+		defines: I(t),
 		side: 2,
 		alphaToCoverage: !0,
-		vertexShader: `${O} ${I} uniform vec2 uSize; uniform float uTime, uWind; attribute vec4 at; attribute vec3 way; varying vec2 vUv; varying vec3 vWay; void main() { vec3 base = vec3(rolled(at.x), at.yz); vec3 p = bent(base); vec3 to = cameraPosition - p; float a = atan(-to.z, to.x) - way.x; vWay = vec3(a / .78539816, way.y, 0.); vec3 right = normalize(vec3(-to.z, 0., to.x)) * -1.; float s = uSize.x * at.w; vUv = position.xy * .5 + .5; float sway = sin(uTime * 1.3 + way.z * 40. + base.x * .1) * .012 * uWind * vUv.y * vUv.y * s; p += right * (position.x * s * .5 + sway); p.y += vUv.y * s; vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
-		fragmentShader: `${A} uniform sampler2D uTree; uniform vec2 uSize; uniform float uClip; varying vec2 vUv; varying vec3 vWay; vec4 view(float i) { i = mod(i, 8.); vec2 c = vec2(mod(i, 4.), floor(i / 4.)); vec2 uv = clamp(vUv, .004, .996); return texture2D(uTree, vec2((c.x + uv.x) / 4., 1. - (c.y + 1. - uv.y) / 2.)); } void main() { if (vP.y < uClip) discard; float i = floor(vWay.x), f = smoothstep(.3, .7, fract(vWay.x)); vec4 a = view(i), b = view(i + 1.), t = mix(a, b, f); float al = t.a; al = clamp((al - .42) / max(fwidth(al), .0001) + .5, 0., 1.); if (al < .06) discard; vec3 c = t.rgb * t.rgb * uSize.y * vWay.y; gl_FragColor = vec4(air(c), al);` + D + "}"
+		vertexShader: `${O} ${at} uniform vec2 uSize; uniform float uTime, uWind; attribute vec4 at; attribute vec3 way; attribute float rig; varying vec2 vUv; varying vec3 vWay; void main() { vec3 base = vec3(rolled(at.x), at.yz); vec3 p = stand(base, rig); vec3 to = cameraPosition - p; float a = atan(-to.z, to.x) - way.x; vWay = vec3(a / .78539816, way.y, 0.); vec3 right = normalize(vec3(-to.z, 0., to.x)) * -1.; float s = uSize.x * at.w; vUv = position.xy * .5 + .5; float sway = sin(uTime * 1.3 + way.z * 40. + base.x * .1) * .012 * uWind * vUv.y * vUv.y * s; p += right * (position.x * s * .5 + sway); p.y += vUv.y * s; vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
+		fragmentShader: `${A} uniform sampler2D uTree; uniform vec2 uSize; uniform float uClip; varying vec2 vUv; varying vec3 vWay; vec4 view(float i) { i = mod(i, 8.); vec2 c = vec2(mod(i, 4.), floor(i / 4.)); vec2 uv = clamp(vUv, .004, .996); return texture2D(uTree, vec2((c.x + uv.x) / 4., 1. - (c.y + 1. - uv.y) / 2.)); } void main() { if (vP.y < uClip) discard; float i = floor(vWay.x), f = smoothstep(.3, .7, fract(vWay.x)); vec4 a = view(i), b = view(i + 1.), t = mix(a, b, f); float al = t.a; al = clamp((al - .42) / max(fwidth(al), .0001) + .5, 0., 1.); if (al < .06) discard; vec3 c = t.rgb * t.rgb * uSize.y * vWay.y; gl_FragColor = vec4(air(c), al);` + E + "}"
 	}));
-	return p.frustumCulled = !1, p.layers.enable(2), p;
+	return m.frustumCulled = !1, m.layers.enable(2), m;
 }
-function it(e, t, n, r, o, s) {
-	let [c, l] = r.road, u = l - c, d = new a(1, 1, 150, 1);
+function ct(e, t, n, r, o, s) {
+	let [c, l] = r.road, u = l - c, d = new a(1, 1, 220, 4);
 	{
 		let e = d.attributes.position;
 		for (let t = 0; t < e.count; t++) {
-			let n = e.getX(t) + .5, r = -70 + 420 * (n < .25 ? n : .25 + (n - .25) * (n - .25) * .95 + (n - .25) * .29);
+			let n = e.getX(t) + .5, r = n < .3 ? -90 + 300 * n : 150 * (n - .3) + 1010 * (n - .3) * (n - .3);
 			e.setXYZ(t, r, 0, -(c + (.5 + e.getY(t)) * u));
 		}
 		d.computeBoundingSphere();
@@ -1045,15 +2533,15 @@ function it(e, t, n, r, o, s) {
 		uHead: { value: 0 },
 		uTail: { value: 0 },
 		uBrake: { value: 1 }
-	}, v = f.map(([e, t, n, r, i, a, o]) => `{ float e = fwidth(vP.z) * .7 + .004, a = smoothstep(${(t / 2).toFixed(3)} + e, ${(t / 2).toFixed(3)} - e, abs(q.y - (${(-e).toFixed(3)})));${r ? ` float t = mod(q.x, ${(n + r).toFixed(2)}), ex = fwidth(vP.x) + .01; a *= smoothstep(-ex, ex, t) * smoothstep(${n.toFixed(2)} + ex, ${n.toFixed(2)} - ex, t);` : ""} mark = mix(mark, vec4(${i.toFixed(3)}, ${a.toFixed(3)}, ${o.toFixed(3)}, 1.), a * wear); }`).join("\n"), b = new y(d, new i({
+	}, v = f.map(([e, t, n, r, i, a, o]) => `{ float e = fwidth(q.y) * .7 + .004, a = smoothstep(${(t / 2).toFixed(3)} + e, ${(t / 2).toFixed(3)} - e, abs(q.y - (${(-e).toFixed(3)})));${r ? ` float t = mod(q.x, ${(n + r).toFixed(2)}), ex = fwidth(q.x) + .01; a *= smoothstep(-ex, ex, t) * smoothstep(${n.toFixed(2)} + ex, ${n.toFixed(2)} - ex, t);` : ""} mark = mix(mark, vec4(${i.toFixed(3)}, ${a.toFixed(3)}, ${o.toFixed(3)}, 1.), a * wear); }`).join("\n"), b = new y(d, new i({
 		uniforms: _,
-		defines: N(t, n.sun ? { SUN: "" } : {}),
+		defines: I(t, n.sun ? { SUN: "" } : {}),
 		extensions: {},
-		vertexShader: `${O} void main() { vec3 p = bent(position); vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
-		fragmentShader: `${A} uniform vec2 uBend; uniform vec3 uMove; float arc(float x) { float a = abs(x), q = min(a, 260.); return q * (2. * a - q); } uniform float uGo, uL, uTop, uTime, uMirrorOn, uWet, uRain, uSpeed, uHead, uTail, uBrake; uniform vec4 uSun; uniform vec3 uTone; uniform sampler2D uRoad, uTar, uTarN, uMirror, uShade; uniform mat4 uMirrorM, uShadeM;
+		vertexShader: `${O} varying vec2 vAt; void main() { vAt = position.xz; vec3 p = bent(position); vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
+		fragmentShader: `${A} varying vec2 vAt; uniform float uGo, uL, uTop, uTime, uMirrorOn, uWet, uRain, uSpeed, uHead, uTail, uBrake; uniform vec4 uSun; uniform vec3 uTone; uniform sampler2D uRoad, uTar, uTarN, uMirror, uShade; uniform mat4 uMirrorM, uShadeM;
 vec2 ripple(vec2 p, float t) { vec2 c = floor(p), n = vec2(0.); for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = c + vec2(i, j); float h = hash(g), k = fract(t + h); vec2 d = p - g - vec2(hash(g + 7.1), hash(g + 3.7)); float r = length(d), w = sin((r - k * 1.1) * 26.) * exp(-abs(r - k * 1.1) * 9.) * (1. - k) * step(r, 1.2); n += d / max(r, .02) * w; } return n; }
 void main() {
-  vec2 at = vec2(vP.x * uMove.y + vP.z * uMove.z, vP.z * uMove.y - vP.x * uMove.z - uMove.x); float flat_ = at.y - uBend.x * arc(at.x), own = vP.z - uBend.x * arc(vP.x); vec2 q = vec2(at.x + uGo, flat_); vec3 V = normalize(cameraPosition - vP);
+  float flat_ = vAt.y, own = vP.z; vec2 q = vec2(vAt.x + uGo, flat_); vec3 V = normalize(cameraPosition - vP);
   vec3 tar = texture2D(uTar, q / 3.2).rgb, big = texture2D(uTar, q.yx / 17. + .37).rgb; float patchy = noise(q * vec2(.11, .5)); tar = tar * mix(.72, 1.18, big.r * 2.2) * mix(.88, 1.08, patchy) * uTone;
   float track = (abs(mod(flat_ + 1.75 + 35., 3.5) - 1.75) - .78) / .30; track = exp(-track * track); tar *= 1. - .10 * track;                                      // darker where tyres run
   vec4 mark = vec4(0.); float wear = .55 + .45 * smoothstep(.16, .42, texture2D(uTar, q / 1.7).g + patchy * .16);
@@ -1071,15 +2559,15 @@ void main() {
   if (uMirrorOn > 0.) { vec4 s = uMirrorM * vec4(vP.x, 0., vP.z, 1.); vec2 uv = s.xy / s.w * .5 + .5; float reach = mix(.055, .012, pool) * (.35 + 5. / (vFar + 4.)); uv += bump * vec2(.05, .12) * (.3 + 3. / (vFar + 3.)); refl = vec3(0.); float k = 0.; for (int i = -3; i <= 3; i++) { float f = float(i) / 3., wg = exp(-f * f * 1.6); refl += textureLod(uMirror, clamp(uv + vec2(0., f * reach), .002, .998), lod).rgb * wg; k += wg; } refl /= k; }
   else { refl = min(skyAt(vec3(R.x, abs(R.y), R.z), 5.), vec3(1.6)) * mix(1., .42, uWet); refl *= mix(clamp(dot(l, vec3(.5)), .25, 1.), 1., uWet); }
   c += refl * fres * mix(.10, 1., wet) * mix(1., 1.6, uWet);
-  gl_FragColor = vec4(air(c), 1.);` + D + "}"
+  gl_FragColor = vec4(air(c), 1.);` + E + "}"
 	}));
 	return b.frustumCulled = !1, b.renderOrder = -2, {
 		m: b,
 		u: _
 	};
 }
-function at(e, t, n) {
-	let r = Math.round((n ? 1500 : 4200) * (t.rain ?? 0)), a = F(), o = new Float32Array(r * 4);
+function lt(e, t, n) {
+	let r = Math.round((n ? 1500 : 4200) * (t.rain ?? 0)), a = R(), o = new Float32Array(r * 4);
 	for (let e = 0; e < o.length; e++) o[e] = Math.random();
 	a.setAttribute("at", new l(o, 4)), a.instanceCount = r;
 	let s = new y(a, new i({
@@ -1097,12 +2585,12 @@ function at(e, t, n) {
 		depthWrite: !1,
 		blending: 1,
 		vertexShader: "uniform float uTime, uSpeed, uGo, uInside; attribute vec4 at; varying float vA; varying vec2 vQ; void main() { vec3 box = vec3(26., 9., 18.), v = vec3(-uSpeed, -8.6 - at.w * 1.8, .7); vec3 o = cameraPosition + vec3(4., 0., 0.); vec3 p = at.xyz * box + v * vec3(0., uTime, uTime) - vec3(uGo, 0., 0.); p = mod(p - o + box * .5, box) + o - box * .5; vec3 dir = normalize(v); vec4 a = viewMatrix * vec4(p, 1.), b = viewMatrix * vec4(p - v * .020, 1.); vec2 s = normalize((b.xy / -b.z - a.xy / -a.z) + 1e-5); vec2 side = vec2(-s.y, s.x); vec4 q = mix(a, b, position.y * .5 + .5); q.xy += side * position.x * (.0022 + .0007 * -q.z); vA = smoothstep(.6, 2.2, -a.z) * smoothstep(13., 6., -a.z) * step(.05, p.y); vec3 c = abs(p - vec3(-.1, .75, 0.)); if (c.x < 2.4 && c.y < .85 && c.z < .95) vA = 0.; if (uInside > .5 && length(p - cameraPosition) < 2.) vA = 0.; vQ = position.xy; gl_Position = projectionMatrix * q; }",
-		fragmentShader: "uniform vec3 uTint; varying float vA; varying vec2 vQ; float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } void main() { float a = (1. - vQ.x * vQ.x) * (1. - vQ.y * vQ.y * .8) * vA; if (a < .01) discard; gl_FragColor = vec4(uTint, a * .55);" + D + "}"
+		fragmentShader: "uniform vec3 uTint; varying float vA; varying vec2 vQ; float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } void main() { float a = (1. - vQ.x * vQ.x) * (1. - vQ.y * vQ.y * .8) * vA; if (a < .01) discard; gl_FragColor = vec4(uTint, a * .55);" + E + "}"
 	}));
 	return s.frustumCulled = !1, s.renderOrder = 9, s;
 }
-function ot(e, t) {
-	let n = F(), r = /* @__PURE__ */ new Float32Array(360);
+function ut(e, t) {
+	let n = R(), r = /* @__PURE__ */ new Float32Array(360);
 	for (let e = 0; e < 90; e++) r.set([
 		Math.random(),
 		e % 4,
@@ -1122,13 +2610,13 @@ function ot(e, t) {
 		transparent: !0,
 		depthWrite: !1,
 		vertexShader: "uniform float uTime, uSpeed; attribute vec4 at; varying vec2 vQ; varying float vA; void main() { float k = fract(at.x + uTime * (.9 + at.w * .5)), sp = uSpeed; float front = step(at.y, 1.5), side = mod(at.y, 2.) * 2. - 1.; vec3 p = vec3(mix(-1.55, 1.05, front) - k * (.5 + sp * .085) * mix(1., .55, front), .10 + k * (.10 + sp * .022) * (.6 + at.z * .8), side * (.80 + k * .28 * at.z)); vec4 q = viewMatrix * vec4(p, 1.); float s = .10 + k * (.22 + sp * .016); q.xy += position.xy * s; vQ = position.xy; vA = (1. - k) * smoothstep(0., .12, k) * smoothstep(4., 18., sp) * .075 * mix(1., .5, front); gl_Position = projectionMatrix * q; }",
-		fragmentShader: "uniform vec3 uTint; varying vec2 vQ; varying float vA; float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } void main() { float r = dot(vQ, vQ); if (r > 1.) discard; gl_FragColor = vec4(uTint, (1. - r) * (1. - r) * vA * (.55 + .45 * hash(floor(vQ * 9.) + vA)));" + D + "}"
+		fragmentShader: "uniform vec3 uTint; varying vec2 vQ; varying float vA; float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } void main() { float r = dot(vQ, vQ); if (r > 1.) discard; gl_FragColor = vec4(uTint, (1. - r) * (1. - r) * vA * (.55 + .45 * hash(floor(vQ * 9.) + vA)));" + E + "}"
 	}));
 	return a.frustumCulled = !1, a.renderOrder = 7, a;
 }
-function st(e, t, r, i) {
+function dt(e, t, r, i) {
 	let a = new d(4, 4, {
-		type: T,
+		type: ee,
 		minFilter: v,
 		magFilter: S,
 		generateMipmaps: !0
@@ -1152,7 +2640,7 @@ function st(e, t, r, i) {
 		}
 	};
 }
-function ct(e, t, n, r) {
+function en(e, t, n, r) {
 	let i = new d(1024, 1024, { depthTexture: new s(1024, 1024) }), a = new c(-4, 4, 2.6, -2.6, 1, 30), o = new b(...n), l = r.map((e) => e.visible), u = t.background;
 	a.position.copy(o).multiplyScalar(14), a.lookAt(0, .4, 0), a.updateMatrixWorld();
 	for (let e of r) e.visible = !1;
@@ -1163,31 +2651,31 @@ function ct(e, t, n, r) {
 		m: new m().multiplyMatrices(a.projectionMatrix, a.matrixWorldInverse)
 	};
 }
-function lt(e, t, n, r, i, a, o) {
-	let s = i.L, l = new d(2048, 256, {
-		type: T,
+function tn(e, t, n, r, i, a, o, s = 60) {
+	let l = i.L, u = new d(2048, 256, {
+		type: ee,
 		minFilter: v,
 		magFilter: S,
 		generateMipmaps: !0,
 		wrapS: w
-	}), u = new c(-s / 2, s / 2, a, 0, .1, 60), f = e.toneMapping, m = t.background, h = r.uFog.value.x, g = n.sky.visible, _ = e.getClearAlpha(), y = e.getClearColor(new p());
-	u.layers.set(2), e.toneMapping = 0, t.background = null, r.uFog.value.x = 0, n.sky.visible = !1, r.uGo.value = 0;
-	let b = n.walls.copies.map((e) => [e.position.x, e.visible]);
+	}), f = new c(-l / 2, l / 2, a, 0, .1, s), m = e.toneMapping, h = t.background, g = r.uFog.value.x, _ = n.sky.visible, y = e.getClearAlpha(), b = e.getClearColor(new p());
+	f.layers.set(2), e.toneMapping = 0, t.background = null, r.uFog.value.x = 0, n.sky.visible = !1, r.uGo.value = 0;
+	let x = n.walls.copies.map((e) => [e.position.x, e.visible]);
 	n.walls.copies.forEach((e, t) => {
-		e.position.x = (t - 1) * s, e.visible = !0;
+		e.position.x = (t - 1) * l, e.visible = !0;
 	});
 	for (let e of o) e.visible = !1;
-	e.setClearColor(0, 0), e.setRenderTarget(l), e.clear(), e.autoClear = !1;
-	for (let [n, r] of [[-1, 0], [1, 128]]) u.position.set(s / 2, 0, 0), u.lookAt(s / 2, 0, n * 10), u.updateMatrixWorld(), l.viewport.set(0, r, 2048, 128), l.scissor.set(0, r, 2048, 128), l.scissorTest = !0, e.setRenderTarget(l), e.render(t, u);
-	e.setRenderTarget(null), e.autoClear = !0, l.scissorTest = !1, l.viewport.set(0, 0, 2048, 256), e.setClearColor(y, _), e.toneMapping = f, t.background = m, r.uFog.value.x = h, n.sky.visible = g;
+	e.setClearColor(0, 0), e.setRenderTarget(u), e.clear(), e.autoClear = !1;
+	for (let [n, r] of [[-1, 0], [1, 128]]) f.position.set(l / 2, 0, 0), f.lookAt(l / 2, 0, n * 10), f.updateMatrixWorld(), u.viewport.set(0, r, 2048, 128), u.scissor.set(0, r, 2048, 128), u.scissorTest = !0, e.setRenderTarget(u), e.render(t, f);
+	e.setRenderTarget(null), e.autoClear = !0, u.scissorTest = !1, u.viewport.set(0, 0, 2048, 256), e.setClearColor(b, y), e.toneMapping = m, t.background = h, r.uFog.value.x = g, n.sky.visible = _;
 	for (let e of o) e.visible = !0;
 	return n.walls.copies.forEach((e, t) => {
-		[e.position.x, e.visible] = b[t];
-	}), l;
+		[e.position.x, e.visible] = x[t];
+	}), u;
 }
-function ut(e, t, r, i, a) {
+function nn(e, t, r, i, a) {
 	let o = new d(a ? 448 : 896, a ? 160 : 320, {
-		type: T,
+		type: ee,
 		minFilter: S,
 		magFilter: S,
 		samples: a ? 0 : 4
@@ -1212,7 +2700,7 @@ function ut(e, t, r, i, a) {
 		}
 	};
 }
-function dt(e, t, n) {
+function rn(e, t, n) {
 	let r = (e) => {
 		let t = e.axis, n = new b(0, 0, -1).addScaledVector(t, t.z).normalize();
 		return [
@@ -1239,12 +2727,12 @@ function dt(e, t, n) {
 		fragmentShader: `${A} uniform float uWipe; uniform sampler2D uWorld; varying vec4 vS; uniform vec3 p1, a1, b1, p2, a2, b2; varying vec3 vG;
       float dry(vec3 p, vec3 a, vec3 b, float r0, float r1, float reach) { vec3 d = vG - p; float x = dot(d, a), y = dot(d, b), r = length(vec2(x, y)), f = atan(y, x) / reach; if (r < r0 || r > r1 || f < 0. || f > 1.) return 9.; float w = acos(1. - 2. * f) * .15915494; float s1 = uWipe - w, s2 = uWipe - 1. + w; s1 = s1 < 0. ? s1 + 1. : s1; s2 = s2 < 0. ? s2 + 1. : s2; return min(s1, s2); }
       vec4 layer(vec2 q, float size, float since, float seed) { vec2 g = q / size, c = floor(g); float h = hash(c + seed), k = hash(c * 1.7 + seed + 3.), born = h * 1.4; if (since < born * .9 || k < .55) return vec4(0.); vec2 o = vec2(hash(c + 7. + seed), hash(c + 13. + seed)) * .5 - .25, d = g - c - .5 - o; float r = mix(.12, .34, k * k), l = length(d * vec2(1., .82)) / r; if (l > 1.) return vec4(0.); return vec4(d / r, l, 1.); }
-      void main() { float since = min(dry(p1, a1, b1, .10, .605, 1.5), dry(p2, a2, b2, .10, .505, 1.4)); vec2 q = vec2(vG.z, vG.y * 1.75); vec4 d = layer(q, .0105, since, 0.); if (d.w == 0.) d = layer(q + .37, .0056, since, 5.); if (d.w == 0.) d = layer(q + .11, .021, since * .55, 9.); if (d.w == 0.) { float film = smoothstep(.07, .0, since) * .16; if (film < .004) discard; gl_FragColor = vec4(textureLod(uWorld, vec2(vS.x / vS.w * .5 + .5, .3), 6.).rgb, film); } else { float z = sqrt(max(0., 1. - d.z * d.z)); vec2 o = d.xy * vec2(-.30, .34) * (1.1 - .5 * z); vec3 c = textureLod(uWorld, clamp(vec2(vS.x / vS.w * .5 + .5, .47) + o, .01, .99), 3.4).rgb, up = textureLod(uWorld, vec2(vS.x / vS.w * .5 + .5, .25), 7.).rgb; c = mix(c, up * .55, smoothstep(.05, .75, d.y)) * mix(.62, 1.12, z); c += up * smoothstep(.26, .06, length(d.xy - vec2(-.28, .40))) * .8; gl_FragColor = vec4(c, smoothstep(1., .70, d.z) * .78); } ` + D + "}"
+      void main() { float since = min(dry(p1, a1, b1, .10, .605, 1.5), dry(p2, a2, b2, .10, .505, 1.4)); vec2 q = vec2(vG.z, vG.y * 1.75); vec4 d = layer(q, .0105, since, 0.); if (d.w == 0.) d = layer(q + .37, .0056, since, 5.); if (d.w == 0.) d = layer(q + .11, .021, since * .55, 9.); if (d.w == 0.) { float film = smoothstep(.07, .0, since) * .16; if (film < .004) discard; gl_FragColor = vec4(textureLod(uWorld, vec2(vS.x / vS.w * .5 + .5, .3), 6.).rgb, film); } else { float z = sqrt(max(0., 1. - d.z * d.z)); vec2 o = d.xy * vec2(-.30, .34) * (1.1 - .5 * z); vec3 c = textureLod(uWorld, clamp(vec2(vS.x / vS.w * .5 + .5, .47) + o, .01, .99), 3.4).rgb, up = textureLod(uWorld, vec2(vS.x / vS.w * .5 + .5, .25), 7.).rgb; c = mix(c, up * .55, smoothstep(.05, .75, d.y)) * mix(.62, 1.12, z); c += up * smoothstep(.26, .06, length(d.xy - vec2(-.28, .40))) * .8; gl_FragColor = vec4(c, smoothstep(1., .70, d.z) * .78); } ` + E + "}"
 	}));
 	return d.renderOrder = 6, d.frustumCulled = !1, d;
 }
-function en(e, t) {
-	let n = F(), r = (e) => [1, -1].flatMap((t) => [
+function an(e, t) {
+	let n = R(), r = (e) => [1, -1].flatMap((t) => [
 		[
 			1.98,
 			.715,
@@ -1301,14 +2789,14 @@ function en(e, t) {
 		depthWrite: !1,
 		blending: 2,
 		vertexShader: "uniform vec3 uTurn; uniform float uMuch; attribute vec4 at; attribute float kind; varying vec2 vQ; varying float vF, vK, vT; void main() { vT = kind; vec3 d = normalize(cameraPosition - at.xyz); vF = step(0., at.w); float side = at.w == 0. ? abs(d.z) * step(0., d.z * at.z) : d.x * at.w; vK = smoothstep(.15, .95, side); if (kind > .5) vK = smoothstep(-.1, .5, side) * (kind < 1.5 ? uTurn.x : kind < 2.5 ? uTurn.y : uTurn.z); vec4 q = viewMatrix * vec4(at.xyz, 1.); vQ = position.xy; float near = length(q.xyz); q.xyz *= 1. - min(.30, .05 * near) / near; q.xy += position.xy * (kind > .5 ? mix(.13, .30, uMuch) * (at.w == 0. ? .45 : 1.) : mix(.42, 1.15, vF)) * (.4 + .6 * vK); gl_Position = projectionMatrix * q; if (vK < .004) gl_Position = vec4(2., 2., 2., 1.); }",
-		fragmentShader: "uniform float uOn, uMuch, uBrake; varying vec2 vQ; varying float vF, vK, vT; float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } void main() { float r = length(vQ); if (r > 1.) discard; float a = exp(-r * r * 60.) * mix(.25, 1.2, vF) + pow(1. - r, 4.) * mix(.14, .20, vF); vec3 c = mix(vec3(1., .05, .03) * uBrake, vec3(1., .97, .92), vF) * max(uOn, (1. - vF) * step(1.5, uBrake) * .7) * mix(uMuch, 1., (1. - vF) * step(1.5, uBrake) * .5); if (vT > .5) { a = exp(-r * r * 26.) * 1.5 + pow(1. - r, 3.) * .35; c = vT < 2.5 ? vec3(1., .36, .02) : vec3(.95, .97, 1.) * .8; } gl_FragColor = vec4(c * a * vK, 1.);" + D + "}"
+		fragmentShader: "uniform float uOn, uMuch, uBrake; varying vec2 vQ; varying float vF, vK, vT; float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } void main() { float r = length(vQ); if (r > 1.) discard; float a = exp(-r * r * 60.) * mix(.25, 1.2, vF) + pow(1. - r, 4.) * mix(.14, .20, vF); vec3 c = mix(vec3(1., .05, .03) * uBrake, vec3(1., .97, .92), vF) * max(uOn, (1. - vF) * step(1.5, uBrake) * .7) * mix(uMuch, 1., (1. - vF) * step(1.5, uBrake) * .5); if (vT > .5) { a = exp(-r * r * 26.) * 1.5 + pow(1. - r, 3.) * .35; c = vT < 2.5 ? vec3(1., .36, .02) : vec3(.95, .97, 1.) * .8; } gl_FragColor = vec4(c * a * vK, 1.);" + E + "}"
 	}));
 	return u.frustumCulled = !1, u.renderOrder = 8, u.layers.enable(2), u.dress = (e) => {
 		(e = !!e) !== c && (c = e, r(e).forEach((e, t) => s.setXYZW(t, e[0], e[1], e[2], e[3])), s.needsUpdate = !0);
 	}, u;
 }
 // site3d/drive/traffic.js
-var L = [
+var on = [
 	[
 		.62,
 		.62,
@@ -1359,7 +2847,7 @@ var L = [
 		.16,
 		.12
 	]
-], tn = [
+], sn = [
 	[
 		.55,
 		.06,
@@ -1375,7 +2863,7 @@ var L = [
 		.3,
 		.16
 	]
-], nn = [
+], z = [
 	[
 		.62,
 		.3,
@@ -1391,7 +2879,7 @@ var L = [
 		.06,
 		.04
 	]
-], rn = {
+], cn = {
 	saloon: [[
 		2.18,
 		.62,
@@ -1437,18 +2925,18 @@ var L = [
 		1.02,
 		1
 	]]
-}, R = {
+}, B = {
 	saloon: 4.6,
 	estate: 4.5,
 	rickshaw: 2.6,
 	lorry: 8,
 	bus: 11
 };
-function an(e, n, a, s, c, u) {
+function ln(e, n, a, s, c, u) {
 	let d = new o(), f = [], m = c.span ?? 470, h = -120, g = ((e) => () => (e = e * 16807 % 0x7fffffff) / 0x7fffffff)(73);
 	for (let [e, t, n, r, i, a] of s) {
 		let o = g() * 40, s = m / r;
-		for (let c = 0; c < r; c++) {
+		for (let l = 0; l < r; l++) {
 			let r = i[Math.floor(g() * i.length)];
 			f.push({
 				kind: r,
@@ -1457,9 +2945,9 @@ function an(e, n, a, s, c, u) {
 				speed: n,
 				x: a || o + g() * s * .45,
 				lead: a,
-				tint: (r === "bus" ? tn : r === "lorry" ? nn : L)[Math.floor(g() * 9) % (r === "bus" || r === "lorry" ? 3 : 10)],
+				tint: (r === "bus" ? sn : r === "lorry" ? z : on)[Math.floor(g() * 9) % (r === "bus" || r === "lorry" ? 3 : 10)],
 				n: g()
-			}), o += s;
+			}), o += t < 0 && c.mine?.some((t) => t.oncoming && t.y === e) ? l % 2 ? s * 2 - 26 : 26 : s;
 		}
 	}
 	let _ = {
@@ -1485,14 +2973,14 @@ function an(e, n, a, s, c, u) {
 			0
 		]) },
 		uWet: { value: c.wet ?? 0 }
-	}, v = "vec3 put(vec3 p, vec4 at) { p.xz *= at.w; float s = 2. * uBend.x * clamp(at.x, -260., 260.); p = vec3(p.x - p.z * s, p.y, p.z + p.x * s); return bent(vec3(at.x, 0., at.z)) + turned(p); }", b = new i({
+	}, v = "vec3 put(vec3 p, vec4 at) { p.xz *= at.w; vec4 w = lineAt(at.x); float c = cos(w.w), s = sin(w.w); p = vec3(p.x * c - p.z * s, p.y, p.z * c + p.x * s); return bent(vec3(at.x, 0., at.z)) + turned(p); }", b = new i({
 		uniforms: _,
 		defines: n ? { SKY: "" } : {},
 		vertexShader: `${O} ${v} attribute vec4 color, at; attribute vec3 tint; varying vec4 vC; varying vec3 vN, vT; varying float vH, vO; void main() { vO = uv.x * uv.x; vC = vec4(color.rgb * color.rgb, color.a * 8.); vT = tint; vec3 n = normal; n.xz *= at.w; vN = n; vec3 p = put(position, at); vH = position.y; vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
 		fragmentShader: `${A} uniform vec3 uAmb, uSunC, uSunD; uniform float uGlow, uClip; varying vec4 vC; varying vec3 vN, vT; varying float vH, vO; void main() { if (vP.y < uClip) discard; float k = floor(vC.a + .5); vec3 N = normalize(vN), V = normalize(cameraPosition - vP), a = k == 1. ? vT : vC.rgb, sky = skyAt(normalize(vec3(N.x, abs(N.y) * .8 + .15, N.z)), 6.);
       float up = N.y * .5 + .5, low = smoothstep(.05, .9, vH); vec3 c = ${(c.dim ?? 1).toFixed(2)} * a * (mix(uAmb, sky, float(${+!!n}) * .5) * mix(.25, 1., up) * min(1., vO * 1.15) + uSunC * max(dot(N, uSunD), 0.) * smoothstep(.12, .5, vO)); vec3 R = reflect(-V, N); float f = pow(1. - max(dot(N, V), 0.), 5.);
       if (k == 1. || k == 2. || k == 3.) c += skyAt(normalize(vec3(R.x, abs(R.y) + .02, R.z)), 2.) * (k == 3. ? a * .7 : vec3((k == 2. ? .06 : .045) + .8 * f)) * mix(.3, 1., low) * smoothstep(.02, .45, vO);
-      if (k == 4.) c = mix(a * .5 * sky + .1, a * 7., uGlow); if (k == 5.) c = a * mix(.16, 2.6, uGlow); if (k == 6.) c = mix(vec3(.03), a * .9, uGlow); gl_FragColor = vec4(air(c), 1.);` + D + "}"
+      if (k == 4.) c = mix(a * .5 * sky + .1, a * 7., uGlow); if (k == 5.) c = a * mix(.16, 2.6, uGlow); if (k == 6.) c = mix(vec3(.03), a * .9, uGlow); gl_FragColor = vec4(air(c), 1.);` + E + "}"
 	}), S = [];
 	a.scene.updateMatrixWorld(!0), a.scene.traverse((e) => {
 		let n = e.isMesh && e.material.name;
@@ -1553,20 +3041,20 @@ function an(e, n, a, s, c, u) {
 			2,
 			3
 		]), e;
-	}, w = C(), T = new l(new Float32Array(f.length * 4), 4).setUsage(t);
-	w.setAttribute("at", T), w.setAttribute("len", new l(new Float32Array(f.map((e) => R[e.kind])), 1)), w.instanceCount = f.length;
-	let ee = new y(w, new i({
+	}, w = C(), ee = new l(new Float32Array(f.length * 4), 4).setUsage(t);
+	w.setAttribute("at", ee), w.setAttribute("len", new l(new Float32Array(f.map((e) => B[e.kind])), 1)), w.instanceCount = f.length;
+	let te = new y(w, new i({
 		uniforms: _,
 		transparent: !0,
 		depthWrite: !1,
 		vertexShader: `${O} ${v} attribute vec4 at; attribute float len; varying vec2 vQ; void main() { vQ = position.xy; vec3 p = put(vec3(position.x * (len * .5 + .55), .012, -position.y * 1.35), at); vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); gl_Position = projectionMatrix * q; }`,
 		fragmentShader: "varying vec2 vQ; varying float vFar; void main() { vec2 d = smoothstep(vec2(1.), vec2(.35), abs(vQ)); gl_FragColor = vec4(0., 0., 0., d.x * d.y * .72 * smoothstep(260., 60., vFar)); }"
 	}));
-	ee.frustumCulled = !1, ee.renderOrder = 1, d.add(ee);
-	let te = c.night ?? 0, E;
-	if (te > .05) {
+	te.frustumCulled = !1, te.renderOrder = 1, d.add(te);
+	let ne = c.night ?? 0, T;
+	if (ne > .05) {
 		let e = C(), r = f.length * 4, a = [], o = [];
-		for (let e of f) for (let [t, [n, r, i]] of rn[e.kind].entries()) for (let e of [-1, 1]) a.push(n, i, r * e, t ? .55 : 1.25), o.push(...t ? [
+		for (let e of f) for (let [t, [n, r, i]] of cn[e.kind].entries()) for (let e of [-1, 1]) a.push(n, i, r * e, t ? .55 : 1.25), o.push(...t ? [
 			.85,
 			.04,
 			.02
@@ -1575,7 +3063,7 @@ function an(e, n, a, s, c, u) {
 			.93,
 			.78
 		]);
-		E = new l(new Float32Array(r * 4), 4).setUsage(t), e.setAttribute("at", E), e.setAttribute("off", new l(new Float32Array(a), 4)), e.setAttribute("tint", new l(new Float32Array(o), 3)), e.instanceCount = r;
+		T = new l(new Float32Array(r * 4), 4).setUsage(t), e.setAttribute("at", T), e.setAttribute("off", new l(new Float32Array(a), 4)), e.setAttribute("tint", new l(new Float32Array(o), 3)), e.instanceCount = r;
 		let s = new y(e, new i({
 			uniforms: _,
 			defines: n ? { SKY: "" } : {},
@@ -1583,11 +3071,11 @@ function an(e, n, a, s, c, u) {
 			depthWrite: !1,
 			blending: 2,
 			vertexShader: `${O} ${v} attribute vec4 at, off; attribute vec3 tint; varying vec2 vQ; varying vec3 vC; void main() { vec3 p = put(off.xyz, at); vP = p; vec4 q = viewMatrix * vec4(p, 1.); vFar = length(q.xyz); vec3 d = normalize(cameraPosition - p); float face = d.x * at.w * sign(off.x), front = step(0., off.x); float k = smoothstep(.0, mix(.5, .85, front), face); vC = tint * k; vQ = position.xy; float s = off.w * (.35 + vFar * .010) * k; q.xy += position.xy * s; q.z += .15; gl_Position = projectionMatrix * q; }`,
-			fragmentShader: `${A} uniform float uGlow, uWet; varying vec2 vQ; varying vec3 vC; void main() { float r = length(vQ); if (r > 1.) discard; float a = exp(-r * r * 30.) * 2.4 + pow(1. - r, 3.) * mix(.10, .30, uWet); gl_FragColor = vec4(vC * a * uGlow * exp(-pow(max(0., vFar - uFog.y) * uFog.x, 1.25) * .5), 1.);` + D + "}"
+			fragmentShader: `${A} uniform float uGlow, uWet; varying vec2 vQ; varying vec3 vC; void main() { float r = length(vQ); if (r > 1.) discard; float a = exp(-r * r * 30.) * 2.4 + pow(1. - r, 3.) * mix(.10, .30, uWet); gl_FragColor = vec4(vC * a * uGlow * exp(-pow(max(0., vFar - uFog.y) * uFog.x, 1.25) * .5), 1.);` + E + "}"
 		}));
 		s.frustumCulled = !1, s.renderOrder = 8, s.layers.enable(u), d.add(s);
 	}
-	let ne = 0;
+	let re = 0;
 	for (let e of f) Object.assign(e, {
 		v: e.speed,
 		over: 0,
@@ -1595,25 +3083,25 @@ function an(e, n, a, s, c, u) {
 		stuck: 0,
 		dodge: 0
 	});
-	let k = (e, t, n) => n && !e.lead && e.y * Math.sign(n.z) > 1.4 && e.y * Math.sign(n.z) < Math.abs(n.z) + 2 && Math.abs(e.x - n.x) < R[e.kind] / 2 + 3.4 ? -60 : 0, re = 0;
+	let D = (e, t, n) => n && !e.lead && e.y * Math.sign(n.z) > 1.4 && e.y * Math.sign(n.z) < Math.abs(n.z) + 2 && Math.abs(e.x - n.x) < B[e.kind] / 2 + 3.4 ? -60 : 0, k = 0;
 	return {
 		group: d,
 		all: f,
-		long: R,
+		long: B,
 		get passed() {
-			return re;
+			return k;
 		},
 		clear({ y: e, oncoming: t }, n) {
 			let r = "";
 			for (let t of f) {
 				if (Math.abs(t.y + t.over + e) > 1.75) continue;
-				let i = R[t.kind] / 2 + 2.3, a = t.way * t.v - n;
-				(t.x >= 0 ? t.x - i < 3 + Math.max(0, -a) * (t.way < 0 ? 3.2 : 1.5) : -t.x - i < 2.5 + Math.max(0, a) * 1.8) && (r = t.way < 0 ? "oncoming" : "beside");
+				let i = B[t.kind] / 2 + 2.3, a = t.way * t.v - n;
+				(t.x >= 0 ? t.x - i < 3 + Math.max(0, -a) * (t.way < 0 ? 6.5 : 1.5) : -t.x - i < 2.5 + Math.max(0, a) * 1.8) && (r = t.way < 0 ? "oncoming" : "beside");
 			}
 			return r;
 		},
 		step(e, t, { me: n = 0, manual: r = !1, side: i = null } = {}) {
-			ne += e;
+			re += e;
 			let a = {
 				gap: 1e3,
 				speed: 0,
@@ -1623,34 +3111,34 @@ function an(e, n, a, s, c, u) {
 			};
 			for (let i of f) {
 				if (i.lead && !r) {
-					i.free = !1, i.v = t, i.x += (i.lead + 7 * Math.sin(ne * .11 + i.n * 6) - i.x) * (1 - Math.exp(-.5 * e)), i.over += (0 - i.over) * (1 - Math.exp(-e));
+					i.free = !1, i.v = t, i.x += (i.lead + 7 * Math.sin(re * .11 + i.n * 6) - i.x) * (1 - Math.exp(-.5 * e)), i.over += (0 - i.over) * (1 - Math.exp(-e));
 					continue;
 				}
 				i.lead && !i.free && (i.free = !0, i.cruise = Math.max(4, t * .8));
-				let o = i.lead ? i.cruise : i.speed, s = R[i.kind] / 2;
+				let o = i.lead ? i.cruise : i.speed, s = B[i.kind] / 2;
 				for (let e of f) if (e !== i && e.way === i.way && Math.abs(e.y - i.y) < 1.75) {
 					let t = (e.x - i.x) * i.way;
-					t > 0 && t < 40 && (o = Math.min(o, Math.max(0, e.v + (t - s - R[e.kind] / 2 - 4) * .5)));
+					t > 0 && t < 40 && (o = Math.min(o, Math.max(0, e.v + (t - s - B[e.kind] / 2 - 4) * .5)));
 				}
 				let c = Math.abs(i.y + i.over + n) < 1.55 + (i.kind === "bus" || i.kind === "lorry" ? .45 : .1), l = -i.x * i.way, u = l - s - 2.3;
-				if (c && r && l > 0 && l < 45 && (o = Math.min(o, Math.max(0, (i.way > 0 ? t : 0) + (u - (i.way > 0 ? 4 : 9)) * .6))), r && i.way < 0 && c && u < 9 && i.v < .8 && t < 1.5 ? i.stuck += e : c || (i.stuck = 0), i.stuck > 1.6 && i.dodge <= 0 && (i.dodge = 9), i.dodge > 0 && (i.dodge -= e, u < 7 && c && (o = -1.8), i.x < -9 && (i.dodge = 0)), i.v += Math.max(-7.5 * e, Math.min(2.2 * e, o - i.v)), i.x += (i.way * i.v - t) * e, i.way > 0 && (i.x > 3 ? i.front = !0 : i.x < -3 && i.front && (i.front = !1, r && re++)), (i.x < h || i.x > h + m) && (i.front = !1, i.x = ((i.x - h) % m + m) % m + h, i.v = i.lead ? i.cruise : i.speed), i.wish > 0 && (i.wish -= e), i.over += ((i.dodge > 0 ? -Math.sign(i.y) * 3.3 : i.wish > 0 ? -1.15 * i.way : 0) - i.over) * (1 - Math.exp(-1.4 * e)), Math.abs(i.x) < s + 2.25) {
+				if (c && r && l > 0 && l < 45 && (o = Math.min(o, Math.max(0, (i.way > 0 ? t : 0) + (u - (i.way > 0 ? 4 : 9)) * .6))), r && i.way < 0 && c && u < 9 && i.v < .8 && t < 1.5 ? i.stuck += e : c || (i.stuck = 0), i.stuck > 1.6 && i.dodge <= 0 && (i.dodge = 9), i.dodge > 0 && (i.dodge -= e, u < 7 && c && (o = -1.8), i.x < -9 && (i.dodge = 0)), i.v += Math.max(-7.5 * e, Math.min(2.2 * e, o - i.v)), i.x += (i.way * i.v - t) * e, i.way > 0 && (i.x > 3 ? i.front = !0 : i.x < -3 && i.front && (i.front = !1, r && k++)), (i.x < h || i.x > h + m) && (i.front = !1, i.x = ((i.x - h) % m + m) % m + h, i.v = i.lead ? i.cruise : i.speed), i.wish > 0 && (i.wish -= e), i.over += ((i.dodge > 0 ? -Math.sign(i.y) * 3.3 : i.wish > 0 ? -1.15 * i.way : 0) - i.over) * (1 - Math.exp(-1.4 * e)), Math.abs(i.x) < s + 2.25) {
 					let e = -(i.y + i.over), t = 1.86 + (i.kind === "bus" || i.kind === "lorry" ? .34 : i.kind === "rickshaw" ? -.22 : 0);
 					e < n ? a.right = Math.max(a.right, e + t) : a.left = Math.min(a.left, e - t);
 				}
 				let d = i.x - s - 2.3;
 				c && i.x > 0 && d < a.gap && (a.gap = d, a.speed = i.way * i.v, a.kind = i.kind);
 			}
-			let o = (e) => e.y + e.over + Math.sin(ne * .4 + e.n * 9) * .08;
+			let o = (e) => e.y + e.over + Math.sin(re * .4 + e.n * 9) * .08;
 			for (let e of S) {
 				let t = 0;
 				e.mine.forEach((n, r) => {
-					k(n, r, i) || Math.abs(n.x) > 46 !== e.far || (e.at.setXYZW(t, n.x, 0, o(n), n.way), e.tint.setXYZ(t++, ...n.tint));
+					D(n, r, i) || Math.abs(n.x) > 46 !== e.far || (e.at.setXYZW(t, n.x, 0, o(n), n.way), e.tint.setXYZ(t++, ...n.tint));
 				}), e.g.instanceCount = t, e.m.visible = t > 0, e.at.needsUpdate = e.tint.needsUpdate = !0;
 			}
 			return f.forEach((e, t) => {
-				let n = o(e) + k(e, t, i);
-				if (T.setXYZW(t, e.x, 0, n, e.way), E) for (let r = 0; r < 4; r++) E.setXYZW(t * 4 + r, e.x, 0, n, e.way);
-			}), T.needsUpdate = !0, E && (E.needsUpdate = !0), a;
+				let n = o(e) + D(e, t, i);
+				if (ee.setXYZW(t, e.x, 0, n, e.way), T) for (let r = 0; r < 4; r++) T.setXYZW(t * 4 + r, e.x, 0, n, e.way);
+			}), ee.needsUpdate = !0, T && (T.needsUpdate = !0), a;
 		},
 		hear(e) {
 			let t = null;
@@ -1664,38 +3152,38 @@ function an(e, n, a, s, c, u) {
 		}
 	};
 }
-var on = {
+var un = {
 	from_: .35,
 	to: 1.45359,
 	tail: 1.47359,
 	end: 1.97581
-}, z, sn, B, V, H = () => {
-	if (!z) {
-		z = new (window.AudioContext ?? window.webkitAudioContext)(), B = z.createDynamicsCompressor(), B.threshold.value = -14, B.connect(z.destination);
-		let e = z.sampleRate * 1.1, t = z.createBuffer(2, e, z.sampleRate);
+}, V, H, U, dn, W = () => {
+	if (!V) {
+		V = new (window.AudioContext ?? window.webkitAudioContext)(), U = V.createDynamicsCompressor(), U.threshold.value = -14, U.connect(V.destination);
+		let e = V.sampleRate * 1.1, t = V.createBuffer(2, e, V.sampleRate);
 		for (let n = 0; n < 2; n++) {
 			let r = t.getChannelData(n);
-			for (let t = 0; t < e; t++) r[t] = (Math.random() * 2 - 1) * Math.exp(-t / z.sampleRate * 5.2) * Math.min(1, t / 900);
+			for (let t = 0; t < e; t++) r[t] = (Math.random() * 2 - 1) * Math.exp(-t / V.sampleRate * 5.2) * Math.min(1, t / 900);
 		}
-		V = z.createConvolver(), V.buffer = t, V.connect(B);
+		dn = V.createConvolver(), dn.buffer = t, dn.connect(U);
 	}
-	return z.resume(), z;
+	return V.resume(), V;
 };
-async function cn(e = "") {
-	return sn ??= ie(e + "world/horn.wav?v=2").then((e) => e.arrayBuffer()).then((e) => H().decodeAudioData(e)).catch((e) => {
-		throw sn = null, e;
+async function er(e = "") {
+	return H ??= oe(e + "world/horn.wav?v=2").then((e) => e.arrayBuffer()).then((e) => W().decodeAudioData(e)).catch((e) => {
+		throw H = null, e;
 	});
 }
-function ln(e = "", { room: t = .12, inside: n = !1 } = {}) {
-	let r = H(), i = !1, a = () => {
+function tr(e = "", { room: t = .12, inside: n = !1 } = {}) {
+	let r = W(), i = !1, a = () => {
 		i = !0;
 	};
-	cn(e).then((e) => {
+	er(e).then((e) => {
 		if (i && performance.now() - o > 600) return;
 		let s = r.createGain(), c = r.createBiquadFilter(), l = r.createGain(), u = r.createBufferSource(), d = r.currentTime;
-		c.type = "lowpass", c.frequency.value = n ? 1700 : 9e3, l.gain.value = t, u.buffer = e, u.loop = !0, u.loopStart = on.from_, u.loopEnd = on.to, s.gain.value = n ? .55 : .85, u.connect(c).connect(s).connect(B), s.connect(l).connect(V), u.start(d), a = () => {
+		c.type = "lowpass", c.frequency.value = n ? 1700 : 9e3, l.gain.value = t, u.buffer = e, u.loop = !0, u.loopStart = un.from_, u.loopEnd = un.to, s.gain.value = n ? .55 : .85, u.connect(c).connect(s).connect(U), s.connect(l).connect(dn), u.start(d), a = () => {
 			let t = Math.max(r.currentTime, d + .09), n = r.createBufferSource(), i = r.createGain();
-			n.buffer = e, i.gain.setValueAtTime(0, t), i.gain.linearRampToValueAtTime(s.gain.value, t + .02), n.connect(i).connect(c), c.connect(i.context.createGain()), i.disconnect(), i.connect(B), i.connect(l), s.gain.setValueAtTime(s.gain.value, t), s.gain.linearRampToValueAtTime(0, t + .025), n.start(t, on.tail), u.stop(t + .04);
+			n.buffer = e, i.gain.setValueAtTime(0, t), i.gain.linearRampToValueAtTime(s.gain.value, t + .02), n.connect(i).connect(c), c.connect(i.context.createGain()), i.disconnect(), i.connect(U), i.connect(l), s.gain.setValueAtTime(s.gain.value, t), s.gain.linearRampToValueAtTime(0, t + .025), n.start(t, un.tail), u.stop(t + .04);
 		}, i && a();
 	}).catch(() => {});
 	let o = performance.now();
@@ -1704,34 +3192,34 @@ function ln(e = "", { room: t = .12, inside: n = !1 } = {}) {
 	};
 }
 // site3d/drive/sound.js
-var U = (e, t, n) => {
+var nr = (e, t, n) => {
 	let r = e.createBuffer(2, e.sampleRate * t, e.sampleRate);
 	for (let t = 0; t < 2; t++) n(r.getChannelData(t), e.sampleRate);
 	return r;
-}, un = (e, t) => {
+}, rr = (e, t) => {
 	for (let n = 0; n < t; n++) {
 		let r = n / t;
 		e[n] = e[n] * r + e[e.length - t + n] * (1 - r);
 	}
 };
-function dn(e, t, n = "") {
+function ir(e, t, n = "") {
 	let r = new (window.AudioContext ?? window.webkitAudioContext)(), i = r.createGain(), a = r.createDynamicsCompressor();
 	i.gain.value = 0, i.connect(a).connect(r.destination);
 	let o = r.createBiquadFilter();
 	o.type = "lowpass", o.frequency.value = 14e3, o.connect(i);
-	let s = U(r, 4, (e) => {
+	let s = nr(r, 4, (e) => {
 		for (let t = 0; t < e.length; t++) e[t] = Math.random() * 2 - 1;
-		un(e, 4e3);
-	}), c = U(r, 6, (e) => {
+		rr(e, 4e3);
+	}), c = nr(r, 6, (e) => {
 		let t = 0;
 		for (let n = 0; n < e.length; n++) t = (t + .02 * (Math.random() * 2 - 1)) / 1.02, e[n] = t * 3.5;
-		un(e, 9e3);
-	}), l = U(r, 5, (e, t) => {
+		rr(e, 9e3);
+	}), l = nr(r, 5, (e, t) => {
 		for (let n = 0; n < 5200; n++) {
 			let n = Math.floor(Math.random() * (e.length - 900)), r = 900 + Math.random() * 5200, i = Math.random() ** 3 * .5, a = 60 + Math.random() * 500;
 			for (let o = 0; o < a; o++) e[n + o] += Math.sin(o / t * r * 6.283) * i * Math.exp(-o / a * 6);
 		}
-	}), u = U(r, 5, (e, t) => {
+	}), u = nr(r, 5, (e, t) => {
 		for (let n = 0; n < 1500; n++) {
 			let n = Math.floor(Math.random() * (e.length - 2600)), r = 130 + Math.random() * 420, i = Math.random() ** 2.5 * .7, a = 500 + Math.random() * 1600;
 			for (let o = 0; o < a; o++) e[n + o] += (Math.sin(o / t * r * 6.283) * .8 + (Math.random() - .5) * .7 * Math.exp(-o / 90)) * i * Math.exp(-o / a * 7);
@@ -1763,10 +3251,10 @@ function dn(e, t, n = "") {
 		city: d(c, "bandpass", 210, .5),
 		sea: d(s, "lowpass", 700, .3)
 	}, x = !1, S = 0, C = 4, w = null;
-	cn(n).then((e) => {
+	er(n).then((e) => {
 		w = e;
 	}).catch(() => {});
-	let T = () => {
+	let ee = () => {
 		if (!x || !w || e !== "city") return;
 		let t = 1 + Math.floor(Math.random() * 3), n = [
 			.82,
@@ -1781,43 +3269,43 @@ function dn(e, t, n = "") {
 			let e = .1 + Math.random() * .3, t = r.createBufferSource(), o = r.createGain();
 			t.buffer = w, t.playbackRate.value = n, o.gain.setValueAtTime(i, c), o.gain.setValueAtTime(i, c + e), o.gain.linearRampToValueAtTime(0, c + e + .05), t.connect(o).connect(a), t.start(c, 0), t.stop(c + e + .06), c += e + .14;
 		}
-	}, ee = [1180, 1540].map((e) => d(s, "bandpass", e, 26, i)), te = d(c, "highpass", 300, .5, i), E = r.createOscillator(), ne = r.createGain();
-	E.type = "sine", E.frequency.value = 3e3, ne.gain.value = 0, E.connect(ne).connect(i), E.start();
-	let D = !1, O = 0, k = (e) => {
+	}, te = [1180, 1540].map((e) => d(s, "bandpass", e, 26, i)), ne = d(c, "highpass", 300, .5, i), T = r.createOscillator(), re = r.createGain();
+	T.type = "sine", T.frequency.value = 3e3, re.gain.value = 0, T.connect(re).connect(i), T.start();
+	let E = !1, D = 0, O = (e) => {
 		let t = r.createBufferSource(), n = r.createBiquadFilter(), a = r.createGain(), o = r.currentTime;
 		t.buffer = s, n.type = "bandpass", n.frequency.value = e ? 2300 : 1700, n.Q.value = 6, a.gain.setValueAtTime(.5, o), a.gain.exponentialRampToValueAtTime(.001, o + .035), t.connect(n).connect(a).connect(i), t.start(o, Math.random()), t.stop(o + .04);
-	}, A = (e, t, n = .12) => e.setTargetAtTime(t, r.currentTime, n);
+	}, k = (e, t, n = .12) => e.setTargetAtTime(t, r.currentTime, n);
 	return {
 		get on() {
 			return x;
 		},
 		async set(e) {
-			x = e, e && await r.resume(), A(i.gain, e ? .85 : 0, .25);
+			x = e, e && await r.resume(), k(i.gain, e ? .85 : 0, .25);
 		},
 		step(e, { rpm: n, load: r, speed: i, inside: a, squeal: s = 0, edge: c = 0, blink: l = 0 }) {
 			if (!x) return;
-			for (let [e, t] of ee.entries()) A(t.g, s * (a ? .35 : .8) * (e ? .6 : 1), .05), A(t.f, (e ? 1540 : 1180) * (.94 + .12 * s + .02 * Math.sin(S * 31)), .05);
-			if (A(te.g, c * .5, .04), O += (r * Math.min(1, n / 2600) - O) * Math.min(1, e * (r > O ? 1.8 : 4)), A(E.frequency, 2600 + O * 4200, .1), A(ne.gain, O * O * .006 * (a ? .4 : 1), .1), l) {
+			for (let [e, t] of te.entries()) k(t.g, s * (a ? .35 : .8) * (e ? .6 : 1), .05), k(t.f, (e ? 1540 : 1180) * (.94 + .12 * s + .02 * Math.sin(S * 31)), .05);
+			if (k(ne.g, c * .5, .04), D += (r * Math.min(1, n / 2600) - D) * Math.min(1, e * (r > D ? 1.8 : 4)), k(T.frequency, 2600 + D * 4200, .1), k(re.gain, D * D * .006 * (a ? .4 : 1), .1), l) {
 				let e = S * 1.45 % 1 < .5;
-				e !== D && (D = e, a || i < 9) && k(e);
+				e !== E && (E = e, a || i < 9) && O(e);
 			}
 			S += e;
 			let u = n / 120, d = Math.min(1, i / 28), f = +!!a;
-			for (let e of v) A(e.frequency, u * (1 + .003 * Math.sin(S * 9)), .05);
-			A(h.frequency, 240 + n * .16 + r * 900 - f * 120, .1), A(g.gain, (.085 + .11 * r + 18e-6 * n) * (f ? .8 : 1), .1), A(y.g, r * .05 * (f ? .5 : 1)), A(y.f, 260 + n * .12), A(o.frequency, f ? 1500 : 14e3, .2);
+			for (let e of v) k(e.frequency, u * (1 + .003 * Math.sin(S * 9)), .05);
+			k(h.frequency, 240 + n * .16 + r * 900 - f * 120, .1), k(g.gain, (.085 + .11 * r + 18e-6 * n) * (f ? .8 : 1), .1), k(y.g, r * .05 * (f ? .5 : 1)), k(y.f, 260 + n * .12), k(o.frequency, f ? 1500 : 14e3, .2);
 			let p = +!!t.rain;
-			A(b.tyre.g, d * (f ? .75 : .42)), A(b.tyre.f, 160 + d * 420), A(b.hiss.g, p * d * .055 * (f ? .5 : 1)), A(b.wind.g, d * d * (.5 + (t.wind ?? 0) * .5) + (t.wind ?? 0) * .1 * (1 + .6 * Math.sin(S * .5))), A(b.wind.f, 300 + d * 520), A(b.rain.g, (t.rain ?? 0) * .04), A(b.drops.g, (t.rain ?? 0) * (f ? .1 : .2)), A(b.roof.g, (t.rain ?? 0) * f * .34), A(b.city.g, (t.city ?? 0) * .5);
+			k(b.tyre.g, d * (f ? .75 : .42)), k(b.tyre.f, 160 + d * 420), k(b.hiss.g, p * d * .055 * (f ? .5 : 1)), k(b.wind.g, d * d * (.5 + (t.wind ?? 0) * .5) + (t.wind ?? 0) * .1 * (1 + .6 * Math.sin(S * .5))), k(b.wind.f, 300 + d * 520), k(b.rain.g, (t.rain ?? 0) * .04), k(b.drops.g, (t.rain ?? 0) * (f ? .1 : .2)), k(b.roof.g, (t.rain ?? 0) * f * .34), k(b.city.g, (t.city ?? 0) * .5);
 			let m = .5 + .5 * Math.sin(S * .55) * Math.sin(S * .23 + 1);
-			A(b.sea.g, (t.sea ?? 0) * (.03 + .1 * m * m), .4), A(b.sea.f, 500 + 900 * m, .4), S > C && (C = S + 3 + Math.random() * 7, T());
+			k(b.sea.g, (t.sea ?? 0) * (.03 + .1 * m * m), .4), k(b.sea.f, 500 + 900 * m, .4), S > C && (C = S + 3 + Math.random() * 7, ee());
 		},
 		close() {
-			A(i.gain, 0, .06), setTimeout(() => r.close(), 350);
+			k(i.gain, 0, .06), setTimeout(() => r.close(), 350);
 		}
 	};
 }
 // site3d/drive/wheel.js
-var W = C.clamp, G = C.damp, er = 2.651, K = 1310, tr = 71064;
-function nr(e) {
+var G = C.clamp, K = C.damp, ar = 2.651, q = 1310, or = 71064;
+function sr(e) {
 	let t = {
 		gas: 0,
 		brake: 0,
@@ -1867,18 +3355,18 @@ function nr(e) {
 		},
 		step(i, a, s) {
 			let c = n.own && n.easy, l = c ? 0 : t.wheel ?? t.right - t.left, u = Math.abs(l) > .01 ? 3.4 : 5.5;
-			if (n.steer = t.wheel === null ? n.steer + W(l - n.steer, -u * i, u * i) : G(n.steer, l, 14, i), n.edge = G(n.edge, 0, 8, i), n.soft = !1, !n.own) {
-				let e = G(n.y, 0, .8, i), t = Math.max(3, Math.abs(a));
-				return n.yaw = G(n.yaw, W((n.y - e) / Math.max(i, .001) / t, -.2, .2), 5, i), n.y = e, n.slip = G(n.slip, 0, 4, i), n.front = G(n.front, 0, 6, i), n.side = 0, n.brake = 0, n.squeal = 0, null;
+			if (n.steer = t.wheel === null ? n.steer + G(l - n.steer, -u * i, u * i) : K(n.steer, l, 14, i), n.edge = K(n.edge, 0, 8, i), n.soft = !1, !n.own) {
+				let e = K(n.y, 0, .8, i), t = Math.max(3, Math.abs(a));
+				return n.yaw = K(n.yaw, G((n.y - e) / Math.max(i, .001) / t, -.2, .2), 5, i), n.y = e, n.slip = K(n.slip, 0, 4, i), n.front = K(n.front, 0, 6, i), n.side = 0, n.brake = 0, n.squeal = 0, null;
 			}
-			let d = Math.abs(a), f = e.wet ? 6.6 : 8.6, p = Math.min(.55, Math.atan(5.4 * er / Math.max(1, a * a)));
+			let d = Math.abs(a), f = e.wet ? 6.6 : 8.6, p = Math.min(.55, Math.atan(5.4 * ar / Math.max(1, a * a)));
 			n.front = n.steer * p;
 			let m = 0, h = e.top ?? 28;
-			t.gas > 0 && a < 0 ? m += 4 : t.gas > 0 && (m += t.gas * Math.min(3.5, tr / K / Math.max(2, a)) * W((h - a) / 2.5, 0, 1)), m -= Math.sign(a) * Math.min(d * 4, .16 + 3e-4 * a * a + (t.gas ? 0 : .22));
+			t.gas > 0 && a < 0 ? m += 4 : t.gas > 0 && (m += t.gas * Math.min(3.5, or / q / Math.max(2, a)) * G((h - a) / 2.5, 0, 1)), m -= Math.sign(a) * Math.min(d * 4, .16 + 3e-4 * a * a + (t.gas ? 0 : .22));
 			let g = t.brake * f * .92 + t.hand * f * .5;
 			if (n.brake = t.brake || t.hand ? 1 : 0, a < .15 && t.brake > 0 ? (o += i) > .45 && (n.reverse = !0) : t.brake === 0 && (o = 0), t.gas > 0 && (n.reverse = !1), n.reverse && t.brake > 0 && !t.hand && (m = a > -3.2 ? -1.7 : 0, g = 0, n.brake = 0), n.reverse && t.gas === 0 && t.brake === 0 && a < 0 && (m = Math.min(2.4, -a / Math.max(i, .001))), c && !t.gas && !t.brake && !t.hand && !n.reverse && a > -.05) {
 				let e = n.hold;
-				s && s.gap < 70 && (e = Math.min(e, Math.max(0, s.speed + (s.gap - 4 - d * .6) * .35))), m = W((e - a) * 1.1, -4.6, 1.7), n.brake = +(m < -1.1);
+				s && s.gap < 70 && (e = Math.min(e, Math.max(0, s.speed + (s.gap - 4 - d * .6) * .35))), m = G((e - a) * 1.1, -4.6, 1.7), n.brake = +(m < -1.1);
 			}
 			let _ = a + m * i;
 			if (g && (_ = Math.abs(_) < g * i ? 0 : _ - Math.sign(_) * g * i), s && _ > 0) {
@@ -1887,32 +3375,32 @@ function nr(e) {
 			}
 			if (t.gas ? n.hold = Math.max(4.2, _) : (t.brake || t.hand) && (n.hold = Math.max(0, _ < .6 ? 0 : _)), c) {
 				let t = r[n.lane].y - n.y, a = Math.min(2.5, d * .32), o = n.yaw;
-				n.vy += W(W(t * 1.25, -a, a) - n.vy, -3.4 * i, 3.4 * i), n.y += n.vy * i * Math.min(1, d), n.yaw = G(n.yaw, -Math.asin(W(n.vy / Math.max(d, 4), -.3, .3)), 14, i);
+				n.vy += G(G(t * 1.25, -a, a) - n.vy, -3.4 * i, 3.4 * i), n.y += n.vy * i * Math.min(1, d), n.yaw = K(n.yaw, -Math.asin(G(n.vy / Math.max(d, 4), -.3, .3)), 14, i);
 				let s = i ? (n.yaw - o) / i : 0;
-				return n.front = G(n.front, Math.atan(er * s / Math.max(d, 3)), 9, i), n.steer = G(n.steer, W(n.front / p * .8, -1, 1), 9, i), n.side = d * s, n.slip = G(n.slip, W(n.side * .0045, -.03, .03), 4.5, i), n.squeal = g > f * .8 && d > 7 ? .35 * (e.wet ? .25 : 1) : 0, _;
+				return n.front = K(n.front, Math.atan(ar * s / Math.max(d, 3)), 9, i), n.steer = K(n.steer, G(n.front / p * .8, -1, 1), 9, i), n.side = d * s, n.slip = K(n.slip, G(n.side * .0045, -.03, .03), 4.5, i), n.squeal = g > f * .8 && d > 7 ? .35 * (e.wet ? .25 : 1) : 0, _;
 			}
-			let v = _ / er * Math.tan(n.front);
-			n.yaw += v * i, Math.abs(l) < .02 && (n.yaw = G(n.yaw, 0, 1.9 * Math.min(1, d / 5), i)), n.yaw = W(n.yaw, -.42, .42), n.side = _ * v, n.slip = G(n.slip, t.hand && d > 4 ? W(n.steer * .34 + (Math.abs(n.steer) < .05 ? .02 : 0), -.34, .34) * Math.min(1, d / 11) : W(n.side * .0045, -.03, .03), t.hand ? 3.2 : 4.5, i), n.y -= _ * Math.sin(n.yaw) * i;
+			let v = _ / ar * Math.tan(n.front);
+			n.yaw += v * i, Math.abs(l) < .02 && (n.yaw = K(n.yaw, 0, 1.9 * Math.min(1, d / 5), i)), n.yaw = G(n.yaw, -.42, .42), n.side = _ * v, n.slip = K(n.slip, t.hand && d > 4 ? G(n.steer * .34 + (Math.abs(n.steer) < .05 ? .02 : 0), -.34, .34) * Math.min(1, d / 11) : G(n.side * .0045, -.03, .03), t.hand ? 3.2 : 4.5, i), n.y -= _ * Math.sin(n.yaw) * i;
 			let [y, b] = e.room;
 			if (s && s.right < s.left && (y = Math.max(y, Math.min(s.right, n.y + 2 * i)), b = Math.min(b, Math.max(s.left, n.y - 2 * i))), n.y > b || n.y < y) {
 				let e = n.y > b ? -1 : 1;
-				n.y = W(n.y, y, b), n.yaw * e < 0 && (n.yaw = G(n.yaw, 0, 7, i)), n.edge = Math.min(1, d / 8), _ > 0 && (_ -= Math.min(_, 1.6 * i));
+				n.y = G(n.y, y, b), n.yaw * e < 0 && (n.yaw = K(n.yaw, 0, 7, i)), n.edge = Math.min(1, d / 8), _ > 0 && (_ -= Math.min(_, 1.6 * i));
 			}
-			return n.squeal = W((t.hand && d > 3 ? .8 : 0) + (g > f * .8 && d > 7 ? .35 : 0) + (Math.abs(n.side) - 4.4) * .5, 0, 1) * (e.wet ? .25 : 1), _;
+			return n.squeal = G((t.hand && d > 3 ? .8 : 0) + (g > f * .8 && d > 7 ? .35 : 0) + (Math.abs(n.side) - 4.4) * .5, 0, 1) * (e.wet ? .25 : 1), _;
 		}
 	};
 }
 // site3d/drive/drive.js
-var rr = [
+var cr = [
 	4.15,
 	2.37,
 	1.56,
 	1.16,
 	.86,
 	.69
-].map((e) => e * 3.87 / (2 * Math.PI * .316) * 60), ir = C.damp, ar = C.clamp;
-async function or(e, t) {
-	let n = await createImageBitmap(await ie(e)), r = new OffscreenCanvas(256, n.height).getContext("2d", { willReadFrequently: !0 });
+].map((e) => e * 3.87 / (2 * Math.PI * .316) * 60), lr = C.damp, ur = C.clamp;
+async function dr(e, t) {
+	let n = await createImageBitmap(await oe(e)), r = new OffscreenCanvas(256, n.height).getContext("2d", { willReadFrequently: !0 });
 	r.drawImage(n, 0, 0, 256, n.height);
 	let [i, a] = t.road, o = (e) => (1 - (e - i) / (a - i)) * n.height, s = Math.round(o(1)), c = Math.max(1, Math.round(o(-1)) - s), l = r.getImageData(0, s, 256, c).data, u = /* @__PURE__ */ new Float32Array(256);
 	for (let e = 0; e < 256; e++) {
@@ -1929,72 +3417,94 @@ async function or(e, t) {
 		return (u[r % 256] * (1 - i) + u[(r + 1) % 256] * i) / d;
 	};
 }
-async function q(e, t, { onProgress: n = () => {} } = {}) {
-	let r = se[t], { gl: i, scene: a, cam: o, ctl: s, eye: c, body: l, parts: u, hinges: d, wheels: f, PASS: p, lite: m, base: h, pm: g } = e, _ = (e) => `${h}world/${e}?v=4`, y = 0, x = (e) => e.then((e) => (n(++y / 6), e)), [S, C, T, ee, D, O, k, A] = await Promise.all([
-		x(re(_(t + ".json"))),
-		x(ae(new E().setMeshoptDecoder(ne), _(t + ".glb"))),
-		x(le(_(t + "-sheet.webp"), {
+async function ei(e, t, { onProgress: n = () => {} } = {}) {
+	let r = le[t], { gl: i, scene: a, cam: o, ctl: s, eye: c, body: l, parts: u, hinges: d, wheels: f, PASS: p, lite: m, base: h, pm: g } = e, _ = (e) => `${h}world/${e}?v=5`, y = 0, x = (e) => e.then((e) => (n(++y / 6), e)), [S, C, ee, te, E, D, O, k] = await Promise.all([
+		x(ae(_(t + ".json"))),
+		x(se(new T().setMeshoptDecoder(re), _(t + ".glb"))),
+		x(de(_((r.sheet ?? t) + "-sheet.webp"), {
 			color: !0,
 			flip: !1,
 			aniso: m ? 4 : 12
 		})),
-		le(_(t + "-road.webp"), { repeat: !0 }),
-		x(le(_("tar.webp"), {
+		de(_(t + "-road.webp"), { repeat: !0 }),
+		x(de(_("tar.webp"), {
 			color: !0,
 			repeat: "both",
 			aniso: m ? 6 : 16
 		})),
-		x(le(_("tar-n.webp"), {
+		x(de(_("tar-n.webp"), {
 			repeat: "both",
 			aniso: 4
 		})),
-		r.sky ? x(ae(new te(), _(r.sky + ".hdr"))) : null,
-		r.lanesUsed ? ae(new E().setMeshoptDecoder(ne), _(m ? "traffic-lite.glb" : "traffic.glb")) : null
-	]), [ie, j] = await Promise.all([or(_(t + "-road.webp"), S), Promise.all(Object.entries(S.plants ?? {}).filter(([e, t]) => t.length && S.trees[e]).map(async ([e, n]) => [
-		e,
-		n,
-		await le(_(`${t}-${e}.webp`), { aniso: 4 })
-	]))]);
-	k && (k.mapping = 300, k.wrapS = w, k.generateMipmaps = !0, k.minFilter = v, k.needsUpdate = !0);
-	let M = ce(r, k), N = !!k, P = {
-		sky: ue(M, N, r.ridge),
-		walls: de(M, N, C, T, S),
-		road: it(M, N, r, S, ee, {
-			color: D,
-			normal: O
+		r.sky ? x(se(new ne(), _(r.sky + ".hdr"))) : null,
+		r.lanesUsed ? se(new T().setMeshoptDecoder(re), _(m ? "traffic-lite.glb" : "traffic.glb")) : null
+	]), [A, oe, j] = await Promise.all([
+		dr(_(t + "-road.webp"), S),
+		(async () => (S.set && (S.trees = await ae(_(`plants-${S.set}.json`))), Promise.all(Object.entries(S.plants ?? {}).filter(([e, t]) => t.length && S.trees[e]).map(async ([e, n]) => [
+			e,
+			n,
+			await de(_(`${S.trees[e].file ?? `${t}-${e}`}.webp`), { aniso: 4 })
+		]))))(),
+		r.ring ? Promise.all([de(_(r.ring + "-ring.webp"), {
+			repeat: !0,
+			aniso: 2
+		}), ae(_(r.ring + "-ring.json"))]).then(([e, t]) => Object.assign(e, { facts: t })) : null
+	]), M = {
+		day: -5.5505,
+		dubai: -5.5505,
+		dusk: -2.0249,
+		coast: -2.0249,
+		noon: -3.1416
+	}[S.set ?? t];
+	O && (O.mapping = 300, O.wrapS = w, O.generateMipmaps = !0, O.minFilter = v, O.needsUpdate = !0);
+	let N = ue(r, O), P = !!O, F = {
+		sky: et(N, P, r.ridge, j && {
+			tex: j,
+			...j.facts,
+			power: r.ringPower
+		}),
+		walls: tt(N, P, C, ee, S, r.sea?.lake ? r.sea.level : void 0),
+		road: ct(N, P, r, S, te, {
+			color: E,
+			normal: D
 		})
-	}, F = [P.road.m];
-	a.add(P.sky, P.walls.g, P.road.m);
-	let I = [];
-	for (let [e, t, n] of j) {
+	}, I = [F.road.m];
+	a.add(F.sky, F.walls.g, F.road.m);
+	let L = [];
+	for (let [e, t, n] of oe) {
 		let i = [];
-		for (let e = 0; e < 3; e++) for (let n of t) i.push([n[0] + e * S.L, ...n.slice(1)]);
-		let o = rt(M, N, i, {
+		for (let e = 0; e < 3; e++) for (let n of t) (n[6] === void 0 || n[6] === e) && i.push([n[0] + e * S.L, ...n.slice(1)]);
+		let o = st(N, P, i, {
 			...S.trees[e],
-			wind: r.wind?.[e] ?? 1
+			wind: r.wind?.[e] ?? 1,
+			...M !== void 0 && r.sun ? { turn: (r.skyTurn ?? 0) - M } : {}
 		}, n, S.L * 3, -S.L - 34);
-		a.add(o), I.push(o);
+		a.add(o), L.push(o);
 	}
 	if (S.mist?.length) {
-		let e = et(M, N, S.mist, S.L);
-		a.add(e), I.push(e);
+		let e = nt(N, P, S.mist, S.L);
+		a.add(e), L.push(e);
+	}
+	if (r.salt) {
+		let e = it(N, P, r.salt, r.sun);
+		a.add(e), L.push(e), I.push(e);
 	}
 	if (r.sea) {
-		let e = tt(M, N, r.sea, r.sun);
-		a.add(e), I.push(e), F.push(e);
+		let e = rt(N, P, r.sea, r.sun);
+		a.add(e), L.push(e), I.push(e);
 	}
 	if (S.glow.length) {
-		let e = nt(M, N, S, r.glow ?? 1);
-		a.add(e), I.push(e);
+		let e = ot(N, P, S, r.glow ?? 1);
+		a.add(e), L.push(e);
 	}
-	if (r.rain) for (let e of [at(M, r, m), ot(M, r)]) a.add(e), I.push(e), F.push(e);
-	let L = A ? an(M, N, A, m ? r.lanesUsed.map((e) => [
+	if (r.rain) for (let e of [lt(N, r, m), ut(N, r)]) a.add(e), L.push(e), I.push(e);
+	let R = k ? ln(N, P, k, m ? r.lanesUsed.map((e) => [
 		...e.slice(0, 3),
 		Math.ceil(e[3] * .6),
 		...e.slice(4)
 	]) : r.lanesUsed, r, 2) : null;
-	L && a.add(L.group);
-	let tn = {
+	R && a.add(R.group);
+	let at = {
 		env: a.environment,
 		bg: a.background,
 		exp: i.toneMappingExposure,
@@ -2004,37 +3514,37 @@ async function q(e, t, { onProgress: n = () => {} } = {}) {
 		far: o.far,
 		max: s.maxDistance
 	};
-	e.floor.visible = !1, e.road.visible = !1, a.background = null, i.toneMappingExposure = r.exposure, a.environmentRotation.set(0, 0, 0), o.far = 1200, L && (L.group.visible = !1), l.visible = !1, e.shadow.visible = !1;
+	e.floor.visible = !1, e.road.visible = !1, a.background = null, i.toneMappingExposure = r.exposure, a.environmentRotation.set(0, 0, 0), o.far = 1200, R && (R.group.visible = !1), l.visible = !1, e.shadow.visible = !1;
 	for (let e of Object.values(u)) e[0].visible = !1;
-	for (let e of F) e.visible = e === P.road.m || !!e.material.uniforms.uDeep;
-	M.uFog.value.w = 4e4, P.walls.move(0, o), P.walls.copies.forEach((e) => {
+	for (let e of I) e.visible = e === F.road.m || !!e.material.uniforms.uDeep;
+	N.uFog.value.w = 4e4, F.walls.move(0, o), F.walls.copies.forEach((e) => {
 		e.visible = !0;
 	});
-	let nn = g.fromScene(a, 0, .1, 1200, {
+	let on = g.fromScene(a, 0, .1, 1200, {
 		size: 256,
 		position: new b(0, 1.1, 0)
-	}), rn = e.site.capture(a, new b(0, 1.1, 0), m ? 1024 : 2048);
-	for (let e of F) e.visible = !0;
+	}), sn = e.site.capture(a, new b(0, 1.1, 0), m ? 1024 : 2048);
+	for (let e of I) e.visible = !0;
 	l.visible = !0, e.shadow.visible = !0;
 	for (let e of Object.values(u)) e[0].visible = !0;
-	M.uFog.value.w = r.skyMax ?? 60, oe.uSharp.value = rn.texture, oe.uSharpOn.value = 2, oe.uSharpAt.value.set(0, 1, 1.1, m ? 1024 : 2048), oe.uFloorR.value = 26, oe.uFlake.value = r.night > .4 ? .35 : .8, a.environment = nn.texture, a.environmentIntensity = r.env ?? 1;
-	let R = r.wet ? st(i, a, M, m) : null;
-	R && (P.road.u.uMirror.value = R.rt.texture, P.road.u.uMirrorM.value = R.M, P.road.u.uMirrorOn.value = 1);
-	let on = null;
-	r.sun && (on = ct(i, a, r.sun.dir, [
-		P.sky,
-		P.walls.g,
-		P.road.m,
-		...I,
+	N.uFog.value.w = r.skyMax ?? 60, ce.uSharp.value = sn.texture, ce.uSharpOn.value = 2, ce.uSharpAt.value.set(0, 1, 1.1, m ? 1024 : 2048), ce.uFloorR.value = 26, ce.uFlake.value = r.night > .4 ? .35 : .8, a.environment = on.texture, a.environmentIntensity = r.env ?? 1;
+	let z = r.wet ? dt(i, a, N, m) : null;
+	z && (F.road.u.uMirror.value = z.rt.texture, F.road.u.uMirrorM.value = z.M, F.road.u.uMirrorOn.value = 1);
+	let cn = null;
+	r.sun && (cn = en(i, a, r.sun.dir, [
+		F.sky,
+		F.walls.g,
+		F.road.m,
+		...L,
 		e.shadow,
 		e.floor,
-		...L ? [L.group] : []
-	]), P.road.u.uShade.value = on.rt.depthTexture, P.road.u.uShadeM.value.copy(on.m));
-	let z = null;
-	r.strip && (z = lt(i, a, {
-		sky: P.sky,
-		walls: P.walls
-	}, M, S, r.strip.high, F), p.uStrip.value = z.texture, p.uStripBox.value.set(S.L, r.strip.high, -r.strip.left, r.strip.right), p.uLampRow.value.set(...r.lampRow ?? [
+		...R ? [R.group] : []
+	]), F.road.u.uShade.value = cn.rt.depthTexture, F.road.u.uShadeM.value.copy(cn.m));
+	let B = null;
+	r.strip && (B = tn(i, a, {
+		sky: F.sky,
+		walls: F.walls
+	}, N, S, r.strip.high, I, r.strip.far), p.uStrip.value = B.texture, p.uStripBox.value.set(S.L, r.strip.high, -r.strip.left, r.strip.right), p.uLampRow.value.set(...r.lampRow ?? [
 		8,
 		32,
 		0,
@@ -2043,12 +3553,12 @@ async function q(e, t, { onProgress: n = () => {} } = {}) {
 		0,
 		0,
 		0
-	]), p.uPass.value = 1), L && (L.group.visible = !0), e.want.speed = r.speeds[2], e.want.lamps = r.head ?? 0, e.now.speed < 1 && (e.now.speed = r.speeds[1] * .6);
-	let sn = 0, B = 1, V = 40 + S.L * 3, H = 0, cn = 0, U = "follow", un = !0, W = 0, G = 0, er = 0, K = !1, tr = !1, q = 0, sr = 0, cr = 0, lr = -1, ur = null, dr = null, ei = 0, ti = !1, J = new b(), ni = new b(), Y = nr(r), X = Y.s, ri = r.mine, Z = null, ii = !1, ai = 0, oi = !1, si = 0, ci = "", li = -9, ui = 0, di = !1, ea = 0, ta = 0, na = (e) => {
-		ci = e, li = H;
-	}, ra = (e, t) => {
-		q !== e && (ai = H), q = e, ii = !!t, oi = !1;
-	}, ia = {
+	]), p.uPass.value = 1), R && (R.group.visible = !0), e.want.speed = r.speeds[2], e.want.lamps = r.head ?? 0, e.now.speed < 1 && (e.now.speed = r.speeds[1] * .6);
+	let un = 0, V = 1, H = 40 + S.L * 3, U = 0, dn = 0, W = "follow", er = !0, nr = 0, rr = 0, G = 0, K = !1, ar = !1, q = 0, or = 0, ei = 0, ti = -1, ni = null, ri = null, ii = 0, ai = !1, J = new b(), oi = new b(), Y = sr(r), X = Y.s, si = r.mine, Z = null, ci = !1, li = 0, ui = !1, di = 0, ea = "", ta = -9, na = 0, ra = !1, ia = 0, aa = 0, oa = (e) => {
+		ea = e, ta = U;
+	}, sa = (e, t) => {
+		q !== e && (li = U), q = e, ci = !!t, ui = !1;
+	}, ca = {
 		follow: r.follow,
 		far: {
 			at: [
@@ -2144,7 +3654,7 @@ async function q(e, t, { onProgress: n = () => {} } = {}) {
 			],
 			fov: 48
 		}
-	}, aa = [
+	}, la = [
 		(e) => ({
 			at: [
 				5.4 - e * 1.2,
@@ -2223,117 +3733,122 @@ async function q(e, t, { onProgress: n = () => {} } = {}) {
 			],
 			fov: 34
 		})
-	], oa = 4.2, sa = (e) => (Math.sin(e / r.bendAt) + .55 * Math.sin(e / r.bendAt * 2.3 + 1.7)) * .62 * r.bend, ca = (e) => Math.sin(e / (r.bendAt * 1.6) + .8) * r.hill, la = (t) => {
-		let n = ia[tr && !K ? "look" : U], r = t;
-		if (U === "film" && !tr) {
-			let e = Math.floor(H / oa);
-			n = aa[e % aa.length](H / oa - e), e !== lr && (lr = e, r = !0);
+	], ua = 4.2, { curve: da, fill: eo } = ie(r, t, S.L * 3);
+	eo(N.uWay.value, H);
+	let to = (t) => {
+		let n = ca[ar && !K ? "look" : W], r = t;
+		if (W === "film" && !ar) {
+			let e = Math.floor(U / ua);
+			n = la[e % la.length](U / ua - e), e !== ti && (ti = e, r = !0);
 		}
-		let i = Math.max(1, 1.02 / o.aspect), a = n.fix ? 1 : U === "side" ? i * .92 : 1 + (i - 1) * .52;
-		if (J.set(...n.at).sub(ni.set(...n.to)).multiplyScalar(a).add(ni), n.fix) J.y += Math.sin(H * 31) * .0011 * Math.min(1, e.now.speed / 12) + ei * (Math.random() - .5) * .02;
+		let i = Math.max(1, 1.02 / o.aspect), a = n.fix ? 1 : W === "side" ? i * .92 : 1 + (i - 1) * .52;
+		if (J.set(...n.at).sub(oi.set(...n.to)).multiplyScalar(a).add(oi), n.fix) J.y += Math.sin(U * 31) * .0011 * Math.min(1, e.now.speed / 12) + ii * (Math.random() - .5) * .02;
 		else {
-			if ((U === "follow" || U === "far") && !tr) {
-				J.z += -cn * 900;
-				let e = Math.cos(sr), t = Math.sin(sr), n = J.x, r = J.z;
-				J.x = n * e - r * t, J.z = n * t + r * e, J.z += cr, J.x -= ar(X.own ? oo : 0, 0, 40) * .018;
+			if ((W === "follow" || W === "far") && !ar) {
+				J.z += ur(-dn * 900, -1.7, 1.7);
+				let e = Math.cos(or), t = Math.sin(or), n = J.x, r = J.z;
+				J.x = n * e - r * t, J.z = n * t + r * e, J.z += ei, J.x -= ur(X.own ? uo : 0, 0, 40) * .018;
 			}
-			J.y += Math.sin(H * .7) * .012;
+			J.y += Math.sin(U * .7) * .012;
 		}
-		let c = Math.min(88, n.fov * (1 + (i - 1) * (n.fix ? .42 : .3)) + (X.own && !n.fix ? ar((e.now.speed - 12) * .22, 0, 6) : 0));
-		if (r || n.fix || U === "film") o.position.copy(J), s.target.copy(ni), o.fov = c;
+		let c = Math.min(88, n.fov * (1 + (i - 1) * (n.fix ? .42 : .3)) + (X.own && !n.fix ? ur((e.now.speed - 12) * .22, 0, 6) : 0));
+		if (r || n.fix || W === "film") o.position.copy(J), s.target.copy(oi), o.fov = c;
 		else {
-			let e = 1 - Math.exp(-(X.own ? 6.5 : 2.6) * er);
-			o.position.lerp(J, e), s.target.lerp(ni, e), o.fov += (c - o.fov) * e;
+			let e = 1 - Math.exp(-(X.own ? 6.5 : 2.6) * G);
+			o.position.lerp(J, e), s.target.lerp(oi, e), o.fov += (c - o.fov) * e;
 		}
 		o.updateProjectionMatrix();
-	}, ua = () => {
-		di = !0, !K && U !== "bonnet" && (un = !1);
-	}, da = () => {
-		di = !1, ui = H;
+	}, no = () => {
+		ra = !0, !K && W !== "bonnet" && (er = !1);
+	}, ro = () => {
+		ra = !1, na = U;
 	};
-	s.addEventListener("start", ua), s.addEventListener("end", da), Object.assign(s, {
+	s.addEventListener("start", no), s.addEventListener("end", ro), Object.assign(s, {
 		minDistance: .2,
 		maxDistance: 24,
 		maxPolarAngle: 1.62,
 		minPolarAngle: .05
-	}), c.jump("outside"), la(!0), s.update();
+	}), c.jump("outside"), to(!0), s.update();
 	let Q = {
 		worst: 0,
 		good: 0,
 		level: 0
-	}, eo = ut(i, a, M, P, m);
-	p.uBack.value = eo.rt.texture, p.uBackM.value.copy(eo.M);
-	let to = 0, $ = null, no = en(M, r);
-	a.add(no), I.push(no);
-	let ro = I.filter((e) => e.renderOrder === 7), io = 0, ao = 900, oo = 0, so = 0, co = null, lo = 0, uo = {
+	}, io = nn(i, a, N, F, m);
+	p.uBack.value = io.rt.texture, p.uBackM.value.copy(io.M);
+	let ao = 0, $ = null, oo = an(N, r);
+	a.add(oo), L.push(oo);
+	let so = L.filter((e) => e.renderOrder === 7), co = 0, lo = 900, uo = 0, es = 0, ts = null, ns = 0, rs = {
 		place: r,
 		name: t,
 		get gear() {
-			return io + 1;
+			return co + 1;
 		},
 		get rpm() {
-			return ao;
+			return lo;
 		},
 		get sound() {
-			return !!co?.on;
+			return !!ts?.on;
 		},
 		async listen(e) {
-			return e && (co ??= dn(t, r.sound ?? {}, h)), await co?.set(e), !!co?.on;
+			return e && (ts ??= ir(t, r.sound ?? {}, h)), await ts?.set(e), !!ts?.on;
 		},
 		get speed() {
 			return e.now.speed * 3.6;
 		},
 		get view() {
-			return U;
+			return W;
 		},
 		get level() {
 			return Q.level;
 		},
 		get go() {
-			return V;
+			return H;
+		},
+		set go(e) {
+			H = e;
 		},
 		async look(t) {
-			if (lr = -1, t === "driver" || t === "rear") {
-				await Promise.all([e.fetchKit("cabin"), e.fetchKit("bay")]), K = !0, U = t, c.jump(t);
+			if (ti = -1, t === "driver" || t === "rear") {
+				await Promise.all([e.fetchKit("cabin"), e.fetchKit("bay")]), K = !0, W = t, c.jump(t);
 				return;
 			}
 			let n = K;
-			K = !1, U = t, un = !0, n && (c.jump("outside"), Object.assign(s, {
+			K = !1, W = t, er = !0, n && (c.jump("outside"), Object.assign(s, {
 				minDistance: .2,
 				maxDistance: 24,
 				maxPolarAngle: 1.62,
 				minPolarAngle: .05,
 				rotateSpeed: .7,
 				enabled: !0
-			})), o.near = t === "bonnet" || t === "wheel" ? .05 : .1, la(!0);
+			})), o.near = t === "bonnet" || t === "wheel" ? .05 : .1, to(!0);
 		},
 		pace(t) {
-			X.own && (X.own = !1, Y.give(), e.want.speed = ar(e.now.speed, r.speeds[1], r.speeds.at(-1)));
+			X.own && (X.own = !1, Y.give(), e.want.speed = ur(e.now.speed, r.speeds[1], r.speeds.at(-1)));
 			let n = r.speeds.reduce((t, n, i) => Math.abs(n - e.want.speed) < Math.abs(r.speeds[t] - e.want.speed) ? i : t, 0);
-			return e.want.speed = r.speeds[ar(n + t, 0, r.speeds.length - 1)], [e.want.speed > r.speeds[0], e.want.speed < r.speeds.at(-1)];
+			return e.want.speed = r.speeds[ur(n + t, 0, r.speeds.length - 1)], [e.want.speed > r.speeds[0], e.want.speed < r.speeds.at(-1)];
 		},
 		get own() {
 			return X.own;
 		},
 		get others() {
-			return L?.all;
+			return R?.all;
 		},
 		get state() {
 			return {
 				...X,
 				blink: q,
-				back: tr,
-				says: H - li < 1.6 ? ci : "",
+				back: ar,
+				says: U - ta < 1.6 ? ea : "",
 				limit: r.limit,
-				ran: ea,
-				best: ta * 3.6,
-				passed: L?.passed ?? 0,
-				oncoming: !!ri[X.lane]?.oncoming,
+				ran: ia,
+				best: aa * 3.6,
+				passed: R?.passed ?? 0,
+				oncoming: !!si[X.lane]?.oncoming,
 				waiting: !!Z,
-				lanes: ri.length,
+				lanes: si.length,
 				lamps: e.want.lamps,
-				high: ti,
-				gap: ur?.gap,
+				high: ai,
+				gap: ni?.gap,
 				lit: e.signal,
 				reverse: e.now.speed < -.05
 			};
@@ -2345,32 +3860,32 @@ async function q(e, t, { onProgress: n = () => {} } = {}) {
 			} else X.easy && (t === "left" || t === "right") ? n && this.change(t === "left" ? -1 : 1) : (Y.inp[t] = n, n && Y.take(e.now.speed));
 		},
 		mode(e) {
-			Z = null, ii && ra(0), Y.mode(e);
+			Z = null, ci && sa(0), Y.mode(e);
 		},
 		change(t) {
 			Y.take(e.now.speed);
 			let n = X.lane + t;
-			return ri[n] ? e.now.speed < 1.5 ? (na("slow"), !1) : (Z = {
+			return si[n] ? e.now.speed < 1.5 ? (oa("slow"), !1) : (Z = {
 				d: t,
 				to: n,
-				since: H
-			}, ra(t, !0), !0) : (na("edge"), !1);
+				since: U
+			}, sa(t, !0), !0) : (oa("edge"), !1);
 		},
 		flash() {
-			si = .85, L?.hear(X.y);
+			di = .85, R?.hear(X.y);
 		},
 		lookBack(e) {
-			tr !== e && (tr = e, K ? (s.target.copy(o.position).add(J.set(e ? -.05 : .049, -.004, e ? -.012 : 0)), e || c.jump(U)) : (un = !0, la(!0)));
+			ar !== e && (ar = e, K ? (s.target.copy(o.position).add(J.set(e ? -.05 : .049, -.004, e ? -.012 : 0)), e || c.jump(W)) : (er = !0, to(!0)));
 		},
 		signal(e) {
-			return ra(q === e ? 0 : e), q;
+			return sa(q === e ? 0 : e), q;
 		},
 		lights() {
-			let t = ti ? 0 : e.want.lamps > .1 ? 2 : 1;
-			return ti = t === 2, e.want.lamps = +!!t, t;
+			let t = ai ? 0 : e.want.lamps > .1 ? 2 : 1;
+			return ai = t === 2, e.want.lamps = +!!t, t;
 		},
 		horn(e) {
-			e && !dr ? (dr = ln(h, {
+			e && !ri ? (ri = tr(h, {
 				room: {
 					city: .22,
 					hills: .34,
@@ -2378,106 +3893,107 @@ async function q(e, t, { onProgress: n = () => {} } = {}) {
 					dubai: .08
 				}[t] ?? .1,
 				inside: c.inside
-			}), L?.hear(X.y)) : !e && dr && (dr(), dr = null);
+			}), R?.hear(X.y)) : !e && ri && (ri(), ri = null);
 		},
 		step(t, n) {
 			let i = e.now.speed;
-			if (H += t, si = Math.max(0, si - t), s.touches.ONE = X.easy && !K ? null : 0, ea += X.own ? Math.abs(i) * t : 0, X.own && (ta = Math.max(ta, i)), Z) {
-				let e = L?.clear(ri[Z.to], i) ?? "";
-				e ? H - Z.since > 6 ? (Z = null, ii && ra(0)) : na(e) : (X.lane = Z.to, Z = null);
-			} else ii && Math.abs(X.y - ri[X.lane].y) < .22 && Math.abs(X.vy) < .3 && ra(0);
-			if (X.easy && X.own && !Z && ri[X.lane].oncoming && Math.abs(X.y - ri[X.lane].y) < 1.2 && ur?.speed < 0 && ur.gap < 75) {
-				let e = X.lane && !ri[X.lane - 1].oncoming ? -1 : 1;
-				ri[X.lane + e] && (Z = {
+			if (U += t, di = Math.max(0, di - t), s.touches.ONE = X.easy && !K ? null : 0, ia += X.own ? Math.abs(i) * t : 0, X.own && (aa = Math.max(aa, i)), Z) {
+				let e = R?.clear(si[Z.to], i) ?? "";
+				e ? U - Z.since > (si[Z.to].oncoming ? 15 : 6) ? (Z = null, ci && sa(0)) : oa(e) : (X.lane = Z.to, Z = null);
+			} else ci && Math.abs(X.y - si[X.lane].y) < .22 && Math.abs(X.vy) < .3 && sa(0);
+			if (X.easy && X.own && !Z && si[X.lane].oncoming && Math.abs(X.y - si[X.lane].y) < 2.4 && ni?.speed < 0 && ni.gap < Math.max(30, (i - ni.speed) * 3.3)) {
+				let e = X.lane && !si[X.lane - 1].oncoming ? -1 : 1;
+				si[X.lane + e] && (Z = {
 					d: e,
 					to: X.lane + e,
-					since: H
-				}, ra(e, !0), na("back"));
+					since: U
+				}, sa(e, !0), oa("back"));
 			}
-			X.easy || q !== 1 && q !== -1 || (X.steer * q > .1 ? oi = !0 : oi && X.steer * q < .03 && ra(0)), !un && !di && !K && X.own && i > 2 && H - ui > 2.4 && (un = !0);
-			let f = Y.step(t, i, ur);
+			X.easy || q !== 1 && q !== -1 || (X.steer * q > .1 ? ui = !0 : ui && X.steer * q < .03 && sa(0)), !er && !ra && !K && X.own && i > 2 && U - na > 2.4 && (er = !0);
+			let f = Y.step(t, i, ni);
 			f !== null && (i = f, e.now.speed = e.want.speed = i);
 			{
-				let e = t ? (i - oo) / t : 0;
-				oo = i, so = ir(so, X.own ? ar(Y.inp.gas * .95 + .05, 0, 1) : ar(e / 2 + i * .008, 0, 1), 5, t), lo -= t;
-				let n = Math.abs(i) * rr[io], r = X.own ? Y.inp.gas : 0;
-				lo < 0 && (io < 5 && n > (r > .5 ? 4900 : e > .4 ? 2500 : 1900) ? (io++, lo = .55) : io > 0 && n < (r > .5 ? 2700 : 1180) && Math.abs(i) * rr[io - 1] < 5200 && (io--, lo = .35)), ao = ir(ao, Math.min(6200, Math.max(850 + so * (Math.abs(i) < 1 ? 1500 : 300), Math.abs(i) * rr[io])), lo > .3 ? 11 : 7, t), ei = X.edge, co?.step(t, {
-					rpm: ao,
-					load: lo > .3 ? so * .3 : so,
+				let e = t ? (i - uo) / t : 0;
+				uo = i, es = lr(es, X.own ? ur(Y.inp.gas * .95 + .05, 0, 1) : ur(e / 2 + i * .008, 0, 1), 5, t), ns -= t;
+				let n = Math.abs(i) * cr[co], r = X.own ? Y.inp.gas : 0;
+				ns < 0 && (co < 5 && n > (r > .5 ? 4900 : e > .4 ? 2500 : 1900) ? (co++, ns = .55) : co > 0 && n < (r > .5 ? 2700 : 1180) && Math.abs(i) * cr[co - 1] < 5200 && (co--, ns = .35)), lo = lr(lo, Math.min(6200, Math.max(850 + es * (Math.abs(i) < 1 ? 1500 : 300), Math.abs(i) * cr[co])), ns > .3 ? 11 : 7, t), ii = X.edge, ts?.step(t, {
+					rpm: lo,
+					load: ns > .3 ? es * .3 : es,
 					speed: Math.abs(i),
 					inside: c.inside,
 					squeal: X.squeal,
 					edge: X.edge,
 					blink: q,
 					reverse: i < -.05
-				}), l.rotation.z = ir(l.rotation.z, ar(e, -8, 4) * .0034, X.own ? 5 : 3, t);
+				}), l.rotation.z = lr(l.rotation.z, ur(e, -8, 4) * .0034, X.own ? 5 : 3, t);
 			}
-			V += i * t, cn = ir(cn, sa(V), 2, t), M.uGo.value = V % (S.L * 3), M.uTime.value = H % 3600, M.uRun.value = V % 2e4, sn += 2 * cn * i * t * (r.ridge?.turn ?? 0), M.uTurned.value = sn, B = ir(B, ie(V), 9, t), a.environmentIntensity = (r.env ?? 1) * (1 + (r.pulse ?? .5) * (B - 1)), M.uSpeed.value = i, M.uBend.value.set(cn, ca(V)), p.uGoS.value = V % S.L, V < S.L && (V += S.L * 3);
+			H += i * t, dn = lr(dn, da(H), 6, t), N.uGo.value = H % (S.L * 3), N.uTime.value = U % 3600, N.uRun.value = H % 2e4, un += 2 * dn * i * t * (r.ridge?.turn ?? 0), N.uTurned.value = un, V = lr(V, A(H), 9, t), a.environmentIntensity = (r.env ?? 1) * (1 + (r.pulse ?? .5) * (V - 1)), N.uSpeed.value = i, eo(N.uWay.value, H), p.uGoS.value = H % S.L, H < S.L && (H += S.L * 3);
 			let h = X.yaw + X.slip;
-			M.uMove.value.set(X.y, Math.cos(h), -Math.sin(h)), M.uSkyTurn.value = (r.skyTurn ?? 0) + h, a.environmentRotation.y = h, oe.uSharpAt.value.x = h, z && p.uStripBox.value.set(S.L, r.strip.high, -Math.max(1.6, r.strip.left - X.y), Math.max(1.6, r.strip.right + X.y)), sr = ir(sr, ar(X.yaw * .55 + X.slip * .8 + X.side * .012, -.4, .4), 3.2, t), cr = ir(cr, X.own ? -X.steer * .25 : 0, 3, t), P.walls.move(V % (S.L * 3), o), ur = L?.step(t, i, {
+			N.uMove.value.set(X.y, Math.cos(h), -Math.sin(h)), N.uSkyTurn.value = (r.skyTurn ?? 0) + h, a.environmentRotation.y = h, ce.uSharpAt.value.x = h, B && p.uStripBox.value.set(S.L, r.strip.high, -Math.max(1.6, r.strip.left - X.y), Math.max(1.6, r.strip.right + X.y)), or = lr(or, ur(X.yaw * .55 + X.slip * .8 + X.side * .012, -.4, .4), 3.2, t), ei = lr(ei, X.own ? -X.steer * .25 : 0, 3, t), F.walls.move(H % (S.L * 3), o), ni = R?.step(t, i, {
 				me: X.y,
 				manual: X.own,
 				side: !K && Math.abs(o.position.z) > 2.2 ? o.position : null
-			}) ?? null, no.material.uniforms.uOn.value = c.inside ? 0 : e.now.lamps;
-			let g = X.brake || !X.own && e.want.speed < i - 1.2 ? 1 : 0, _ = q && (H - ai) * 1.45 % 1 < .5, v = si > 0 && si * 5 % 1 > .4;
+			}) ?? null, oo.material.uniforms.uOn.value = c.inside ? 0 : e.now.lamps;
+			let g = X.brake || !X.own && e.want.speed < i - 1.2 ? 1 : 0, _ = q && (U - li) * 1.45 % 1 < .5, v = di > 0 && di * 5 % 1 > .4;
 			e.signal = {
 				stop: g,
 				left: _ && q !== 1 ? 1 : 0,
 				right: _ && q !== -1 ? 1 : 0,
 				back: +(i < -.05)
-			}, no.material.uniforms.uTurn.value.set(e.signal.left, e.signal.right, e.signal.back), no.material.uniforms.uBrake.value = P.road.u.uBrake.value = 1 + g * 1.9, P.road.u.uHead.value = Math.max(e.now.lamps, +!!v) * (r.headPower ?? 1) * (ti || v ? 1.9 : 1), no.dress(e.modern), v && (no.material.uniforms.uOn.value = 1.6), P.road.u.uTail.value = Math.max(e.now.lamps, g * .8) * (r.tail ?? 1);
-			let y = Math.atan(5.302 * cn) * 1.6 + X.front + Math.sin(H * .9) * .0016 * Math.min(1, i / 6);
+			}, oo.material.uniforms.uTurn.value.set(e.signal.left, e.signal.right, e.signal.back), oo.material.uniforms.uBrake.value = F.road.u.uBrake.value = 1 + g * 1.9, F.road.u.uHead.value = Math.max(e.now.lamps, +!!v) * (r.headPower ?? 1) * (ai || v ? 1.9 : 1), oo.dress(e.modern), v && (oo.material.uniforms.uOn.value = 1.6), F.road.u.uTail.value = Math.max(e.now.lamps, g * .8) * (r.tail ?? 1);
+			let y = Math.atan(5.302 * dn) * 1.6 + X.front + Math.sin(U * .9) * .0016 * Math.min(1, i / 6);
 			for (let e of ["FR", "FL"]) u[e][0].rotation.y = -y;
 			if (d.Steer) {
 				let t = d.Steer;
 				t.now = y * 13, e.turn("Steer");
 			}
-			if (W = ir(W, cn * i * i * .1, 2, t), l.rotation.x = -W - ar(X.side, -6, 6) * .0052 + X.edge * (Math.random() - .5) * .006 + Math.sin(H * 5.1) * 7e-4 * Math.min(1, i / 8), l.rotation.z += Math.sin(H * 3.7) * 8e-5 * Math.min(1, i / 8), d.Wiper1 && r.rain) {
-				G = (G + t * .62) % 1;
-				let n = .5 - .5 * Math.cos(G * 2 * Math.PI);
+			if (nr = lr(nr, dn * i * i * .1, 2, t), l.rotation.x = -nr - ur(X.side, -6, 6) * .0052 + X.edge * (Math.random() - .5) * .006 + Math.sin(U * 5.1) * 7e-4 * Math.min(1, i / 8), l.rotation.z += Math.sin(U * 3.7) * 8e-5 * Math.min(1, i / 8), d.Wiper1 && r.rain) {
+				rr = (rr + t * .62) % 1;
+				let n = .5 - .5 * Math.cos(rr * 2 * Math.PI);
 				d.Wiper1.now = n * 1.45, d.Wiper2.now = n * 1.35, e.turn("Wiper1"), e.turn("Wiper2");
 			}
 			if (c.inside && r.rain && !$ && d.Wiper1) {
 				let e;
 				l.traverse((t) => {
 					t.isMesh && /Windscreen_Clear/.test(t.name || t.parent.name) && (e = t);
-				}), e && ($ = dt(M, e, d), R && ($.material.uniforms.uWorld.value = R.rt.texture), e.add($), I.push($));
+				}), e && ($ = rn(N, e, d), z && ($.material.uniforms.uWorld.value = z.rt.texture), e.add($), L.push($));
 			}
-			$ && ($.visible = c.inside, $.material.uniforms.uWipe.value = G), er = t, !K && un && !c.busy && la(!1);
-			for (let e of I) e.material.uniforms.uInside && (e.material.uniforms.uInside.value = +!!c.inside);
+			$ && ($.visible = c.inside, $.material.uniforms.uWipe.value = rr), G = t, !K && er && !c.busy && to(!1);
+			for (let e of L) e.material.uniforms.uInside && (e.material.uniforms.uInside.value = +!!c.inside);
 			let b = e.kit();
 			if (b && r.sweep) {
-				let [e, t] = r.sweep, n = ((t - V) % e + e) % e, i = n > e / 2 ? n - e : n;
+				let [e, t] = r.sweep, n = ((t - H) % e + e) % e, i = n > e / 2 ? n - e : n;
 				b.U.uSweep.value.set(i + .2, .42, r.lampAt ?? 0, .55), b.U.uSweepColor.value.setRGB(1, .7, .42);
 			}
-			let x = K && to++ % (m ? 3 : 2) == 0;
-			R && !x && R.render(o), p.uBackOn.value = +!!K, x && eo.render($ ? [...ro, $] : ro, P.road.u);
+			let x = K && ao++ % (m ? 3 : 2) == 0;
+			z && !x && z.render(o), p.uBackOn.value = +!!K, x && io.render($ ? [...so, $] : so, F.road.u);
 			let C = document.hidden ? 0 : t * 1e3;
 			if (C > 21 ? (Q.worst += C, Q.good = 0) : (Q.good += C, Q.good > 1200 && (Q.worst = 0)), Q.worst > 1100 && Q.level < 4) {
 				if (Q.level++, Q.worst = 0, Q.level === 1) for (let t of e.outer) t.layers.disable(2);
-				else e.share *= .84, R && (R.scale *= .85);
+				else e.share *= .84, z && (z.scale *= .85);
 			}
 		},
 		stop() {
-			co?.close(), dr?.(), dr = null, e.signal = null, p.uStripBox.value.z = -5, s.removeEventListener("start", ua), s.removeEventListener("end", da), s.touches.ONE = 0;
+			ts?.close(), ri?.(), ri = null, e.signal = null, p.uStripBox.value.z = -5, s.removeEventListener("start", no), s.removeEventListener("end", ro), s.touches.ONE = 0;
 			for (let e of [
-				P.sky,
-				P.walls.g,
-				P.road.m,
-				...I
+				F.sky,
+				F.walls.g,
+				F.road.m,
+				...L
 			]) a.remove(e), e.traverse?.((e) => {
 				e.material?.dispose?.();
 			}), e.geometry?.dispose();
-			C.scene.traverse((e) => e.geometry?.dispose()), L && (a.remove(L.group), L.close());
+			C.scene.traverse((e) => e.geometry?.dispose()), R && (a.remove(R.group), R.close());
 			for (let e of [
-				T,
 				ee,
+				te,
+				E,
 				D,
 				O,
-				k,
-				...j.map((e) => e[2])
+				j,
+				...oe.map((e) => e[2])
 			]) e?.dispose();
-			if (R?.close(), z?.dispose(), on?.rt.dispose(), nn.dispose(), rn.dispose(), p.uPass.value = 0, p.uBackOn.value = 0, p.uBack.value = null, eo.close(), $?.removeFromParent(), p.uStrip.value = null, Q.level) {
+			if (z?.close(), B?.dispose(), cn?.rt.dispose(), on.dispose(), sn.dispose(), p.uPass.value = 0, p.uBackOn.value = 0, p.uBack.value = null, io.close(), $?.removeFromParent(), p.uStrip.value = null, Q.level) {
 				for (let t of e.outer) t.layers.enable(2);
 				e.share = 1;
 			}
@@ -2489,9 +4005,9 @@ async function q(e, t, { onProgress: n = () => {} } = {}) {
 			]) d[t] && (d[t].now = 0, e.turn(t));
 			l.rotation.set(0, 0, 0);
 			let t = e.kit();
-			t && (t.U.uSweep.value.w = 0), a.environment = tn.env, a.environmentIntensity = 1, a.background = tn.bg, i.toneMappingExposure = tn.exp, a.environmentRotation.y = tn.turn, e.want.speed = 0, e.now.speed = 0, o.far = tn.far, o.near = tn.near, e.floor.visible = !0, c.jump("outside"), e.floor.visible = !e.site.room.visible, e.homeAgain();
+			t && (t.U.uSweep.value.w = 0), a.environment = at.env, a.environmentIntensity = 1, a.background = at.bg, i.toneMappingExposure = at.exp, a.environmentRotation.y = at.turn, e.want.speed = 0, e.now.speed = 0, o.far = at.far, o.near = at.near, e.floor.visible = !0, c.jump("outside"), e.floor.visible = !e.site.room.visible, e.homeAgain();
 		}
 	};
-	return await i.compileAsync(a, o).catch(() => {}), uo;
+	return await i.compileAsync(a, o).catch(() => {}), rs;
 }
-export { se as PLACES, q as start };
+export { le as PLACES, ei as start };

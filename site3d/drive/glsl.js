@@ -1,9 +1,11 @@
 // Small shader pieces every part of the outside world shares.
-export const MOVE = /* glsl */`
-uniform vec2 uBend; uniform vec3 uMove; varying vec3 vP; varying float vFar;
-float arc(float x) { float a = abs(x), q = min(a, 260.); return q * (2. * a - q); }
+import { WAY } from './way.js'
+export const MOVE = WAY + /* glsl */`
+uniform vec3 uMove; varying vec3 vP; varying float vFar;
 vec3 turned(vec3 p) { return vec3(p.x * uMove.y - p.z * uMove.z, p.y, p.x * uMove.z + p.z * uMove.y); }
-vec3 bent(vec3 p) { p += vec3(0., uBend.y, uBend.x) * arc(p.x); p.z += uMove.x; return turned(p); }   // the road curves away from the car; steering slides and turns the whole world the other way
+vec3 bent(vec3 p) { vec4 w = lineAt(p.x); p = vec3(w.x - sin(w.w) * p.z, p.y + w.z, w.y + cos(w.w) * p.z); p.z += uMove.x; return turned(p); }
+vec3 stand(vec3 p, float rig) { if (rig > 5000.) return bent(p); vec4 w = lineAt(p.x + rig); p = vec3(w.x - rig * cos(w.w) - sin(w.w) * p.z, p.y + w.z, w.y - rig * sin(w.w) + cos(w.w) * p.z); p.z += uMove.x; return turned(p); }   // part of something that does not bend, rig metres before its middle
+// bent: the road winds ahead of the car; steering slides and turns the whole world the other way
 `
 export const AIR = /* glsl */`
 uniform vec3 uFogA, uFogB; uniform vec4 uFog; uniform sampler2D uSky; uniform float uSkyTurn, uSkyPower; varying vec3 vP; varying float vFar;

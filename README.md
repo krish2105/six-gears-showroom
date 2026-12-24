@@ -1,6 +1,6 @@
 # Six gears showroom
 
-A car showroom you can scroll: six colours, a light tunnel, an evening road and a showroom, then the same car in live 3D, with a cabin to sit in, an engine under the bonnet, and four roads to drive. The car was modelled in Blender by scripts. The page is plain JavaScript with three.js.
+A car showroom you can scroll: six colours, a light tunnel, an evening road and a showroom, then the same car in live 3D, with a cabin to sit in, an engine under the bonnet, and thirteen roads to drive. The car was modelled in Blender by scripts. The page is plain JavaScript with three.js.
 
 **Open it: https://six-gears-showroom.vercel.app**
 
@@ -8,7 +8,9 @@ A car showroom you can scroll: six colours, a light tunnel, an evening road and 
 
 ![Twelve moments from the reel](docs/reel.jpg)
 
-![The cabin, the engine bay and the four roads, as they look in the browser](docs/live.jpg)
+![The cabin, the engine bay and the first four roads, as they look in the browser](docs/live.jpg)
+
+![Nine roads: JLN Marg, Pink City bazaar, Amer Road, Nahargarh, Statue Circle, Marine Drive, Kartavya Path, Ladakh and the Rann of Kutch](docs/roads.jpg)
 
 The 42-second reel, with sound, is in the [latest release](../../releases/latest).
 
@@ -30,13 +32,14 @@ Then open http://localhost:5320. Everything the page needs is in `reel/page/`, s
 - Switch between the 2022 face and the one shown in December 2026.
 - Tap a door to open it. Sit in the driver's seat or the back seat, and look under the bonnet and in the boot.
 - Stand the car in six places: a race track, a sea road, a morning street, a roof at night, a garage and a studio.
-- Drive four roads yourself: a city in the rain, monsoon hills, a coast at sunset, and Dubai. Steer, accelerate and brake with the keys (`W` `A` `S` `D`, space for the handbrake, `H` for the horn) or with the wheel and pedals on a phone. There are ten cameras, indicators, high beam, other traffic, and a recorded horn.
+- Drive thirteen roads yourself. Jaipur: JLN Marg, the Pink City bazaar, Amer Road past Jal Mahal, the Nahargarh hill road, and Statue Circle at night. India: Marine Drive, Kartavya Path, a Ladakh mountain road, and the Rann of Kutch. Also a city in the rain, monsoon hills, a coast at sunset, and Dubai. The bends of the nine Indian roads come from OpenStreetMap.
+- Change lanes with a tap, a swipe or `A` and `D`: the indicator goes on, the car waits for a gap, and on a two-way road it moves back when somebody comes. Or switch to the wheel and pedals and steer yourself. `W` and `S` are the pedals, space is the handbrake, `H` is the horn. You can change the model year and the colour while driving. There are ten cameras, indicators, high beam, other traffic, and a recorded horn.
 - Compare the Topline with the other versions.
 - On a phone, place the car in your driveway at real size, in any paint (Quick Look on iPhone, Scene Viewer on Android). Where neither opens, such as inside Instagram, the page shows the car over your own camera.
 
 ## How the film scrolls smoothly
 
-The film has 1,260 pictures. Loading them as separate files was too slow, so `reel/film.py` packs them as H.264 in small parts and `reel/page/film.js` unpacks them with the browser's `VideoDecoder`. A small version of the whole film loads first and a sharp one takes over. Every eighth picture stands on its own, so the page can jump anywhere. Browsers without `VideoDecoder` get separate pictures from `reel/page/fs/`.
+The film has 1,260 pictures. Loading them as separate files was too slow, so `reel/film.py` packs them as H.264 in small parts and `reel/page/film.js` unpacks them with the browser's `VideoDecoder`. A small version of the whole film loads first and a sharp one takes over. Every eighth picture stands on its own, so the page can jump anywhere. Browsers without `VideoDecoder` get separate pictures, every fourth one, from `reel/page/fs/`.
 
 In Chrome at phone size on a slowed connection, the live page went from about 4 new pictures a second to about 58.
 
@@ -47,7 +50,7 @@ In Chrome at phone size on a slowed connection, the live page went from about 4 
 - The cabin, the engine bay, the new face and each road load only when they are needed.
 - If pictures start to come late, the page lowers its sharpness a little until they are on time again.
 
-On a MacBook Pro with an M4 Pro, all four roads and all cameras measured 62 to 63 pictures a second, in a 1440 x 860 window drawn at 2489 x 1486 and with the phone version at phone size. `node site3d/pace.mjs 1440 860 city hills coast dubai` measures it again.
+On a MacBook Pro with an M4 Pro, all thirteen roads, seen from behind, from the side and from the driver's seat, measured 62 to 63 pictures a second, in a 1440 x 860 window drawn at 2489 x 1486 and with the phone version at phone size. `node site3d/pace.mjs 1440 860 jln ladakh coast` measures it again for the roads you name.
 
 ## How close is the car?
 
@@ -64,7 +67,7 @@ Photo: [Dairokkan9, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2
 | `reel/` | The four film sets, the laptop shot, the music and the scripts that join them |
 | `reel/page/` | The website, ready to serve |
 | `site3d/` | Takes the car out of Blender for the live 3D view and the phone view |
-| `site3d/world/` | Builds the four roads and works out their light |
+| `site3d/world/` | Builds the thirteen roads and works out their light |
 | `site3d/drive/` | Drives the car along them: road, rain, mirrors, traffic and sound |
 | `compare/` | Real photo beside our model |
 
@@ -104,7 +107,7 @@ DRAFT=1.6 ./go.sh wheel
 cd site3d && ../reel/run.sh ../site3d/export && python3 repair.py && node ao.mjs 512 && node pack.mjs && node ar.mjs && node ar.mjs new && ../reel/run.sh ../site3d/ar_usd
 ```
 
-5. Build the cabin and engine bay for the live view, then the roads (`city`, `hills`, `coast`, `dubai`). The roads need the Poly Haven files named in [CREDITS.md](CREDITS.md) in `renders/polyhaven/`. `site3d/world/trees.py` makes the pictures of the trees first, `site3d/world/heavy.py` with `site3d/pack-traffic.mjs` makes the other traffic, `site3d/places.py` prepares the photographed places, and `site3d/horn.py` cuts the horn. Each file says at the top how to run it:
+5. Build the cabin and engine bay for the live view, then the roads (`city`, `hills`, `coast`, `dubai`, `jln`, `pinkcity`, `amer`, `nahargarh`, `statue`, `marine`, `kartavya`, `ladakh`, `rann`). `sheet_jaipur.py` and `sheet_india.py` paint the pictures the nine Indian roads share, `ring.py` renders the far mountains and skylines, and `site3d/routes.py` works out the bends from map data you download from OpenStreetMap. The roads need the Poly Haven files named in [CREDITS.md](CREDITS.md) in `renders/polyhaven/`. `site3d/world/trees.py` makes the pictures of the trees first, `site3d/world/heavy.py` with `site3d/pack-traffic.mjs` makes the other traffic, `site3d/places.py` prepares the photographed places, and `site3d/horn.py` cuts the horn. Each file says at the top how to run it:
 
 ```bash
 $BLENDER -b --factory-startup -P site3d/detail.py && (cd site3d && node pack-detail.mjs)
@@ -150,7 +153,8 @@ Render one set at a time. Two Blender renders at once can use up the graphics me
 
 - The film and the reel show the 2022 face. The live 3D has both.
 - It has not been tested on real phones yet, only at phone sizes in Chrome and in Safari's engine on a Mac.
-- Driving is a relaxed cruise, not a simulator: you choose the road, the camera and the speed, and the car steers itself.
+- Driving is a relaxed game, not a simulator. In easy lanes the car follows the road and you choose the lane and the speed.
+- The Indian roads are not maps. The bends are real, but buildings and sights stand closer together than in real life, and each road repeats after about 900 metres.
 - The driveway files are made by one small server function, `reel/page/api/ar.mjs`, which puts the chosen paint into a ready car. `npm start` runs it too. The camera view does not know where your ground is, so it guesses that you hold the phone 1.5 metres up.
 - The prices of the December 2026 car were not out when this was made.
 

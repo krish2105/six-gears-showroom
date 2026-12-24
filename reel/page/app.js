@@ -37,10 +37,10 @@ function draw(list, s, f, small) { // list: one picture, or two with how much of
 }
 let rest = 0, lastAt = 0, lastKey = ''                                                          // rest: 1 once scrolling has stopped, then one sharp picture, no blend
 const FROM = { hero: 0, tunnel: 240, road: 720, show: 960 }
-function oldPictures() { // for browsers that cannot unpack video themselves: every second picture, near ones first
-  const name = (i) => { const s = i >= 960 ? 'show' : i >= 720 ? 'road' : i >= 240 ? 'tunnel' : 'hero'; return [s, i - FROM[s]] }, pic = (i) => { const [s, f] = name(i); return img[s + f]?.ok ? img[s + f] : null }, q = []; for (const w of [16, 8, 4, 2]) for (let i = 0; i < 1260; i += w) if (!q.includes(i)) q.push(i)
+function oldPictures() { // for browsers that cannot unpack video themselves: every fourth picture (every second in the opening, which plays by itself), near ones first
+  const name = (i) => { const s = i >= 960 ? 'show' : i >= 720 ? 'road' : i >= 240 ? 'tunnel' : 'hero'; return [s, i - FROM[s]] }, pic = (i) => { const [s, f] = name(i); return img[s + f]?.ok ? img[s + f] : null }, q = []; for (const w of [16, 8, 4]) for (let i = 0; i < 1260; i += w) if (!q.includes(i)) q.push(i)
   const more = () => { if (window.carFirst?.()) return setTimeout(more, 250); const i = q.shift(); if (i === undefined) return; const p = get(...name(i)); p.ok ? more() : (p.addEventListener('load', more), p.addEventListener('error', more)) }
-  return { news: true, start() { for (let k = 0; k < LEN; k += 2) get('hero', k); for (let k = 0; k < 6; k++) more() }, ready: () => !!pic(LEN - 2), want(i, d) { for (let k = 0; k < 16; k += 2) { const j = (i & ~1) + k * (d || 1); if (j >= 0 && j < 1260) get(...name(j)) } }, get(i) { for (let k = 0; k < 40; k++) for (const j of [i - k, i + k]) if (j >= 0 && j < 1260 && pic(j)) return [pic(j), j, 'old']; return null }, exact: () => null, rest() {} }
+  return { news: true, start() { for (let k = 0; k < LEN; k += 2) get('hero', k); for (let k = 0; k < 6; k++) more() }, ready: () => !!pic(LEN - 2), want(i, d) { if (i < LEN) get('hero', i & ~1); for (let k = 0; k < 24; k += 4) { const j = (i & ~3) + k * (d < 0 ? -1 : 1); if (j >= 0 && j < 1260) get(...name(j)) } }, get(i) { for (let k = 0; k < 40; k++) for (const j of [i - k, i + k]) if (j >= 0 && j < 1260 && pic(j)) return [pic(j), j, 'old']; return null }, exact: () => null, rest() {} }
 }
 function picture(s, f, dim = 0, range) {
   const glow = s === 'road' ? S(226, 239, f) ** 1.6 : s === 'show' ? (1 - S(0, 15, f)) ** 1.4 : 0

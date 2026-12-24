@@ -3,7 +3,8 @@ Metres: x along the road (0 .. L), y to the left, z up."""
 import bpy, numpy as np, math, json, os
 T4 = 8                                                                                         # a repeating surface runs 4 tiles one way, then mirrored back: no seams
 class Chunk:
-    def __init__(s, atlas, L): s.A = atlas; s.L = L; s.V, s.UV, s.C, s.F, s.n, s.M = [], [], [], [], 0, []
+    def __init__(s, atlas, L): s.A = atlas; s.L = L; s.V, s.UV, s.C, s.F, s.n, s.M = [], [], [], [], 0, []; s.base = 0
+    def only(s, stretch=None, lake=False, rigid=False): s.base = 0 if stretch is None else 10 * (stretch + 1) + (100 if lake else 0) + (1000 if rigid else 0)   # what follows stands in one of the three stretches (0, 1, 2) only; lake: also seen upside down in the water; rigid: does not bend with the road but stands as one piece at the module's ANCHOR
     def quad(s, p, eu, ev, tex, tint=(1, 1, 1), step=1., at=(0, 0), kind=0, fit=True):
         """p corner, eu and ev the two edges (vectors, metres). tex: name on the sheet. Repeating surfaces keep their real size, pictures are stretched to the face."""
         p, eu, ev = (np.asarray(q, float) for q in (p, eu, ev)); lu, lv = np.linalg.norm(eu), np.linalg.norm(ev)
@@ -17,7 +18,7 @@ class Chunk:
         if size:
             tu, tv = np.floor(((a0 + a1) / 2 + at[0]) / size), np.floor(((b0 + b1) / 2 + at[1]) / size); f = lambda a, t, o: (lambda k: np.where(t % 2 == 0, k, 1 - k))(np.clip((a + o) / size - t, 0, 1)); uv = np.stack([np.stack([f(a, tu, at[0]), f(b, tv, at[1])], -1) for a, b in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))], 1)
         else: uv = np.stack([np.stack([a / lu, b / lv], -1) for a, b in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))], 1)
-        e = .004; uv = uv * (1 - 2 * e) + e; uv = np.stack([x0 + uv[..., 0] * (x1 - x0), y1 - uv[..., 1] * (y1 - y0)], -1); k = len(P); s.V.append(P.reshape(-1, 3)); s.UV.append(uv.reshape(-1, 2)); s.C.append(np.tile(np.asarray(tint, float), (k * 4, 1))); s.F.append(np.arange(k * 4).reshape(-1, 4) + s.n); s.M.append(np.full(k, kind)); s.n += k * 4
+        e = .004; uv = uv * (1 - 2 * e) + e; uv = np.stack([x0 + uv[..., 0] * (x1 - x0), y1 - uv[..., 1] * (y1 - y0)], -1); k = len(P); s.V.append(P.reshape(-1, 3)); s.UV.append(uv.reshape(-1, 2)); s.C.append(np.tile(np.asarray(tint, float), (k * 4, 1))); s.F.append(np.arange(k * 4).reshape(-1, 4) + s.n); s.M.append(np.full(k, kind + s.base)); s.n += k * 4
     def box(s, lo, hi, tex, tint=(1, 1, 1), step=1., skip='', faces={}, kind=0):
         """An upright box. skip: sides to leave out, of x X y Y z Z (small = low side). faces: another picture for a side."""
         (a, b, c), (d, e, f) = lo, hi; at = (a, c)
@@ -28,7 +29,7 @@ class Chunk:
         ring = lambda k: (a + d * l * k) + (r + (r2 - r) * k) * (np.cos(ang)[:, None] * u + np.sin(ang)[:, None] * w)
         for i in range(m):
             R, Q = ring(i / m), ring((i + 1) / m)
-            for j in range(n): P = np.array([R[j], R[j + 1], Q[j + 1], Q[j]]); s.V.append(P); s.UV.append(np.array([[x0 + (x1 - x0) * (.1 + .8 * q), y0 + (y1 - y0) * (.1 + .8 * v)] for q, v in ((j / n, i / m), ((j + 1) / n, i / m), ((j + 1) / n, (i + 1) / m), (j / n, (i + 1) / m))])); s.C.append(np.tile(np.asarray(tint, float), (4, 1))); s.F.append(np.arange(4)[None] + s.n); s.M.append(np.zeros(1, int)); s.n += 4
+            for j in range(n): P = np.array([R[j], R[j + 1], Q[j + 1], Q[j]]); s.V.append(P); s.UV.append(np.array([[x0 + (x1 - x0) * (.1 + .8 * q), y0 + (y1 - y0) * (.1 + .8 * v)] for q, v in ((j / n, i / m), ((j + 1) / n, i / m), ((j + 1) / n, (i + 1) / m), (j / n, (i + 1) / m))])); s.C.append(np.tile(np.asarray(tint, float), (4, 1))); s.F.append(np.arange(4)[None] + s.n); s.M.append(np.full(1, s.base)); s.n += 4
     def wire(s, a, b, sag, r=.012, tint=(.03, .03, .03), n=8, tex='plain'):
         t = np.linspace(0, 1, n + 1)[:, None]; P = np.asarray(a, float) * (1 - t) + np.asarray(b, float) * t; P[:, 2] -= sag * 4 * (t * (1 - t))[:, 0]; [s.rod(P[i], P[i + 1], r, tex, tint, 3, 99) for i in range(n)]
     def grid(s, P, tex, per=4, tint=(1, 1, 1), kind=0, keep=None):
@@ -40,8 +41,8 @@ class Chunk:
             if not k: continue
             x0, y0, x1, y1 = s.A[name]['box']; pts, uv, col = [], [], []
             for a, b in ((0, 0), (1, 0), (1, 1), (0, 1)): u, v = tri(i + a, i) * .992 + .004, tri(j + b, j) * .992 + .004; pts.append(P[i + a, j + b]); uv.append(np.stack([x0 + u * (x1 - x0), y1 - v * (y1 - y0)], -1)); col.append(T[i + a, j + b])
-            s.V.append(np.stack(pts, 1).reshape(-1, 3)); s.UV.append(np.stack(uv, 1).reshape(-1, 2)); s.C.append(np.stack(col, 1).reshape(-1, 3)); s.F.append(np.arange(k * 4).reshape(-1, 4) + s.n); s.M.append(np.full(k, kind)); s.n += k * 4
-    def mesh(s, P, F, uv, tint, kind=0): P = np.asarray(P, float); s.V.append(P); s.UV.append(np.asarray(uv, float)); s.C.append(np.broadcast_to(np.asarray(tint, float), (len(P), 3)).copy()); s.F.append(np.asarray(F) + s.n); s.M.append(np.full(len(F), kind)); s.n += len(P)
+            s.V.append(np.stack(pts, 1).reshape(-1, 3)); s.UV.append(np.stack(uv, 1).reshape(-1, 2)); s.C.append(np.stack(col, 1).reshape(-1, 3)); s.F.append(np.arange(k * 4).reshape(-1, 4) + s.n); s.M.append(np.full(k, kind + s.base)); s.n += k * 4
+    def mesh(s, P, F, uv, tint, kind=0): P = np.asarray(P, float); s.V.append(P); s.UV.append(np.asarray(uv, float)); s.C.append(np.broadcast_to(np.asarray(tint, float), (len(P), 3)).copy()); s.F.append(np.asarray(F) + s.n); s.M.append(np.full(len(F), kind + s.base)); s.n += len(P)
     def arrays(s): return np.concatenate(s.V), np.concatenate(s.UV), np.concatenate(s.C), np.concatenate(s.F), np.concatenate(s.M)
 
 
@@ -54,16 +55,19 @@ class Bumps:
     def __call__(b, x, y, size, octaves=4, gain=.5): return sum(b.one(x, y, size / 2 ** k, k) * gain ** k for k in range(octaves))
 
 
-def to_blender(chunk, sheet, emit, name='Chunk', around=1):
-    """The chunk as an object with its picture sheet: alpha on the sheet says how strongly a spot glows. Copies before and after, so light carries over the ends."""
-    V, UV, C, F, K = chunk.arrays(); me = bpy.data.meshes.new(name); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.astype(np.float32).ravel()); me.loops.add(F.size); me.loops.foreach_set('vertex_index', F.ravel().astype(np.int32)); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start', np.arange(0, F.size, F.shape[1], dtype=np.int32)); me.update(calc_edges=True)
-    l = me.uv_layers.new(name='uv'); q = UV[F.ravel()].copy(); q[:, 1] = 1 - q[:, 1]; l.data.foreach_set('uv', q.astype(np.float32).ravel()); a = me.color_attributes.new('tint', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.c_[C, np.ones(len(C))].astype(np.float32).ravel())
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; im = nt.nodes.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(sheet); im.image.alpha_mode = 'CHANNEL_PACKED'; at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'tint'; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1
-    nt.links.new(im.outputs['Color'], mx.inputs[6]); nt.links.new(at.outputs['Color'], mx.inputs[7]); nt.links.new(mx.outputs[2], b.inputs['Base Color']); nt.links.new(im.outputs['Color'], b.inputs['Emission Color']); ma = nt.nodes.new('ShaderNodeMath'); ma.operation = 'MULTIPLY_ADD'; ma.inputs[1].default_value = -emit; ma.inputs[2].default_value = emit; nt.links.new(im.outputs['Alpha'], ma.inputs[0]); nt.links.new(ma.outputs[0], b.inputs['Emission Strength']); b.inputs['Roughness'].default_value = .8
-    if (K > 0).any(): m2 = m.copy(); b2 = m2.node_tree.nodes['Principled BSDF']; [m2.node_tree.links.remove(q) for q in list(b2.inputs['Emission Strength'].links)]; b2.inputs['Emission Strength'].default_value = 0; b2.inputs['Roughness'].default_value = .5
-    me.materials.append(m); obs = []
-    if (K > 0).any(): me.materials.append(m2); me.polygons.foreach_set('material_index', (K > 0).astype(np.int32))
-    for i in range(-around, around + 1): o = bpy.data.objects.new(f'{name}_{i}', me); o.location.x = i * chunk.L; bpy.context.scene.collection.objects.link(o); obs.append(o)
+def home(K, L): return L * np.where(K // 10 % 10 == 0, 1, K // 10 % 10 - 1)      # where a face stands in the three stretches while the light is worked out: common things in the middle one
+def to_blender(chunk, sheet, emit, name='Chunk'):
+    """The three stretches as objects with their picture sheet. Alpha on the sheet says how strongly a spot glows, or on cut-out things (kind 3) what is there at all."""
+    V, UV, C, F, K = chunk.arrays(); obs = []; mats = {}; img = bpy.data.images.load(sheet); img.alpha_mode = 'CHANNEL_PACKED'
+    def mat(k):
+        if k in mats: return mats[k]
+        m = mats[k] = bpy.data.materials.new(f'{name}{k}'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; im = nt.nodes.new('ShaderNodeTexImage'); im.image = img; at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'tint'; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; nt.links.new(im.outputs['Color'], mx.inputs[6]); nt.links.new(at.outputs['Color'], mx.inputs[7]); nt.links.new(mx.outputs[2], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .8 if k in (0, 3) else .5
+        if k == 0: nt.links.new(im.outputs['Color'], b.inputs['Emission Color']); ma = nt.nodes.new('ShaderNodeMath'); ma.operation = 'MULTIPLY_ADD'; ma.inputs[1].default_value = -emit; ma.inputs[2].default_value = emit; nt.links.new(im.outputs['Alpha'], ma.inputs[0]); nt.links.new(ma.outputs[0], b.inputs['Emission Strength'])
+        if k == 3: nt.links.new(im.outputs['Alpha'], b.inputs['Alpha'])
+        return m
+    for t in np.unique(K // 10 % 10):
+        q = K // 10 % 10 == t; f = F[q]; k = K[q] % 10; ids, inv = np.unique(f, return_inverse=True); f = inv.reshape(f.shape); v, u, col = V[ids], UV[ids], C[ids]; me = bpy.data.meshes.new(f'{name}{t}'); me.vertices.add(len(v)); me.vertices.foreach_set('co', v.astype(np.float32).ravel()); me.loops.add(f.size); me.loops.foreach_set('vertex_index', f.ravel().astype(np.int32)); me.polygons.add(len(f)); me.polygons.foreach_set('loop_start', np.arange(0, f.size, f.shape[1], dtype=np.int32)); me.update(calc_edges=True); l = me.uv_layers.new(name='uv'); w = u[f.ravel()].copy(); w[:, 1] = 1 - w[:, 1]; l.data.foreach_set('uv', w.astype(np.float32).ravel()); a = me.color_attributes.new('tint', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.c_[col, np.ones(len(col))].astype(np.float32).ravel()); ks = sorted(set(k.tolist())); [me.materials.append(mat(i)) for i in ks]; me.polygons.foreach_set('material_index', np.array([ks.index(i) for i in k], np.int32))
+        for i in ((0, 1, 2) if t == 0 else (t - 1,)): o = bpy.data.objects.new(f'{name}{t}_{i}', me); o.location.x = i * chunk.L; bpy.context.scene.collection.objects.link(o); obs.append(o)
     return obs
 
 
@@ -86,6 +90,6 @@ def sky(place):
     else: bg.inputs[0].default_value = (*s['colour'], 1)
 
 
-def lamp(at, col, watt, size=.4, spot=None, aim=(0, 0, -1), ranges=(-1, 0, 1), L=0):
+def lamp(at, col, watt, size=.4, spot=None, aim=(0, 0, -1), ranges=(0, 1, 2), L=0):
     from mathutils import Vector
     for k in ranges: l = bpy.data.lights.new('Lamp', 'SPOT' if spot else 'AREA'); l.energy = watt; l.color = col; (setattr(l, 'spot_size', spot), setattr(l, 'spot_blend', .9), setattr(l, 'shadow_soft_size', size)) if spot else setattr(l, 'size', size); o = bpy.data.objects.new('Lamp', l); o.location = (at[0] + k * L, at[1], at[2]); o.rotation_euler = Vector(aim).to_track_quat('-Z', 'Y').to_euler(); bpy.context.scene.collection.objects.link(o)

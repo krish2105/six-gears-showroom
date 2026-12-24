@@ -6755,7 +6755,7 @@ var s2 = () => {
 		screens: .5,
 		lamp: .6
 	}
-}, l2 = .316, u2 = rr.damp, d2 = "?v=4";
+}, l2 = .316, u2 = rr.damp, d2 = "?v=5";
 function e4() {
 	let e = document.createElement("canvas");
 	e.width = 1024, e.height = 512;
@@ -6831,7 +6831,7 @@ async function r4(e, { base: t = "", lite: n = !1, onProgress: r = () => {}, onL
 		alphaMap: null
 	}));
 	P.material.map.repeat.set(6, 1), P.rotation.x = -Math.PI / 2, P.position.y = .002, P.renderOrder = 1, P.visible = !1, o.add(te, P, N);
-	let [F, ne] = await Promise.all([oi(t + "models/car.json?v=4"), ci(new ii().setMeshoptDecoder(ai), t + `models/car${n ? "-lite" : ""}${window.RAW ?? ""}.glb${d2}`, r)]), I = {
+	let [F, ne] = await Promise.all([oi(t + "models/car.json?v=5"), ci(new ii().setMeshoptDecoder(ai), t + `models/car${n ? "-lite" : ""}${window.RAW ?? ""}.glb${d2}`, r)]), I = {
 		uStrip: { value: null },
 		uStripBox: { value: new ot(1, 1, -5, 5) },
 		uLampRow: { value: new ot(8, 32, 0, 0) },
@@ -6956,7 +6956,7 @@ clearcoatSpecularIndirect *= open;
 	}, ut = {}, dt, en, nn = (e) => ut[e] ??= (async () => {
 		let [{ dress: r }, i, c] = await Promise.all([
 			import("./detail.js"),
-			en ??= oi(t + "models/detail.json?v=4"),
+			en ??= oi(t + "models/detail.json?v=5"),
 			ci(new ii().setMeshoptDecoder(ai), t + `models/${e}${n ? "-lite" : ""}.glb${d2}`)
 		]);
 		if (!O) return;

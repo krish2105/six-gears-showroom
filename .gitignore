@@ -14,6 +14,9 @@ __pycache__/
 /reel/site/
 /site3d/build/*.npz
 /site3d/build/*.bin
+/site3d/build/*.exr
+/site3d/build/sheet-*.png
+/site3d/build/play*
 /site3d/build/trees/
 /site3d/build/.repaired
 /site3d/build/shadow-view.png
