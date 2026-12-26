@@ -26,6 +26,12 @@ A 30-second fan film about an early morning drive, made by Krishna Mathur. Uprig
 
 "It is my job application." Thirty seconds that show the film and this website together, made by Krishna Mathur: a phone turns into the picture, we dive into its screen, look around the showroom and drive through India, then the car turns from wires to clay to paint. The story, shot by shot, is in [ad/hire/STORY.md](ad/hire/STORY.md). **[Download the reel, with sound](../../releases/tag/v1.2)**. Unofficial fan project, not linked to Volkswagen.
 
+## The motion graphics reel: "Six gears"
+
+![Sixteen moments from the motion graphics reel](docs/six-gears.jpg)
+
+Thirty seconds of moving letters, flat colours and the 3D car, made by Krishna Mathur. The ball of a gear lever travels through its gate, and every gear shows one thing: colour, size, engine, parts, roads and this website. Reverse sends the film back to its start. The story, beat by beat, is in [motion/STORY.md](motion/STORY.md). **[Download the reel, with sound](../../releases/tag/v1.3)**. Unofficial fan project, not linked to Volkswagen.
+
 ## Run the page
 
 You need [Node.js](https://nodejs.org) 22 or newer.
@@ -85,6 +91,7 @@ Photo: [Dairokkan9, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2
 | `site3d/world/` | Builds the thirteen roads and works out their light |
 | `site3d/drive/` | Drives the car along them: road, rain, mirrors, traffic and sound |
 | `ad/` | The film "Some alarms are worth it" and the reel "This is not an ad": story, shots, sound, titles and cut |
+| `motion/` | The motion graphics reel "Six gears": story, car pictures, scenes, sound and cut |
 | `compare/` | Real photo beside our model |
 
 ## Make it again
@@ -171,6 +178,16 @@ OUT=full PCT=100 SPP=48 ad/all.sh 1 S1 S2 S3 S4 S5 S6 D1 D2 M1 M2 M3 M4 M5 P1 H 
 (cd reel && node clip.mjs w_turn,w_doors,w_drive,w_gears) && FILE=ad/hire.py OUT=hire PCT=100 SPP=48 ad/all.sh 1 GEARS DIVE PAINT CLAY WIRE WHERE && T=out/hire NAME=hire COVER=22 GAIN=.62 ad/finish.sh python3
 ```
 
+11. Make the motion graphics reel "Six gears". It needs the car from step 1. With the page running (`npm start`), the first command films it for the phone in gear 6. The second renders 340 cut-out pictures of the car (about an hour), the third smooths them, draws all 900 pictures of the reel, makes the sound and writes the videos to `motion/out/`. `motion/qa.py` looks for stuck pictures and measures the sound:
+
+```bash
+(cd reel && node clip.mjs m_turn,m_drive) && mkdir -p motion/frames && cp -R reel/frames/reel/m_turn reel/frames/reel/m_drive motion/frames/
+```
+
+```bash
+SPP=14 motion/car.sh && motion/finish.sh python3 && python3 motion/qa.py motion/out/six-gears.mp4
+```
+
 To press every button and check many window sizes, start the page with `npm start`, then:
 
 ```bash
@@ -185,7 +202,7 @@ Render one set at a time. Two Blender renders at once can use up the graphics me
 
 ## Good to know
 
-- The film and the 42-second reel show the 2022 face. The live 3D has both.
+- The film, the 42-second reel and "Six gears" show the 2022 face, except for the page on the phone in gear 6. The live 3D has both.
 - It has not been tested on real phones yet, only at phone sizes in Chrome and in Safari's engine on a Mac.
 - Driving is a relaxed game, not a simulator. In easy lanes the car follows the road and you choose the lane and the speed.
 - The Indian roads are not maps. The bends are real, but buildings and sights stand closer together than in real life, and each road repeats after about 900 metres.

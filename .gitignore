@@ -39,3 +39,8 @@ __pycache__/
 
 # the phone number for the call button: publish.py puts it into the website, it stays out of this project
 /reel/contact.txt
+
+# the motion graphics reel: its car pictures and videos are made again by the scripts
+/motion/frames/
+/motion/out/
+/motion/POST.md
